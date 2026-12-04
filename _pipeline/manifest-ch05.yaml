@@ -1,0 +1,409 @@
+schema_version: "2.0.0"
+course_slug: "foundations-to-topology"
+course_title_fa: "از منطق و برهان تا توپولوژی متری"
+theory_scope: "theory-foundations-to-topology"
+chapter_folder: "ch05-sets-relations-and-functions"
+chapter_id: "ch05-sets-relations-and-functions"
+chapter_title_fa: "فصل ۵ مجموعه‌ها، روابط و توابع"
+standing_assumptions:
+  - "All definitions, axioms, and theorems come strictly from Halmos Naive Set Theory, Chapters 1-10."
+  - "Naive ZFC set-theoretic style following Halmos: sets and elements are primitive, governed by Extension, Specification, Pairing, Unions, and Powers."
+
+atoms:
+  # Slice A (Halmos §§1-5)
+  - slug: "axiom-of-extension"
+    template: "BP-20"
+    kind: "axiom"
+    subtype: "foundational"
+    status: "draft"
+    title_fa: "اصل موضوع گسترش"
+    title_en: "Axiom of Extension"
+    slogan_fa: "دو مجموعه دقیقاً زمانی برابرند که اعضای یکسانی داشته باشند"
+    slogan_en: "Two sets are equal if and only if they have the same elements"
+    msc_primary: '03E30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "subset-and-set-equality"
+    sources:
+      - "halmos-nst#Sec1"
+
+  - slug: "axiom-of-specification-and-russells-paradox"
+    template: "BP-20"
+    kind: "axiom"
+    subtype: "foundational"
+    status: "draft"
+    title_fa: "اصل موضوع تصریح و پارادوکس راسل"
+    title_en: "Axiom of Specification and Russell's Paradox"
+    slogan_fa: "ساخت زیرمجموعه با شرط روی یک مجموعهٔ موجود و پرهیز از مجموعهٔ همهٔ مجموعه‌ها"
+    slogan_en: "Separating a subset from an existing set via a condition avoids Russell's paradox"
+    msc_primary: '03E30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "axiom-of-extension"
+      - "truth-sets-and-elementhood-test"
+    sources:
+      - "halmos-nst#Sec2"
+
+  - slug: "axiom-of-pairing"
+    template: "BP-20"
+    kind: "axiom"
+    subtype: "foundational"
+    status: "draft"
+    title_fa: "اصل موضوع جفت‌سازی"
+    title_en: "Axiom of Pairing"
+    slogan_fa: "برای هر دو مجموعه، مجموعه‌ای شامل دقیقاً آن دو وجود دارد"
+    slogan_en: "For any two sets there exists a set containing exactly those two elements"
+    msc_primary: '03E30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "axiom-of-extension"
+      - "axiom-of-specification-and-russells-paradox"
+    sources:
+      - "halmos-nst#Sec3"
+
+  - slug: "axiom-of-unions-and-arbitrary-intersections"
+    template: "BP-20"
+    kind: "axiom"
+    subtype: "foundational"
+    status: "draft"
+    title_fa: "اصل موضوع اجتماع و اشتراک دلخواه"
+    title_en: "Axiom of Unions and Arbitrary Intersections"
+    slogan_fa: "اجتماع و اشتراک خانواده‌های دلخواه مجموعه‌ها با اصل موضوع اجتماع"
+    slogan_en: "Unions and intersections of arbitrary collections of sets via the Axiom of Unions"
+    msc_primary: '03E30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "axiom-of-pairing"
+      - "union-and-intersection-of-a-family"
+    sources:
+      - "halmos-nst#Sec4"
+
+  - slug: "complements-de-morgan-and-axiom-of-powers"
+    template: "BP-20"
+    kind: "axiom"
+    subtype: "foundational"
+    status: "draft"
+    title_fa: "متمم، قوانین دمورگان و اصل موضوع توان"
+    title_en: "Complements, De Morgan Laws, and Axiom of Powers"
+    slogan_fa: "متمم‌گیری نسبی، قوانین دمورگان و وجود مجموعهٔ توانی هر مجموعه"
+    slogan_en: "Relative complements, De Morgan's laws, and existence of the power set"
+    msc_primary: '03E30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "axiom-of-unions-and-arbitrary-intersections"
+      - "power-set"
+      - "set-algebra-laws"
+    sources:
+      - "halmos-nst#Sec5"
+
+  - slug: "pitfall-unrestricted-comprehension-and-empty-intersection"
+    template: "BP-14"
+    kind: "pitfall"
+    subtype: "logical_fallacy"
+    status: "draft"
+    title_fa: "دام ادراک نامحدود و اشتراک تهی"
+    title_en: "Pitfall Unrestricted Comprehension and Empty Intersection"
+    slogan_fa: "چرا تعریف مجموعه بدون دامنهٔ مرجع و اشتراک روی خانوادهٔ تهی تناقض می‌سازد"
+    slogan_en: "Why unrestricted comprehension and intersecting the empty collection fail"
+    msc_primary: '03E30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "evaluate"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "axiom-of-specification-and-russells-paradox"
+      - "axiom-of-unions-and-arbitrary-intersections"
+    sources:
+      - "halmos-nst#Sec2"
+      - "halmos-nst#Sec4"
+
+  # Slice B (Halmos §§6-8)
+  - slug: "kuratowski-ordered-pair-and-cartesian-product"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "زوج مرتب کوراتوفسکی و ضرب دکارتی"
+    title_en: "Kuratowski Ordered Pair and Cartesian Product"
+    slogan_fa: "ساخت مجموعه‌نظری زوج مرتب و تعریف ضرب دکارتی دو مجموعه"
+    slogan_en: "Set-theoretic construction of ordered pairs and Cartesian products"
+    msc_primary: '03E02'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "axiom-of-pairing"
+      - "complements-de-morgan-and-axiom-of-powers"
+    sources:
+      - "halmos-nst#Sec6"
+
+  - slug: "relations-domain-and-range"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "روابط، دامنه و برد"
+    title_en: "Relations, Domain, and Range"
+    slogan_fa: "رابطه به‌عنوان زیرمجموعه‌ای از ضرب دکارتی همراه با دامنه و برد آن"
+    slogan_en: "Relations as sets of ordered pairs with their domain and range"
+    msc_primary: '03E02'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "kuratowski-ordered-pair-and-cartesian-product"
+    sources:
+      - "halmos-nst#Sec7"
+
+  - slug: "equivalence-relations-and-partitions"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "روابط هم‌ارزی و افرازها"
+    title_en: "Equivalence Relations and Partitions"
+    slogan_fa: "تناظر یک‌به‌یک میان روابط هم‌ارزی و افرازهای یک مجموعه"
+    slogan_en: "One-to-one correspondence between equivalence relations and partitions"
+    msc_primary: '03E02'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_depends_sig:
+      - "relations-domain-and-range"
+    rel_requires:
+      - "relations-domain-and-range"
+    sources:
+      - "halmos-nst#Sec7"
+
+  - slug: "functions-domain-range-and-restriction"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "توابع، دامنه، هم‌دامنه و تحدید"
+    title_en: "Functions, Domain, Range, and Restriction"
+    slogan_fa: "تابع به‌عنوان رابطهٔ تک‌مقداری همراه با مفهوم تحدید و توسعه"
+    slogan_en: "Functions as single-valued relations with restriction and extension"
+    msc_primary: '03E20'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "relations-domain-and-range"
+    sources:
+      - "halmos-nst#Sec8"
+
+  - slug: "direct-and-inverse-images"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "role_concept"
+    status: "draft"
+    title_fa: "تصویر مستقیم و تصویر وارون"
+    title_en: "Direct and Inverse Images"
+    slogan_fa: "نگاشت زیرمجموعه‌ها توسط تابع و رفتار آن با اعمال مجموعه‌ای"
+    slogan_en: "Action of a function on subsets via direct and inverse images"
+    msc_primary: '03E20'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "functions-domain-range-and-restriction"
+    sources:
+      - "halmos-nst#Sec8"
+      - "halmos-nst#Sec10"
+
+  - slug: "pitfall-direct-vs-inverse-image-identities"
+    template: "BP-14"
+    kind: "pitfall"
+    subtype: "misconception"
+    status: "draft"
+    title_fa: "دام اتحادهای تصویر مستقیم در برابر تصویر وارون"
+    title_en: "Pitfall Direct vs Inverse Image Identities"
+    slogan_fa: "چرا تصویر مستقیم اشتراک و متمم را حفظ نمی‌کند ولی تصویر وارون همه را حفظ می‌کند"
+    slogan_en: "Why direct images fail to preserve intersections and complements while inverse images preserve all"
+    msc_primary: '03E20'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "evaluate"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "direct-and-inverse-images"
+    sources:
+      - "halmos-nst#Sec8"
+      - "halmos-nst#Sec10"
+
+  # Slice C (Halmos §§9-10 + Handout)
+  - slug: "indexed-families-and-general-cartesian-products"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "خانواده‌های اندیس‌دار و ضرب دکارتی تعمیم‌یافته"
+    title_en: "Indexed Families and General Cartesian Products"
+    slogan_fa: "تعمیم ضرب دکارتی به خانواده‌های دلخواه از مجموعه‌ها با توابع انتخاب"
+    slogan_en: "Generalizing Cartesian products to arbitrary indexed families via choice functions"
+    msc_primary: '03E20'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "functions-domain-range-and-restriction"
+      - "indexed-families-of-sets"
+    sources:
+      - "halmos-nst#Sec9"
+
+  - slug: "function-composition-and-associativity"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "ترکیب توابع و خاصیت شرکت‌پذیری"
+    title_en: "Function Composition and Associativity"
+    slogan_fa: "تعریف ترکیب دو تابع و اثبات شرکت‌پذیری ترکیب"
+    slogan_en: "Definition of function composition and proof of its associativity"
+    msc_primary: '03E20'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_depends_sig:
+      - "functions-domain-range-and-restriction"
+    rel_requires:
+      - "functions-domain-range-and-restriction"
+    sources:
+      - "halmos-nst#Sec10"
+
+  - slug: "injections-surjections-and-bijections"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "role_concept"
+    status: "draft"
+    title_fa: "توابع یک‌به‌یک، پوشا و دوسویه"
+    title_en: "Injections, Surjections, and Bijections"
+    slogan_fa: "رده‌بندی توابع بر اساس یکتایی پیش‌تصویر و پوشش هم‌دامنه"
+    slogan_en: "Classifying functions by injectivity, surjectivity, and bijectivity"
+    msc_primary: '03E20'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "functions-domain-range-and-restriction"
+      - "function-composition-and-associativity"
+    sources:
+      - "halmos-nst#Sec8"
+      - "halmos-nst#Sec10"
+
+  - slug: "inverse-functions-and-invertibility-criterion"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "تابع وارون و معیار وارون‌پذیری"
+    title_en: "Inverse Functions and Invertibility Criterion"
+    slogan_fa: "یک تابع دقیقاً زمانی وارون‌پذیر است که دوسویه باشد"
+    slogan_en: "A function is invertible if and only if it is bijective"
+    msc_primary: '03E20'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_depends_sig:
+      - "injections-surjections-and-bijections"
+      - "function-composition-and-associativity"
+    rel_requires:
+      - "injections-surjections-and-bijections"
+      - "direct-and-inverse-images"
+    sources:
+      - "halmos-nst#Sec10"
+
+  - slug: "ch05-sets-relations-and-functions-handout"
+    template: "BP-16"
+    kind: "collection"
+    subtype: "chapter_handout"
+    status: "draft"
+    title_fa: "جزوه فصل ۵ مجموعه‌ها، روابط و توابع"
+    title_en: "Chapter 5 Handout Sets, Relations, and Functions"
+    slogan_fa: "جمع‌بندی ساختاریافتهٔ اصول موضوع مجموعه‌ها، روابط هم‌ارزی و نظریهٔ توابع"
+    slogan_en: "Structured synthesis of set axioms, equivalence relations, and function theory"
+    msc_primary: '03E02'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "ch04-induction-and-recursion-handout"
+    sources:
+      - "halmos-nst#Sec1-10"

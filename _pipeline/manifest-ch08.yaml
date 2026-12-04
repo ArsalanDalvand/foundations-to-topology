@@ -1,0 +1,769 @@
+schema_version: "2.0.0"
+course_slug: "foundations-to-topology"
+course_title_fa: "از منطق و برهان تا توپولوژی متری"
+theory_scope: "theory-foundations-to-topology"
+chapter_folder: "ch08-rudin-basic-topology"
+chapter_id: "ch08-rudin-basic-topology"
+chapter_title_fa: "فصل ۸ توپولوژی مقدماتی"
+standing_assumptions:
+  - "All definitions, theorems, and proofs follow Rudin Principles of Mathematical Analysis (3rd ed., 1976), Chapter 2 (2.1-2.47, pp. 24-43), with countability bridge from Ch 6 (2.1-2.14)."
+  - "conv_nat: positive_only (N = {1, 2, 3, ...}, matching Rudin's positive integer set J)."
+  - "conv_compact: open_cover_only (in metric spaces, Hausdorff is automatic)."
+
+atoms:
+  # Slice A: Metric Spaces, Neighborhoods, Open/Closed Sets, Closure, Relative Openness (2.1-2.30)
+  - slug: "rudin-countability-bridge"
+    template: "BP-25"
+    kind: "remark"
+    subtype: "intuition"
+    status: "draft"
+    title_fa: "پل شمارایی رودین از فصل ششم به توپولوژی"
+    title_en: "Rudin Countability Bridge (2.1-2.14)"
+    slogan_fa: "اتصال مفاهیم شمارایی، اتحاد شمارای مجموعه‌های شمارا و ناشمارایی دنباله‌های دودویی به فضای متری"
+    slogan_en: "Bridging countability, countable unions, and uncountability of binary sequences into metric topology"
+    msc_primary: '54E35'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    sources:
+      - "rudin-pma-3e#Sec2.1-2.14:p24-30"
+
+  - slug: "metric-spaces-and-standard-examples"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "فضای متری و مثال‌های استاندارد"
+    title_en: "Metric Spaces and Standard Examples"
+    slogan_fa: "تعریف تابع فاصله، اصول نامنفی بودن، تقارن و نامساوی مثلثی همراه با متریک‌های اقلیدسی، گسسته و lp"
+    slogan_en: "Definition of metric space axioms with Euclidean, discrete, and lp metric examples"
+    msc_primary: '54E35'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "rudin-countability-bridge"
+    sources:
+      - "rudin-pma-3e#Sec2.15-2.17:p30-31"
+
+  - slug: "lp-unit-balls-visual-lab"
+    template: "BP-15"
+    kind: "visual_lab"
+    subtype: "geogebra_2d"
+    status: "draft"
+    title_fa: "آزمایشگاه بصری گوی‌های واحد متریک‌های lp"
+    title_en: "lp Unit Balls Visual Lab"
+    slogan_fa: "مقایسهٔ هندسی گوی‌های واحد در صفحه برای مقادیر مختلف p از یک تا بی‌نهایت"
+    slogan_en: "Interactive geometric comparison of unit balls in R^2 across lp metrics"
+    msc_primary: '54E35'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "metric-spaces-and-standard-examples"
+    sources:
+      - "rudin-pma-3e#Sec2.15-2.18:p30-32"
+
+  - slug: "neighborhoods-limit-points-and-open-closed-sets"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "همسایگی، نقطهٔ حدی و مجموعه‌های باز و بسته"
+    title_en: "Neighborhoods, Limit Points, and Open and Closed Sets"
+    slogan_fa: "تعاریف بنیادی توپولوژی متری شامل گوی باز، نقطهٔ حدی، نقطهٔ منزوی، نقطهٔ درونی، مجموعهٔ باز، بسته، کراندار، چگال و کامل"
+    slogan_en: "Core metric topology definitions including neighborhoods, limit points, open, closed, bounded, dense, and perfect sets"
+    msc_primary: '54E35'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "metric-spaces-and-standard-examples"
+    sources:
+      - "rudin-pma-3e#Sec2.18:p32"
+
+  - slug: "neighborhoods-open-and-infinite-limit-points"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "باز بودن همسایگی و بی‌نهایت نقطه در اطراف نقطهٔ حدی"
+    title_en: "Every Neighborhood Is Open and Limit Points Yield Infinitely Many Points"
+    slogan_fa: "هر همسایگی یک مجموعهٔ باز است و هر همسایگی نقطهٔ حدی شامل بی‌نهایت نقطه از مجموعه است"
+    slogan_en: "Every neighborhood is open and every neighborhood of a limit point contains infinitely many points of the set"
+    msc_primary: '54E35'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "neighborhoods-limit-points-and-open-closed-sets"
+    sources:
+      - "rudin-pma-3e#Sec2.19-2.20:p32-33"
+
+  - slug: "open-closed-duality-and-arbitrary-unions"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "دوگانی باز و بسته و پایداری تحت اجتماع و اشتراک"
+    title_en: "Open-Closed Duality and Arbitrary Unions / Finite Intersections"
+    slogan_fa: "مجموعه باز است اگر و تنها اگر متمم آن بسته باشد؛ اجتماع دلخواه بازها و اشتراک متناهی بازها باز است"
+    slogan_en: "A set is open iff its complement is closed; arbitrary unions and finite intersections of open sets are open"
+    msc_primary: '54E35'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "neighborhoods-open-and-infinite-limit-points"
+    sources:
+      - "rudin-pma-3e#Sec2.22-2.25:p34"
+
+  - slug: "closure-of-a-set-and-supremum-membership"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "بستار مجموعه و عضویت سوپریمم در بستار"
+    title_en: "Closure of a Set and Supremum Membership"
+    slogan_fa: "بستار هر مجموعه کوچک‌ترین مجموعهٔ بستهٔ دربرگیرندهٔ آن است و سوپریمم مجموعهٔ کراندار از بالا در بستار آن قرار دارد"
+    slogan_en: "The closure is the smallest closed superset and the supremum of a bounded-above set in R lies in its closure"
+    msc_primary: '54E35'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "open-closed-duality-and-arbitrary-unions"
+    sources:
+      - "rudin-pma-3e#Sec2.26-2.28:p35"
+
+  - slug: "relative-openness-in-subspaces"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "باز بودن نسبی در زیرفضای متری"
+    title_en: "Relative Openness in Metric Subspaces"
+    slogan_fa: "زیرمجموعه در زیرفضا باز است اگر و تنها اگر اشتراک زیرفضا با یک مجموعهٔ باز در فضای کل باشد"
+    slogan_en: "A subset is open relative to a subspace Y iff it equals Y intersected with an open set of X"
+    msc_primary: '54E35'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "open-closed-duality-and-arbitrary-unions"
+    sources:
+      - "rudin-pma-3e#Sec2.29-2.30:p36"
+
+  - slug: "pitfall-open-closed-and-ball-closure"
+    template: "BP-14"
+    kind: "pitfall"
+    subtype: "misconception"
+    status: "draft"
+    title_fa: "دام باز و بسته نبودن دوگانه و بستار گوی باز"
+    title_en: "Pitfall Open-Closed Dichotomy and Closure of Open Balls"
+    slogan_fa: "مجموعه‌ها مانند در نیستند که یا باز باشند یا بسته؛ و بستار گوی باز لزوماً با گوی بسته برابر نیست"
+    slogan_en: "Sets can be both or neither open and closed, and the closure of an open ball need not equal the closed ball"
+    msc_primary: '54E35'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "evaluate"
+    bloom_knowledge: "metacognitive"
+    dok: 3
+    rel_requires:
+      - "closure-of-a-set-and-supremum-membership"
+      - "relative-openness-in-subspaces"
+    sources:
+      - "rudin-pma-3e#Sec2.21-2.30:p33-36"
+
+  # Slice B: Compactness Fundamentals (2.31-2.37)
+  - slug: "open-covers-and-compact-sets"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "پوشش باز و مجموعه‌های فشرده"
+    title_en: "Open Covers and Compact Sets"
+    slogan_fa: "تعریف پوشش باز و فشردگی به معنای وجود زیرپوشش متناهی برای هر پوشش باز"
+    slogan_en: "Definition of open covers and compact sets via finite subcovers"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "open-closed-duality-and-arbitrary-unions"
+    sources:
+      - "rudin-pma-3e#Sec2.31-2.32:p36"
+
+  - slug: "compactness-mental-model"
+    template: "BP-25"
+    kind: "remark"
+    subtype: "intuition"
+    status: "draft"
+    title_fa: "مدل ذهنی فشردگی به مثابهٔ بهترین جایگزین متناهی بودن"
+    title_en: "Compactness Mental Model as the Next Best Thing to Finiteness"
+    slogan_fa: "شهود بازی پوشش‌دهنده و انتخاب‌کننده و نقش فشردگی در انتقال خواص موضعی به سراسری"
+    slogan_en: "Intuition for compactness as finiteness-like control lifting local properties to global ones"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "open-covers-and-compact-sets"
+    sources:
+      - "rudin-pma-3e#Sec2.31-2.32:p36"
+
+  - slug: "intrinsic-nature-of-compactness"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "ذاتی بودن خاصیت فشردگی نسبت به فضای دربرگیرنده"
+    title_en: "Intrinsic Nature of Compactness (Theorem 2.33)"
+    slogan_fa: "فشردگی یک زیرمجموعه به فضای دربرگیرنده وابسته نیست و در زیرفضا و فضای کل هم‌ارز است"
+    slogan_en: "Compactness is an intrinsic property independent of the ambient metric space"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "open-covers-and-compact-sets"
+      - "relative-openness-in-subspaces"
+    sources:
+      - "rudin-pma-3e#Sec2.33:p37"
+
+  - slug: "theorem-compact-sets-are-closed"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیهٔ بسته بودن مجموعه‌های فشرده"
+    title_en: "Theorem Compact Sets Are Closed (Theorem 2.34)"
+    slogan_fa: "هر زیرمجموعهٔ فشرده از یک فضای متری لزوماً بسته است"
+    slogan_en: "Every compact subset of a metric space is closed"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "open-covers-and-compact-sets"
+    sources:
+      - "rudin-pma-3e#Sec2.34:p37"
+
+  - slug: "proof-compact-sets-are-closed"
+    template: "BP-04"
+    kind: "proof"
+    subtype: "rigorous"
+    status: "draft"
+    title_fa: "برهان بسته بودن مجموعه‌های فشرده"
+    title_en: "Proof That Compact Sets Are Closed"
+    slogan_fa: "جداسازی هر نقطهٔ بیرونی از نقاط مجموعهٔ فشرده با همسایگی‌های مجزا و استخراج زیرپوشش متناهی"
+    slogan_en: "Separating an exterior point from every point of K via disjoint neighborhoods and taking a finite subcover"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "procedural"
+    dok: 3
+    proof_methods:
+      - "direct"
+      - "topological"
+    is_constructive: false
+    verification_tier: "L0_schema"
+    rel_proves:
+      - "theorem-compact-sets-are-closed"
+    rel_requires:
+      - "theorem-compact-sets-are-closed"
+    sources:
+      - "rudin-pma-3e#Sec2.34:p37"
+
+  - slug: "closed-subsets-of-compact-sets"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "فشرده بودن زیرمجموعه‌های بسته از مجموعهٔ فشرده"
+    title_en: "Closed Subsets of Compact Sets Are Compact (Theorem 2.35)"
+    slogan_fa: "هر زیرمجموعهٔ بسته از یک مجموعهٔ فشرده خود فشرده است و اشتراک بسته و فشرده نیز فشرده است"
+    slogan_en: "Every closed subset of a compact set is compact, and the intersection of a closed and a compact set is compact"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "theorem-compact-sets-are-closed"
+    sources:
+      - "rudin-pma-3e#Sec2.35:p37"
+
+  - slug: "cantor-intersection-theorem-compact"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیهٔ اشتراک کانتور برای مجموعه‌های فشرده"
+    title_en: "Cantor Intersection Theorem for Compact Sets (Theorem 2.36)"
+    slogan_fa: "اگر هر اشتراک متناهی از خانواده‌ای از مجموعه‌های فشرده ناتهی باشد، اشتراک کل خانواده ناتهی است"
+    slogan_en: "A collection of compact sets with the finite intersection property has nonempty total intersection"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "theorem-compact-sets-are-closed"
+      - "closed-subsets-of-compact-sets"
+    sources:
+      - "rudin-pma-3e#Sec2.36:p38"
+
+  - slug: "infinite-subsets-of-compact-sets"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "وجود نقطهٔ حدی برای زیرمجموعه‌های نامتناهی در مجموعهٔ فشرده"
+    title_en: "Infinite Subsets of Compact Sets Have a Limit Point (Theorem 2.37)"
+    slogan_fa: "هر زیرمجموعهٔ نامتناهی از یک مجموعهٔ فشرده حداقل یک نقطهٔ حدی درون همان مجموعهٔ فشرده دارد"
+    slogan_en: "Every infinite subset of a compact set has a limit point in that compact set"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "open-covers-and-compact-sets"
+    sources:
+      - "rudin-pma-3e#Sec2.37:p38"
+
+  # Slice C: k-Cells, Heine-Borel, Weierstrass-Bolzano (2.38-2.42)
+  - slug: "nested-intervals-and-k-cells"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "بازه‌های تودرتو و k-سلول‌های تودرتو"
+    title_en: "Nested Intervals and Nested k-Cells (Theorems 2.38-2.39)"
+    slogan_fa: "اشتراک هر دنبالهٔ نزولی از بازه‌های بستهٔ ناتهی یا k-سلول‌های بسته در فضای اقلیدسی ناتهی است"
+    slogan_en: "The intersection of any nested sequence of nonempty closed intervals or k-cells in R^k is nonempty"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "closure-of-a-set-and-supremum-membership"
+    sources:
+      - "rudin-pma-3e#Sec2.38-2.39:p38-39"
+
+  - slug: "theorem-k-cells-are-compact"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیهٔ فشرده بودن هر k-سلول در فضای اقلیدسی"
+    title_en: "Theorem Every k-Cell Is Compact (Theorem 2.40)"
+    slogan_fa: "هر k-سلول بسته در فضای اقلیدسی یک مجموعهٔ فشرده است"
+    slogan_en: "Every closed k-cell in R^k is compact"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "open-covers-and-compact-sets"
+      - "nested-intervals-and-k-cells"
+    sources:
+      - "rudin-pma-3e#Sec2.40:p39"
+
+  - slug: "proof-k-cells-are-compact"
+    template: "BP-04"
+    kind: "proof"
+    subtype: "rigorous"
+    status: "draft"
+    title_fa: "برهان فشرده بودن هر k-سلول با دو نیم کردن پی‌درپی"
+    title_en: "Proof That Every k-Cell Is Compact"
+    slogan_fa: "برهان خلف با افراز پی‌درپی k-سلول به زیرسلول‌های تودرتو و تناقض با پوشش یک نقطهٔ مشترک"
+    slogan_en: "Proof by contradiction via repeated bisection into nested k-cells contradicting a single covering open set"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "procedural"
+    dok: 3
+    proof_methods:
+      - "contradiction"
+      - "topological"
+    is_constructive: false
+    verification_tier: "L0_schema"
+    rel_proves:
+      - "theorem-k-cells-are-compact"
+    rel_requires:
+      - "theorem-k-cells-are-compact"
+      - "nested-intervals-and-k-cells"
+    sources:
+      - "rudin-pma-3e#Sec2.40:p39-40"
+
+  - slug: "theorem-heine-borel"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیهٔ هاینه بورل در فضای اقلیدسی"
+    title_en: "Heine-Borel Theorem (Theorem 2.41)"
+    slogan_fa: "در فضای اقلیدسی، بسته و کراندار بودن، فشردگی و خاصیت نقطهٔ حدی برای زیرمجموعه‌های نامتناهی هم‌ارزند"
+    slogan_en: "In R^k, closed and bounded, compact, and limit-point compactness are equivalent"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "theorem-k-cells-are-compact"
+      - "theorem-compact-sets-are-closed"
+      - "infinite-subsets-of-compact-sets"
+    sources:
+      - "rudin-pma-3e#Sec2.41:p40"
+
+  - slug: "proof-heine-borel"
+    template: "BP-04"
+    kind: "proof"
+    subtype: "rigorous"
+    status: "draft"
+    title_fa: "برهان قضیهٔ هاینه بورل"
+    title_en: "Proof of the Heine-Borel Theorem"
+    slogan_fa: "اثبات چرخهٔ هم‌ارزی سه شرط در فضای اقلیدسی با تکیه بر فشردگی k-سلول‌ها و زیرمجموعه‌های بسته"
+    slogan_en: "Proving the equivalence cycle (a) => (b) => (c) => (a) using k-cell compactness and closed subsets"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "procedural"
+    dok: 3
+    proof_methods:
+      - "direct"
+      - "contradiction"
+      - "topological"
+    is_constructive: false
+    verification_tier: "L0_schema"
+    rel_proves:
+      - "theorem-heine-borel"
+    rel_requires:
+      - "theorem-heine-borel"
+      - "closed-subsets-of-compact-sets"
+    sources:
+      - "rudin-pma-3e#Sec2.41:p40"
+
+  - slug: "theorem-weierstrass-bolzano"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیهٔ وایرشتراس بولزانو"
+    title_en: "Weierstrass-Bolzano Theorem (Theorem 2.42)"
+    slogan_fa: "هر زیرمجموعهٔ کراندار و نامتناهی از فضای اقلیدسی حداقل یک نقطهٔ حدی در فضای اقلیدسی دارد"
+    slogan_en: "Every bounded infinite subset of R^k has a limit point in R^k"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "theorem-k-cells-are-compact"
+      - "infinite-subsets-of-compact-sets"
+    sources:
+      - "rudin-pma-3e#Sec2.42:p40"
+
+  - slug: "pitfall-closed-bounded-not-compact"
+    template: "BP-14"
+    kind: "pitfall"
+    subtype: "misconception"
+    status: "draft"
+    title_fa: "دام بسته و کراندار بودن بدون فشردگی در فضاهای متری عمومی"
+    title_en: "Pitfall Closed and Bounded Does Not Imply Compact in General Metric Spaces"
+    slogan_fa: "قضیهٔ هاینه بورل ویژهٔ فضای اقلیدسی است و در فضای گسستهٔ نامتناهی یا اعداد گویا برقرار نیست"
+    slogan_en: "Heine-Borel is specific to R^k and fails in infinite discrete spaces or the rationals"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "evaluate"
+    bloom_knowledge: "metacognitive"
+    dok: 3
+    rel_requires:
+      - "theorem-heine-borel"
+    sources:
+      - "rudin-pma-3e#Sec2.41:p40"
+
+  # Slice D: Perfect Sets, Cantor Set, Connected Sets, Handout (2.43-2.47)
+  - slug: "theorem-uncountability-of-perfect-sets"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیهٔ ناشمارا بودن مجموعه‌های کامل ناتهی در فضای اقلیدسی"
+    title_en: "Theorem Nonempty Perfect Sets in R^k Are Uncountable (Theorem 2.43)"
+    slogan_fa: "هر مجموعهٔ کامل ناتهی در فضای اقلیدسی ناشمارا است و در نتیجه هر بازهٔ ناتباهیده ناشمارا است"
+    slogan_en: "Every nonempty perfect set in R^k is uncountable, implying every interval [a, b] is uncountable"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "cantor-intersection-theorem-compact"
+      - "theorem-heine-borel"
+    sources:
+      - "rudin-pma-3e#Sec2.43:p41"
+
+  - slug: "proof-uncountability-of-perfect-sets"
+    template: "BP-04"
+    kind: "proof"
+    subtype: "rigorous"
+    status: "draft"
+    title_fa: "برهان ناشمارا بودن مجموعه‌های کامل ناتهی"
+    title_en: "Proof That Nonempty Perfect Sets in R^k Are Uncountable"
+    slogan_fa: "ساخت دنبالهٔ نزولی از همسایگی‌های فشرده که تک‌تک اعضای شمارش فرضی را حذف می‌کنند و تناقض با اشتراک کانتور"
+    slogan_en: "Constructing nested compact closures excluding each enumerated point to contradict Cantor intersection"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "procedural"
+    dok: 3
+    proof_methods:
+      - "contradiction"
+      - "topological"
+    is_constructive: false
+    verification_tier: "L0_schema"
+    rel_proves:
+      - "theorem-uncountability-of-perfect-sets"
+    rel_requires:
+      - "theorem-uncountability-of-perfect-sets"
+      - "cantor-intersection-theorem-compact"
+    sources:
+      - "rudin-pma-3e#Sec2.43:p41"
+
+  - slug: "cantor-set-construction-and-properties"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "ساختار و خواص مجموعهٔ کانتور"
+    title_en: "Cantor Set Construction and Properties (2.44)"
+    slogan_fa: "ساخت مجموعهٔ کانتور با حذف پی‌درپی ثلث‌های میانی؛ مجموعه‌ای فشرده، کامل، ناشمارا و فاقد هرگونه بازهٔ باز"
+    slogan_en: "Middle-thirds construction yielding a compact, perfect, uncountable set containing no open segment"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "theorem-uncountability-of-perfect-sets"
+      - "cantor-intersection-theorem-compact"
+    sources:
+      - "rudin-pma-3e#Sec2.44:p41-42"
+
+  - slug: "cantor-set-ternary-visual-lab"
+    template: "BP-15"
+    kind: "visual_lab"
+    subtype: "geogebra_2d"
+    status: "draft"
+    title_fa: "آزمایشگاه بصری مجموعهٔ کانتور و نمایش مبنای سه"
+    title_en: "Cantor Set Ternary Visual Lab"
+    slogan_fa: "نمایش تعاملی مراحل حذف ثلث میانی و ارتباط نقاط باقی‌مانده با نمایش سه‌تایی بدون رقم یک"
+    slogan_en: "Interactive visualization of middle-thirds removal and base-3 representations without digit 1"
+    msc_primary: '54D30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "cantor-set-construction-and-properties"
+    sources:
+      - "rudin-pma-3e#Sec2.44:p41-42"
+
+  - slug: "separated-sets-and-connectedness"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "مجموعه‌های جداشده و همبندی"
+    title_en: "Separated Sets and Connectedness (2.45-2.46)"
+    slogan_fa: "تعریف دو مجموعهٔ جداشده و مجموعهٔ همبند همراه با تمایز میان مجزا بودن و جداشده بودن"
+    slogan_en: "Definition of separated sets and connected sets, distinguishing disjoint from separated"
+    msc_primary: '54D05'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "closure-of-a-set-and-supremum-membership"
+    sources:
+      - "rudin-pma-3e#Sec2.45-2.46:p42-43"
+
+  - slug: "theorem-connected-subsets-of-r"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیهٔ مشخصه‌سازی زیرمجموعه‌های همبند خط حقیقی"
+    title_en: "Theorem Connected Subsets of R Are Intervals (Theorem 2.47)"
+    slogan_fa: "زیرمجموعه‌ای از اعداد حقیقی همبند است اگر و تنها اگر خاصیت میانی بازه‌ها را داشته باشد"
+    slogan_en: "A subset E of R is connected iff whenever x, y in E and x < z < y, then z in E"
+    msc_primary: '54D05'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "separated-sets-and-connectedness"
+    sources:
+      - "rudin-pma-3e#Sec2.47:p43"
+
+  - slug: "proof-connected-subsets-of-r"
+    template: "BP-04"
+    kind: "proof"
+    subtype: "rigorous"
+    status: "draft"
+    title_fa: "برهان مشخصه‌سازی زیرمجموعه‌های همبند خط حقیقی"
+    title_en: "Proof of Characterization of Connected Subsets of R"
+    slogan_fa: "اثبات دوطرفه با برش در نقطهٔ غایب برای یک سو و استفاده از سوپریمم در سوی دیگر"
+    slogan_en: "Two-way proof using a cut at a missing point and supremum membership in closure"
+    msc_primary: '54D05'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "procedural"
+    dok: 3
+    proof_methods:
+      - "contradiction"
+      - "topological"
+    is_constructive: false
+    verification_tier: "L0_schema"
+    rel_proves:
+      - "theorem-connected-subsets-of-r"
+    rel_requires:
+      - "theorem-connected-subsets-of-r"
+      - "closure-of-a-set-and-supremum-membership"
+    sources:
+      - "rudin-pma-3e#Sec2.47:p43"
+
+  - slug: "ch08-rudin-basic-topology-handout"
+    template: "BP-16"
+    kind: "collection"
+    subtype: "chapter_handout"
+    status: "draft"
+    title_fa: "درسنامهٔ فصل ۸ توپولوژی مقدماتی"
+    title_en: "Chapter 8 Handout Rudin Basic Topology"
+    slogan_fa: "درسنامهٔ خطی و یکپارچهٔ فصل هشتم شامل فضاهای متری، فشردگی، هاینه بورل، مجموعهٔ کانتور و همبندی"
+    slogan_en: "Linear chapter handout covering metric spaces, compactness, Heine-Borel, Cantor set, and connectedness"
+    msc_primary: '54E35'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "metric-spaces-and-standard-examples"
+      - "theorem-heine-borel"
+      - "theorem-connected-subsets-of-r"
+    sources:
+      - "rudin-pma-3e#Chap2:p24-43"

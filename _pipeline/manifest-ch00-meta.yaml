@@ -1,0 +1,61 @@
+schema_version: "2.0.0"
+course_slug: "foundations-to-topology"
+course_title_fa: "از منطق و برهان تا توپولوژی متری"
+theory_scope: "theory-foundations-to-topology"
+chapter_folder: ""
+chapter_id: "ch00-foundations"
+chapter_title_fa: "چارچوب نظری و نقشهٔ راه"
+standing_assumptions:
+  - "All definitions, theorems, truth tables, and proofs are grounded verbatim in Velleman 3rd ed., Halmos Naive Set Theory, and Rudin 3rd ed."
+  - "Natural numbers convention: conv_nat=positive_only (N={1,2,3,...}); zero-included naturals written N_0={0,1,2,...}."
+  - "Stage 1 authored in academic English (lang=en); Stage 2 translates to Persian via _pipeline/phase-0.md glossary."
+
+atoms:
+  - slug: "theory-foundations-to-topology"
+    template: "BP-19"
+    kind: "theory"
+    subtype: "foundation"
+    status: "draft"
+    title_fa: "چارچوب نظری و قراردادهای دوره"
+    title_en: "Foundational Theory and Conventions"
+    slogan_fa: 'قراردادهای یکدست منطق، نظریهٔ مجموعه‌ها و توپولوژی متری در سراسر دوره'
+    slogan_en: 'Unified conventions across Velleman, Halmos, and Rudin Chapters 1-2'
+    msc_primary: "00-01"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    conv_nat: "positive_only"
+    conv_compact: "open_cover_only"
+    conv_composition_order: "right_to_left"
+    sources:
+      - "velleman-3e#Preface"
+      - "halmos-nst#Preface"
+      - "rudin-pma-3e#Ch1-2"
+
+  - slug: "overview"
+    template: "SC-04"
+    kind: "collection"
+    subtype: "roadmap"
+    status: "draft"
+    title_fa: "نقشهٔ راه دوره از منطق و برهان تا توپولوژی متری"
+    title_en: "Course Overview - From Logic and Proofs to Metric Topology"
+    slogan_fa: 'مسیر خودبسندهٔ وِلمن، هالموس و رودین تا پایان فصل دوم آنالیز حقیقی'
+    slogan_en: 'Self-contained curriculum from Velleman and Halmos through Rudin Chapter 2'
+    msc_primary: "00-01"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "metacognitive"
+    dok: 2
+    rel_requires:
+      - "theory-foundations-to-topology"
+    sources:
+      - "velleman-3e#Ch1-3,6"
+      - "halmos-nst#Sec1-15,22-23"
+      - "rudin-pma-3e#Ch1-2"

@@ -1,0 +1,356 @@
+schema_version: "2.0.0"
+course_slug: "foundations-to-topology"
+course_title_fa: "از منطق و برهان تا توپولوژی متری"
+theory_scope: "theory-foundations-to-topology"
+chapter_folder: "ch07-real-and-euclidean-spaces"
+chapter_id: "ch07-real-and-euclidean-spaces"
+chapter_title_fa: "فصل ۷ میدان اعداد حقیقی و فضای اقلیدسی"
+standing_assumptions:
+  - "All definitions, axioms, propositions, and theorems come strictly from Rudin Principles of Mathematical Analysis (3rd ed., 1976), Chapter 1 Core (1.1-1.21, 1.36-1.37)."
+  - "conv_nat: positive_only (N = {1, 2, 3, ...}, matching Rudin's positive integer set J)."
+  - "conv_composition_order: right_to_left ((g o f)(x) = g(f(x)))."
+
+atoms:
+  - slug: "theorem-irrationality-of-sqrt2"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیهٔ گنگ بودن جذر دو و فقدان کران گویا"
+    title_en: "Irrationality of sqrt(2) and Gaps in the Rationals"
+    slogan_fa: "هیچ عدد گویایی با مربع برابر دو وجود ندارد و مجموعه‌های متناظر در گویاها فاقد ماکزیمم و مینیمم‌اند"
+    slogan_en: "No rational number satisfies p^2 = 2, exposing order gaps in Q"
+    msc_primary: '26A03'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "strategy-reexpressing-negations-and-contradiction"
+    sources:
+      - "rudin-pma-3e#Sec1.1:p1-2"
+
+  - slug: "proof-irrationality-of-sqrt2"
+    template: "BP-04"
+    kind: "proof"
+    subtype: "rigorous"
+    status: "draft"
+    title_fa: "برهان گنگ بودن جذر دو"
+    title_en: "Proof of Irrationality of sqrt(2)"
+    slogan_fa: "برهان خلف با فرض کسر ساده‌شده و رسیدن به زوج بودن همزمان صورت و مخرج"
+    slogan_en: "Proof by contradiction using lowest-terms rational representation and parity"
+    msc_primary: '26A03'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "procedural"
+    dok: 3
+    rel_proves:
+      - "theorem-irrationality-of-sqrt2"
+    rel_requires:
+      - "theorem-irrationality-of-sqrt2"
+    sources:
+      - "rudin-pma-3e#Sec1.1:p1-2"
+
+  - slug: "ordered-set-and-least-upper-bound-property"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "مجموعهٔ مرتب و خاصیت کوچک‌ترین کران بالا"
+    title_en: "Ordered Sets and the Least-Upper-Bound Property"
+    slogan_fa: "تعریف ترتیب اکید، کران بالا و پایین، سوپریمم، اینفیمم و خاصیت کوچک‌ترین کران بالا"
+    slogan_en: "Strict order, upper and lower bounds, supremum, infimum, and the least-upper-bound property"
+    msc_primary: '26A03'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "partial-and-total-orders"
+      - "bounds-supremum-and-well-ordered-sets"
+    sources:
+      - "rudin-pma-3e#Sec1.5-1.10:p3-4"
+
+  - slug: "theorem-lub-implies-glb"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیهٔ هم‌ارزی خاصیت کوچک‌ترین کران بالا و بزرگ‌ترین کران پایین"
+    title_en: "Least-Upper-Bound Property Implies Greatest-Lower-Bound Property"
+    slogan_fa: "هر مجموعهٔ مرتب با خاصیت کوچک‌ترین کران بالا، خاصیت بزرگ‌ترین کران پایین را نیز دارد"
+    slogan_en: "Every ordered set with the least-upper-bound property also has the greatest-lower-bound property"
+    msc_primary: '26A03'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "ordered-set-and-least-upper-bound-property"
+    sources:
+      - "rudin-pma-3e#Sec1.11:p5"
+
+  - slug: "field-axioms-and-arithmetic-props"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "اصول موضوع میدان و خواص جبری جمع و ضرب"
+    title_en: "Field Axioms and Arithmetic Properties"
+    slogan_fa: "اصول جمع، ضرب و توزیع‌پذیری در میدان و پیامدهای پایه‌ای مانند قانون حذف و یکتایی همانی"
+    slogan_en: "Addition, multiplication, and distributive axioms of a field and their basic arithmetic consequences"
+    msc_primary: '12J15'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "theorem-irrationality-of-sqrt2"
+    sources:
+      - "rudin-pma-3e#Sec1.12-1.16:p5-7"
+
+  - slug: "ordered-field-and-order-props"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "میدان مرتب و خواص سازگاری ترتیب با عملیات جبری"
+    title_en: "Ordered Fields and Order-Arithmetic Properties"
+    slogan_fa: "میدانی با ترتیب سازگار با جمع و ضرب و پیامدهای آن برای علامت‌ها و نامساوی‌ها"
+    slogan_en: "A field equipped with an order compatible with addition and multiplication and its sign inequalities"
+    msc_primary: '12J15'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "ordered-set-and-least-upper-bound-property"
+      - "field-axioms-and-arithmetic-props"
+    sources:
+      - "rudin-pma-3e#Sec1.17-1.18:p7-8"
+
+  - slug: "pitfall-supremum-vs-maximum"
+    template: "BP-14"
+    kind: "pitfall"
+    subtype: "misconception"
+    status: "draft"
+    title_fa: "خطاهای رایج در تمایز سوپریمم و ماکزیمم"
+    title_en: "Common Pitfalls Distinguishing Supremum from Maximum"
+    slogan_fa: "پرهیز از فرض عضویت سوپریمم در مجموعه، خلط کران بالا با سوپریمم و نادیده گرفتن شرط ناتهی بودن"
+    slogan_en: "Avoiding confusion between supremum and maximum, arbitrary upper bounds, and nonemptiness hypotheses"
+    msc_primary: '26A03'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "evaluate"
+    bloom_knowledge: "metacognitive"
+    dok: 3
+    rel_requires:
+      - "ordered-set-and-least-upper-bound-property"
+      - "theorem-lub-implies-glb"
+    sources:
+      - "rudin-pma-3e#Sec1.7-1.11:p4-5"
+
+  - slug: "real-field-existence-theorem"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیهٔ وجود میدان مرتب اعداد حقیقی"
+    title_en: "Existence of the Ordered Field of Real Numbers"
+    slogan_fa: "وجود میدان مرتب R دارای خاصیت کوچک‌ترین کران بالا و شامل میدان گویاها به‌عنوان زیرمیدان"
+    slogan_en: "Existence of an ordered field R with the least-upper-bound property containing Q as a subfield"
+    msc_primary: '26A03'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "ordered-field-and-order-props"
+      - "theorem-lub-implies-glb"
+    sources:
+      - "rudin-pma-3e#Sec1.19:p8-9"
+
+  - slug: "archimedean-property-and-density-of-q"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "خاصیت ارشمیدسی و چگالی اعداد گویا در اعداد حقیقی"
+    title_en: "The Archimedean Property and Density of Q in R"
+    slogan_fa: "نبود کران بالا برای مضرب‌های طبیعی یک عدد مثبت و وجود عدد گویا میان هر دو عدد حقیقی متمایز"
+    slogan_en: "Unboundedness of positive integer multiples and existence of a rational between any two distinct reals"
+    msc_primary: '26A03'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "real-field-existence-theorem"
+    sources:
+      - "rudin-pma-3e#Sec1.20:p9"
+
+  - slug: "theorem-existence-of-nth-roots"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیهٔ وجود و یکتایی ریشهٔ nام اعداد حقیقی مثبت"
+    title_en: "Existence and Uniqueness of Positive nth Roots"
+    slogan_fa: "برای هر عدد حقیقی مثبت و هر عدد طبیعی n، دقیقاً یک عدد حقیقی مثبت با توان n برابر آن وجود دارد"
+    slogan_en: "Every positive real number has a unique positive nth root for every positive integer n"
+    msc_primary: '26A03'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "archimedean-property-and-density-of-q"
+    sources:
+      - "rudin-pma-3e#Sec1.21:p10-11"
+
+  - slug: "proof-existence-of-nth-roots"
+    template: "BP-04"
+    kind: "proof"
+    subtype: "rigorous"
+    status: "draft"
+    title_fa: "برهان قضیهٔ وجود ریشهٔ nام"
+    title_en: "Proof of Existence of Positive nth Roots"
+    slogan_fa: "ساخت ریشه با سوپریمم مجموعهٔ کران‌دار و رد نامساوی‌های اکید با اتحاد تفاضل توان‌ها"
+    slogan_en: "Constructing the root via supremum and ruling out strict inequalities with the binomial difference bound"
+    msc_primary: '26A03'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "procedural"
+    dok: 4
+    rel_proves:
+      - "theorem-existence-of-nth-roots"
+    rel_requires:
+      - "theorem-existence-of-nth-roots"
+    sources:
+      - "rudin-pma-3e#Sec1.21:p10-11"
+
+  - slug: "euclidean-space-inner-product-and-norm"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "فضای اقلیدسی، ضرب داخلی و نرم اقلیدسی"
+    title_en: "Euclidean Space, Inner Product, and Norm"
+    slogan_fa: "تعریف فضای برداری R^k، ضرب داخلی استاندارد و طول اقلیدسی بردارها"
+    slogan_en: "Definition of the k-dimensional real vector space R^k, standard inner product, and Euclidean norm"
+    msc_primary: '26B99'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "real-field-existence-theorem"
+      - "theorem-existence-of-nth-roots"
+    sources:
+      - "rudin-pma-3e#Sec1.36:p16"
+
+  - slug: "theorem-cauchy-schwarz-and-triangle-inequality"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "نامساوی کوشی-شوارتز و نامساوی مثلثی در فضای اقلیدسی"
+    title_en: "Cauchy-Schwarz and Triangle Inequalities in R^k"
+    slogan_fa: "کران‌داری ضرب داخلی با حاصل‌ضرب نرم‌ها و خواص متری نرم اقلیدسی در R^k"
+    slogan_en: "Inner product bound by product of norms and metric norm properties in Euclidean space R^k"
+    msc_primary: '26D15'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "euclidean-space-inner-product-and-norm"
+    sources:
+      - "rudin-pma-3e#Sec1.37:p16-17"
+
+  - slug: "proof-cauchy-schwarz-and-triangle-inequality"
+    template: "BP-04"
+    kind: "proof"
+    subtype: "rigorous"
+    status: "draft"
+    title_fa: "برهان نامساوی کوشی-شوارتز و نامساوی مثلثی"
+    title_en: "Proof of Cauchy-Schwarz and Triangle Inequalities"
+    slogan_fa: "اثبات نامساوی کوشی-شوارتز با نامنفی بودن مجموع مربعات و استنتاج نامساوی مثلثی از بسط نرم"
+    slogan_en: "Proving Cauchy-Schwarz via nonnegativity of sums of squares and deducing the triangle inequality"
+    msc_primary: '26D15'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "procedural"
+    dok: 4
+    rel_proves:
+      - "theorem-cauchy-schwarz-and-triangle-inequality"
+    rel_requires:
+      - "theorem-cauchy-schwarz-and-triangle-inequality"
+    sources:
+      - "rudin-pma-3e#Sec1.37:p16-17"
+
+  - slug: "ch07-real-and-euclidean-spaces-handout"
+    template: "BP-16"
+    kind: "collection"
+    subtype: "chapter_handout"
+    status: "draft"
+    title_fa: "جزوهٔ جمع‌بندی فصل ۷ میدان اعداد حقیقی و فضای اقلیدسی"
+    title_en: "Chapter 7 Handout: Real and Euclidean Spaces"
+    slogan_fa: "مرور یکپارچهٔ ترتیب، میدان مرتب، کامل بودن R، خاصیت ارشمیدسی، ریشهٔ nام و فضای اقلیدسی R^k"
+    slogan_en: "Unified summary of order, ordered fields, completeness of R, Archimedean property, nth roots, and R^k"
+    msc_primary: '26A03'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "theorem-irrationality-of-sqrt2"
+      - "real-field-existence-theorem"
+      - "archimedean-property-and-density-of-q"
+      - "theorem-cauchy-schwarz-and-triangle-inequality"
+    sources:
+      - "rudin-pma-3e#Sec1.1-1.21,1.36-1.37:p1-11,16-17"

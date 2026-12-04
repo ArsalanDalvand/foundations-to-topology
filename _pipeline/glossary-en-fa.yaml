@@ -1,0 +1,724 @@
+schema_version: "1.0.0"
+course_slug: "foundations-to-topology"
+status: "locked"
+created: "2026-12-04T04:45:00Z"
+updated: "2026-12-04T04:53:00Z"
+references:
+  - id: "rudin-fa"
+    work: "اصول آنالیز ریاضی (والتر رودین، ترجمهٔ علی‌اکبر عالم‌زاده، انتشارات علمی و فنی، ۱۳۶۲)"
+  - id: "lin-fa"
+    work: "نظریهٔ مجموعه‌ها و کاربردهای آن (شو وینگ تی. لین و یو-فنگ لین، ترجمهٔ امید رسولیان، ویراستهٔ دکتر منوچهر وصال، مرکز نشر دانشگاهی، ۱۳۶۸/۱۳۸۸)"
+  - id: "ims-glossary"
+    work: "واژه‌نامهٔ مصوب انجمن ریاضی ایران و شیوه‌نامه نگارش (MK-00SG01 / MK-00SG12)"
+
+sections:
+  - id: "01_logic_and_quantifiers"
+    title_fa: "بخش ۱ — منطق گزاره‌ای و منطق سوری (فصل‌های ۱ و ۲)"
+    entries:
+      - en: "statement / proposition"
+        fa: "گزاره"
+        source_ref: "lin-fa#p4,235 (رسولیان/وصال)"
+        forbidden: ["استیتمنت", "عبارت منطقی"]
+        note: "برای جملات خبری دارای ارزش راستی درست یا نادرست"
+      - en: "truth value"
+        fa: "ارزش راستی"
+        source_ref: "lin-fa#p235"
+        forbidden: ["مقدار حقیقت"]
+        note: "مقادیر: «درست» (T) و «نادرست» (F)"
+      - en: "deductive validity"
+        fa: "اعتبار استنتاجی"
+        source_ref: "lin-fa#p221,235 (استدلال قیاسی) + title_fa"
+        forbidden: ["ولیدیتی"]
+        note: "استدلال معتبر است هرگاه امکان نداشته باشد مقدمات درست و نتیجه نادرست باشد"
+      - en: "logical form"
+        fa: "صورت منطقی"
+        source_ref: "lin-fa#p221 (درستی صوری)"
+        forbidden: ["فرم منطقی"]
+      - en: "connective"
+        fa: "رابط منطقی"
+        source_ref: "lin-fa#p221 (رابط)"
+        forbidden: ["کانکتیو", "اتصال‌دهنده"]
+      - en: "negation"
+        fa: "نقیض"
+        symbol: "$\\neg P$"
+        source_ref: "lin-fa#p222,235"
+        forbidden: ["نگیشن", "منفی‌سازی"]
+        note: "در اسم/صفت از «نقیض» (مثلاً نقیضِ P) و برای عمل از «نفی کردن» استفاده شود"
+      - en: "conjunction"
+        fa: "عطف (ترکیب عطفی)"
+        symbol: "$P \\land Q$"
+        source_ref: "lin-fa#p221 (عاطف، ترکیب عطفی) + phase-0"
+        forbidden: ["کانجانکشن"]
+      - en: "disjunction"
+        fa: "فصل (ترکیب فصلی)"
+        symbol: "$P \\lor Q$"
+        source_ref: "lin-fa#p221 (ترکیب فصلی) + phase-0"
+        forbidden: ["دیسجانکشن"]
+      - en: "inclusive or"
+        fa: "یای شمولی"
+        source_ref: "lin-fa#p222 (یای شمول)"
+        forbidden: ["او-ی فراگیر"]
+      - en: "exclusive or"
+        fa: "یای طردی (مانع جمع)"
+        source_ref: "lin-fa#p221 (یای مانع جمع) + title_fa"
+        forbidden: ["ایکس‌اور در نثر"]
+      - en: "truth table"
+        fa: "جدول ارزش"
+        source_ref: "lin-fa#p223 (جدول ارزش)"
+        forbidden: ["تروث تیبل", "جدول حقیقت"]
+      - en: "tautology"
+        fa: "همان‌گو"
+        source_ref: "ims-glossary (همان‌گو) + lin-fa#p4,223,235 (راستگو)"
+        forbidden: ["راست‌گوهر", "توتولوژی"]
+        note: "«همان‌گو» در منطق فارسی امروز شفاف‌تر و روان‌تر است (در نخستین حضور معادل «راست‌گو» در لین و لین یادآوری می‌شود)"
+      - en: "contradiction"
+        fa: "تناقض"
+        source_ref: "lin-fa#p4"
+        forbidden: ["کانترادیکشن"]
+      - en: "logically equivalent"
+        fa: "هم‌ارز منطقی"
+        symbol: "$\\equiv$"
+        source_ref: "lin-fa#p222"
+        forbidden: ["اکوییوالنت منطقی", "معادل منطقی"]
+      - en: "conditional statement"
+        fa: "گزارهٔ شرطی"
+        symbol: "$P \\to Q$"
+        source_ref: "lin-fa#p221"
+        forbidden: ["بیانیه شرطی"]
+      - en: "antecedent / consequent"
+        fa: "مقدم / تالی"
+        source_ref: "lin-fa#p235 + phase-0"
+        forbidden: ["پیشایند / پسایند"]
+      - en: "converse"
+        fa: "عکس (شرطی)"
+        symbol: "$Q \\to P$"
+        source_ref: "phase-0 + ims-glossary"
+        forbidden: ["وارون شرطی"]
+        note: "عکس ($Q \\to P$) را با نقیض طرفین / inverse ($\\neg P \\to \\neg Q$) یا عکس نقیض ($\\neg Q \\to \\neg P$) اشتباه نگیرید"
+      - en: "contrapositive"
+        fa: "عکس نقیض"
+        symbol: "$\\neg Q \\to \\neg P$"
+        source_ref: "lin-fa#p221,235"
+        forbidden: ["کنتراپوزیتیو"]
+      - en: "biconditional"
+        fa: "دوشرطی"
+        symbol: "$P \\leftrightarrow Q$"
+        source_ref: "lin-fa#p220,235"
+        forbidden: ["بای‌کاندیشنال"]
+      - en: "vacuous truth"
+        fa: "درستیِ تهی (بی‌موضوع)"
+        source_ref: "title_fa + ims-glossary"
+        forbidden: ["حقیقت خلاء"]
+      - en: "free variable / bound variable"
+        fa: "متغیر آزاد / متغیر مقید"
+        source_ref: "title_fa + ims-glossary"
+        forbidden: ["متغیر بسته"]
+      - en: "truth set"
+        fa: "مجموعهٔ درستی"
+        source_ref: "title_fa + ims-glossary"
+        forbidden: ["مجموعه حقیقت"]
+      - en: "predicate / open sentence"
+        fa: "گزاره‌نما (محمول)"
+        source_ref: "lin-fa#p223,235 (گزاره‌نما)"
+        forbidden: ["جمله باز"]
+      - en: "universe of discourse / domain"
+        fa: "دامنهٔ سخن (عالم سخن)"
+        source_ref: "lin-fa#p221,224 (حوزهٔ/عالم سخن)"
+        forbidden: ["جهان گفتگو"]
+      - en: "universal quantifier"
+        fa: "سور عمومی"
+        symbol: "$\\forall$"
+        source_ref: "lin-fa#p224"
+        forbidden: ["سور جهانی"]
+      - en: "existential quantifier"
+        fa: "سور وجودی"
+        symbol: "$\\exists$"
+        source_ref: "lin-fa#p221"
+        forbidden: ["کوانتیفایر وجودی"]
+      - en: "quantifier negation / distribution"
+        fa: "نقیض سور / پخش‌پذیری سور"
+        source_ref: "lin-fa#p223,231"
+        forbidden: ["توزیع‌پذیری سور"]
+      - en: "subset / proper subset"
+        fa: "زیرمجموعه / زیرمجموعهٔ اکید"
+        symbol: "$A \\subseteq B$, $A \\subsetneq B$"
+        source_ref: "rudin-fa#p3,447 (زیرمجموعه، حقیقی) + ims-glossary (اکید/سره)"
+        forbidden: ["زیرمجموعه خاص", "زیرمجموعه واقعی"]
+        note: "عالم‌زاده «زیرمجموعهٔ حقیقی» می‌نویسد؛ در این دوره «زیرمجموعهٔ اکید» قفل و معادل قدیمی در نخستین حضور یادآوری می‌شود"
+      - en: "power set"
+        fa: "مجموعهٔ توانی"
+        symbol: "$\\mathcal{P}(A)$"
+        source_ref: "lin-fa#p220 + phase-0"
+        forbidden: ["پاورست", "مجموعه توان"]
+      - en: "indexed family of sets"
+        fa: "خانوادهٔ اندیس‌دار مجموعه‌ها"
+        symbol: "$\\{A_i\\}_{i \\in I}$"
+        source_ref: "lin-fa#p4 + rudin-fa#p448 (شاخص/اندیس)"
+        forbidden: ["فامیل اندیسی"]
+
+  - id: "02_proof_strategies_and_induction"
+    title_fa: "بخش ۲ — استراتژی‌های برهان، استقرا و خوش‌ترتیبی (فصل‌های ۳ و ۴)"
+    entries:
+      - en: "givens / goal"
+        fa: "مفروض‌ها (داده‌ها) / هدف"
+        source_ref: "phase-0 + lin-fa#p223 (مقدمات)"
+        forbidden: ["گیونز", "هدف اثباتی خام"]
+      - en: "scratch work"
+        fa: "چرک‌نویس استراتژی"
+        source_ref: "phase-0"
+        forbidden: ["کار خط‌خورده", "اسکرچ"]
+      - en: "direct proof / indirect proof"
+        fa: "برهان مستقیم / برهان غیرمستقیم"
+        source_ref: "lin-fa#p231"
+        forbidden: ["اثبات دایرکت"]
+      - en: "proof by contradiction"
+        fa: "برهان خلف"
+        source_ref: "lin-fa#p231"
+        forbidden: ["برهان با تناقض"]
+      - en: "proof by contrapositive"
+        fa: "برهان به عکس نقیض"
+        source_ref: "lin-fa#p221,235"
+        forbidden: ["برهان کانتراپوزیتیو"]
+      - en: "proof by cases"
+        fa: "برهان با بررسی حالت‌ها (حالت‌بندی)"
+        source_ref: "title_fa + ims-glossary"
+        forbidden: ["برهان بر اساس موارد"]
+      - en: "modus ponens / modus tollens"
+        fa: "قیاس استثنایی (وضع مقدم) / قیاس دفع (رفع تالی)"
+        source_ref: "lin-fa#p222,235 + phase-0"
+        forbidden: ["مدوس پوننس", "مدوس تولنس"]
+      - en: "existence and uniqueness"
+        fa: "وجود و یکتایی"
+        symbol: "$\\exists! x$"
+        source_ref: "ims-glossary + title_fa"
+        forbidden: ["منحصربه‌فرد بودن در برهان"]
+      - en: "counterexample"
+        fa: "مثال نقض"
+        source_ref: "lin-fa#p221"
+        forbidden: ["ضدمثال", "کانتر اگزمپل"]
+      - en: "pitfall"
+        fa: "دام (خطای رایج)"
+        source_ref: "02-YAML + 04-Callouts (دام آموزشی)"
+        forbidden: ["تله"]
+        note: "در فصل‌های ۳ و ۴ بعضی عنوان‌ها با «تله» ثبت شده‌اند؛ در نسخهٔ استاندارد همه به «دام» یکدست می‌شوند"
+      - en: "mathematical induction"
+        fa: "استقرای ریاضی"
+        source_ref: "lin-fa#p222,225"
+        forbidden: ["استنتاج ریاضی"]
+      - en: "base case / induction step"
+        fa: "پایهٔ استقرا / گام استقرا"
+        source_ref: "ims-glossary + title_fa"
+        forbidden: ["مورد پایه", "قدم استقرا"]
+      - en: "induction hypothesis"
+        fa: "فرض استقرا"
+        source_ref: "lin-fa#p222"
+        forbidden: ["هیپوتز استقرا"]
+      - en: "strong induction"
+        fa: "استقرای قوی"
+        source_ref: "ims-glossary"
+        forbidden: ["استقرای محکم"]
+      - en: "recursive definition"
+        fa: "تعریف بازگشتی"
+        source_ref: "ims-glossary"
+        forbidden: ["تعریف ریکرسیو"]
+      - en: "well-ordering principle"
+        fa: "اصل خوش‌ترتیبی"
+        source_ref: "lin-fa#p224"
+        forbidden: ["اصل خوب‌مرتب‌سازی"]
+      - en: "tromino (L-shaped tile)"
+        fa: "کاشی L-شکل (ترومینو)"
+        source_ref: "phase-0"
+        forbidden: ["ترومینوی سه مربعی نامتقارن"]
+
+  - id: "03_sets_relations_and_functions"
+    title_fa: "بخش ۳ — مجموعه‌ها، روابط و توابع به روایت هالموس (فصل ۵)"
+    entries:
+      - en: "axiom of extension"
+        fa: "اصل موضوع گسترش"
+        source_ref: "halmos-nst + title_fa"
+        forbidden: ["اصل امتداد"]
+      - en: "axiom of specification"
+        fa: "اصل موضوع تصریح"
+        source_ref: "lin-fa#p220 (اصل موضوع تصریح)"
+        forbidden: ["اصل مشخص‌سازی", "اصل جداسازی خام"]
+        note: "در ویراست دکتر وصال در لین و لین دقیقاً «تصریح مجموعه‌ها / اصل موضوع تصریح» به‌کار رفته است"
+      - en: "Russell's paradox"
+        fa: "پارادوکس راسل"
+        source_ref: "lin-fa#p231"
+        forbidden: ["تناقض راسل"]
+      - en: "unrestricted comprehension"
+        fa: "ادراک نامحدود"
+        source_ref: "title_fa + ims-glossary"
+        forbidden: ["درک نامقید"]
+      - en: "axiom of pairing"
+        fa: "اصل موضوع جفت‌سازی"
+        source_ref: "title_fa + ims-glossary"
+        forbidden: ["اصل زوج‌سازی"]
+      - en: "axiom of unions / axiom of powers"
+        fa: "اصل موضوع اجتماع / اصل موضوع توان"
+        source_ref: "lin-fa#p220 (اصل موضوع مجموعه‌های توانی)"
+        forbidden: ["اصل اتحاد"]
+      - en: "union / intersection"
+        fa: "اجتماع / اشتراک"
+        symbol: "$\\cup$, $\\cap$"
+        source_ref: "rudin-fa#p439"
+        forbidden: ["اتحاد مجموعه‌ها", "تقاطع مجموعه‌ها"]
+      - en: "set difference / relative complement"
+        fa: "تفاضل مجموعه‌ها / متمم نسبی"
+        symbol: "$A \\setminus B$"
+        source_ref: "rudin-fa#p453 (متمم) + lin-fa#p220 (متمم‌گیری)"
+        forbidden: ["تفریق مجموعه‌ها"]
+      - en: "ordered pair"
+        fa: "زوج مرتب"
+        symbol: "$(a, b)$"
+        source_ref: "rudin-fa#p456 (جفت مرتب) + lin-fa"
+        forbidden: ["جفت منظم"]
+        note: "در متون فارسی مجموعه‌ها «زوج مرتب» استاندارد تثبیت‌شده است"
+      - en: "Cartesian product"
+        fa: "حاصل‌ضرب دکارتی (ضرب دکارتی)"
+        symbol: "$A \\times B$"
+        source_ref: "lin-fa#p220"
+        forbidden: ["محصول کارتزین"]
+      - en: "binary relation"
+        fa: "رابطهٔ دوتایی"
+        source_ref: "lin-fa#p68 + title_fa"
+        forbidden: ["ریلیشن دوتایی"]
+      - en: "domain / range / codomain"
+        fa: "دامنه / برد / هم‌دامنه"
+        source_ref: "lin-fa#p231 (برد تابع) + rudin-fa#p441 (برد)"
+        forbidden: ["دومین", "رنج", "مقصد تابع"]
+      - en: "reflexive / symmetric / transitive"
+        fa: "بازتابی / متقارن / متعدی"
+        source_ref: "rudin-fa#p444 (تعدی) + ims-glossary"
+        forbidden: ["رفلکسیو", "تراگذری"]
+      - en: "equivalence relation / equivalence class"
+        fa: "رابطهٔ هم‌ارزی / ردهٔ هم‌ارزی"
+        symbol: "$x / R$"
+        source_ref: "lin-fa#p221 + rudin-fa#p447"
+        forbidden: ["کلاس هم‌ارزی", "رابطه معادل"]
+      - en: "partition"
+        fa: "افراز"
+        source_ref: "lin-fa#p223 + rudin-fa#p440"
+        forbidden: ["پارتیشن", "بخش‌بندی"]
+      - en: "restriction / extension"
+        fa: "تحدید / توسیع"
+        symbol: "$f|_A$"
+        source_ref: "rudin-fa#p443,444 (تحدید، توسیع)"
+        forbidden: ["محدودسازی", "گسترش تابع"]
+      - en: "characteristic function"
+        fa: "تابع مشخصه"
+        symbol: "$\\chi_A$"
+        source_ref: "lin-fa#p220 + rudin-fa#p443"
+        forbidden: ["تابع ویژگی"]
+      - en: "direct image / inverse image (preimage)"
+        fa: "تصویر مستقیم / تصویر وارون (پیش‌تصویر)"
+        symbol: "$f(A)$, $f^{-1}(B)$"
+        source_ref: "rudin-fa#p444,456 (تصویر/نقش معکوس) + lin-fa#p222,223 (نگاره/پیشنگاره)"
+        forbidden: ["ایمیج مستقیم", "پری‌ایمیج"]
+        note: "«تصویر» (رودین) بر «نگاره» (لین و لین) ترجیح دارد؛ معادل «نگاره / پیش‌نگاره» یک‌بار در یادداشت توضیحی ذکر می‌شود"
+      - en: "composition of functions"
+        fa: "ترکیب توابع"
+        symbol: "$g \\circ f$"
+        source_ref: "rudin-fa#p443 + lin-fa#pسه"
+        forbidden: ["کامپوزیشن"]
+      - en: "injective (one-to-one)"
+        fa: "یک‌به‌یک"
+        source_ref: "rudin-fa#p443 + lin-fa#pچهار + 01-StyleGuide"
+        forbidden: ["انژکسیون", "اینجکتیو"]
+        note: "در فهرست قدیمی لین و لین «انژکسیون» بود ولی خود عنوان کتاب «یک‌به‌یک» است و شیوه‌نامه ۰۱ نیز «یک‌به‌یک» را قفل کرده است"
+      - en: "surjective (onto)"
+        fa: "پوشا"
+        source_ref: "rudin-fa#p441 (برو/into) + 01-StyleGuide + ims-glossary"
+        forbidden: ["سورجکتیو", "پوششی", "رو"]
+        note: "در عنوان لین و لین «پوششی» آمده اما معادل مصوب و رایج دانشگاهی و شیوه‌نامه ۰۱ «پوشا» است"
+      - en: "bijective (one-to-one correspondence)"
+        fa: "دوسویی (تناظر یک‌به‌یک)"
+        source_ref: "lin-fa#pچهار (دوسویی) + rudin-fa#p444 (تناظر یک به یک) + 01-StyleGuide"
+        forbidden: ["بایجکتیو", "دوسویه"]
+        note: "برای صفت «دوسویی» (بر «دوسویه» ترجیح دارد) و برای اسم نگاشت «تناظر یک‌به‌یک» به کار رود"
+      - en: "inverse function"
+        fa: "تابع وارون (معکوس)"
+        symbol: "$f^{-1}$"
+        source_ref: "lin-fa#p222 (تابع وارون) + rudin-fa#p443,451 (معکوس)"
+        forbidden: ["اینورس"]
+
+  - id: "04_order_choice_and_countability"
+    title_fa: "بخش ۴ — ترتیب، اصل انتخاب و شمارش‌پذیری (فصل ۶ — هالموس + رودین ۲.۱–۲.۱۴)"
+    entries:
+      - en: "recursion theorem"
+        fa: "قضیهٔ بازگشت"
+        source_ref: "ims-glossary"
+        forbidden: ["قضیه ریکرژن"]
+      - en: "finite set / infinite set"
+        fa: "مجموعهٔ متناهی / مجموعهٔ نامتناهی"
+        source_ref: "rudin-fa#p454 + lin-fa#pچهار"
+        forbidden: ["بی‌نهایت مجموعه"]
+      - en: "pigeonhole principle"
+        fa: "اصل لانه‌کبوتری"
+        source_ref: "ims-glossary"
+        forbidden: ["اصل حفره کبوتر"]
+      - en: "partial order / partially ordered set"
+        fa: "ترتیب جزئی / مجموعهٔ مرتب جزئی"
+        source_ref: "lin-fa#p223"
+        forbidden: ["پارشیال اوردر"]
+      - en: "total (linear) order"
+        fa: "ترتیب کلی (ترتیب خطی)"
+        source_ref: "lin-fa#p222,223"
+        forbidden: ["ترتیب کامل به جای کلی"]
+        note: "از به کار بردن «کامل» به جای «کلی» پرهیز شود تا با complete/perfect تداخل نکند"
+      - en: "chain / antichain"
+        fa: "زنجیر / پادزنجیر"
+        source_ref: "rudin-fa#p447 + lin-fa#p220,231"
+        forbidden: ["چین"]
+      - en: "minimal / maximal element"
+        fa: "عضو مینیمال / عضو ماکسیمال"
+        source_ref: "lin-fa#p235 (ماکسیمال، کوچک‌ترین)"
+        forbidden: ["کمینه به جای مینیمال"]
+        note: "تمایز حیاتی: در ترتیب جزئی، مینیمال/ماکسیمال (هیچ‌چیز کوچک‌تر/بزرگ‌تر از آن نیست) با کوچک‌ترین/بزرگ‌ترین (با همه قابل مقایسه است) فرق دارد"
+      - en: "least / greatest element"
+        fa: "کوچک‌ترین عضو / بزرگ‌ترین عضو"
+        source_ref: "lin-fa#p235 (کوچک‌ترین عنصر) + rudin-fa#p4"
+        forbidden: ["کمینه مطلق با ابهام مینیمال"]
+      - en: "initial segment"
+        fa: "قطعهٔ آغازین (بخش آغازین)"
+        source_ref: "lin-fa#p235 (قطعه، قطعهٔ سره) + ims-glossary"
+        forbidden: ["سگمنت اولیه"]
+      - en: "well-ordered set"
+        fa: "مجموعهٔ خوش‌ترتیب"
+        source_ref: "lin-fa#p224"
+        forbidden: ["مجموعه خوب مرتب"]
+      - en: "axiom of choice"
+        fa: "اصل موضوع انتخاب"
+        symbol: "$\\mathsf{AC}$"
+        source_ref: "lin-fa#p220,235"
+        forbidden: ["اصل اختیار"]
+      - en: "choice function"
+        fa: "تابع انتخاب"
+        source_ref: "lin-fa#p220"
+        forbidden: ["تابع گزینش"]
+      - en: "equipotent / equipotence"
+        fa: "هم‌توان / هم‌توانی"
+        symbol: "$A \\sim B$"
+        source_ref: "lin-fa#pچهار,221 (همتوانی مجموعه‌ها)"
+        forbidden: ["هم‌قدرت"]
+      - en: "cardinal number"
+        fa: "عدد اصلی (کاردینال)"
+        source_ref: "rudin-fa#p449 + lin-fa#p220"
+        forbidden: ["عدد کاردینال خام بدون توضیح"]
+      - en: "Schröder–Bernstein theorem"
+        fa: "قضیهٔ شرودر–برنشتاین"
+        source_ref: "lin-fa#pچهار"
+        forbidden: ["کانتور-شرودر-برنشتاین بدون یادآوری"]
+      - en: "countable / at most countable / uncountable"
+        fa: "شمارا / حداکثر شمارا / ناشمارا"
+        source_ref: "lin-fa#p221,222 (شمارا، ناشمارا) + rudin-fa#p454 (شمارش‌پذیر، حداکثر شمارش‌پذیر، شمارش‌ناپذیر)"
+        forbidden: ["قابل شمارش", "بیشینه قابل شمارش"]
+        note: "«شمارا / حداکثر شمارا / ناشمارا» خوش‌آهنگ‌تر و برای یادگیرنده ساده‌تر است؛ در نخستین حضور یادداشت فصل ۶ و ۸ معادل رودین/عالم‌زاده («شمارش‌پذیر / شمارش‌ناپذیر») نیز ذکر و قرارداد هالموس در برابر رودین تبیین می‌شود"
+      - en: "Cantor's diagonal argument"
+        fa: "استدلال قطری کانتور"
+        source_ref: "rudin-fa#p449 (فرایند قطری)"
+        forbidden: ["روش مورب کانتور"]
+
+  - id: "05_real_field_and_euclidean_space"
+    title_fa: "بخش ۵ — میدان اعداد حقیقی و فضای اقلیدسی به روایت رودین (فصل ۷ — رودین فصل ۱)"
+    entries:
+      - en: "rational number / irrational number"
+        fa: "عدد گویا / عدد گنگ (اصم)"
+        symbol: "$\\mathbb{Q}$"
+        source_ref: "rudin-fa#p449"
+        forbidden: ["عدد غیرگویا به جای گنگ", "عدد نسبی"]
+      - en: "ordered set"
+        fa: "مجموعهٔ مرتب"
+        source_ref: "rudin-fa#p4,456"
+        forbidden: ["مجموعه ترتیب‌دار"]
+      - en: "bounded above / bounded below"
+        fa: "از بالا کران‌دار / از پایین کران‌دار"
+        source_ref: "rudin-fa#p4,454"
+        forbidden: ["محدود از بالا"]
+      - en: "upper bound / lower bound"
+        fa: "کران بالا / کران پایین"
+        source_ref: "rudin-fa#p4 + lin-fa#p235"
+        forbidden: ["حد بالا / حد پایین"]
+        note: "عالم‌زاده گاهی «کران بالایی / پایینی» نوشته ولی در استاندارد جدید «کران بالا / پایین» روان‌تر است و «حد بالا/پایین» صرفاً برای limsup/liminf است"
+      - en: "supremum (least upper bound)"
+        fa: "کوچک‌ترین کران بالا (سوپریمم)"
+        symbol: "$\\sup E$"
+        source_ref: "rudin-fa#p4,448"
+        forbidden: ["بیشترین کران بالا", "اکسترمم بالا"]
+      - en: "infimum (greatest lower bound)"
+        fa: "بزرگ‌ترین کران پایین (اینفیمم)"
+        symbol: "$\\inf E$"
+        source_ref: "rudin-fa#p4,440,441"
+        forbidden: ["کوچک‌ترین کران پایین"]
+      - en: "least-upper-bound property"
+        fa: "خاصیت کوچک‌ترین کران بالا"
+        source_ref: "rudin-fa#p4,5"
+        forbidden: ["ویژگی سوپرمم عامیانه"]
+      - en: "field / field axioms"
+        fa: "میدان / اصول موضوع میدان"
+        source_ref: "rudin-fa#p440,456"
+        forbidden: ["فیلد"]
+      - en: "ordered field"
+        fa: "میدان مرتب"
+        source_ref: "rudin-fa#p456"
+        forbidden: ["فیلد مرتب"]
+      - en: "real field"
+        fa: "میدان حقیقی"
+        symbol: "$\\mathbb{R}$"
+        source_ref: "rudin-fa#p456"
+        forbidden: ["میدان واقعی"]
+      - en: "subfield"
+        fa: "زیرمیدان"
+        source_ref: "rudin-fa#p447"
+        forbidden: ["ساب‌فیلد"]
+      - en: "Dedekind cut"
+        fa: "بریدگی ددکیند"
+        source_ref: "rudin-fa#p441 (بریدگی، ص ۲۰)"
+        forbidden: ["برش ددکیند"]
+      - en: "Archimedean property"
+        fa: "خاصیت ارشمیدسی"
+        source_ref: "rudin-fa#p10 + ims-glossary"
+        forbidden: ["اصل ارشمیدس فقط"]
+      - en: "dense"
+        fa: "چگال"
+        source_ref: "rudin-fa#p454"
+        forbidden: ["متراکم", "دنس"]
+      - en: "nth root"
+        fa: "ریشهٔ $n$-ام"
+        symbol: "$x^{1/n}$"
+        source_ref: "rudin-fa#p447"
+        forbidden: ["ریشه انوم"]
+        note: "در عنوان‌های YAML (بدون `$`) بنویسید «ریشهٔ nام» و در متن عادی `$n$-ام`"
+      - en: "Euclidean space / k-tuple"
+        fa: "فضای اقلیدسی / $k$-تایی مرتب"
+        symbol: "$\\mathbb{R}^k$"
+        source_ref: "rudin-fa#p450,456"
+        forbidden: ["تاپل"]
+      - en: "inner product / Euclidean norm"
+        fa: "ضرب داخلی / نُرم اقلیدسی"
+        symbol: "$\\mathbf{x}\\cdot\\mathbf{y}$, $\\lvert \\mathbf{x} \\rvert$"
+        source_ref: "rudin-fa#p445,456 (ضرب داخلی، نرم)"
+        forbidden: ["طول بردار به جای نُرم"]
+      - en: "Schwarz inequality / triangle inequality"
+        fa: "نامساوی شوارتز (کوشی–شوارتز) / نامساوی مثلثی"
+        source_ref: "rudin-fa#p456"
+        forbidden: ["نابرابری مثلث خام"]
+
+  - id: "06_metric_topology"
+    title_fa: "بخش ۶ — توپولوژی مقدماتی به روایت رودین (فصل ۸ — رودین فصل ۲)"
+    entries:
+      - en: "metric space / metric (distance function)"
+        fa: "فضای متری / متریک (تابع فاصله)"
+        symbol: "$(X, d)$"
+        source_ref: "rudin-fa#p449,450"
+        forbidden: ["فضای فاصله‌ای"]
+      - en: "subspace (of a metric space)"
+        fa: "زیرفضا (زیرفضای متری)"
+        source_ref: "rudin-fa#p39"
+        forbidden: ["ساب‌اسپیس"]
+      - en: "segment"
+        fa: "قطعه"
+        symbol: "$(a, b)$"
+        source_ref: "rudin-fa#p39 (Def 2.17)"
+        forbidden: ["بازه باز بدون اشاره به «قطعه» در بیان رودین"]
+        note: "در اصطلاح دقیق رودین 2.17، قطعه یعنی $(a,b)$ و بازه یعنی $[a,b]$"
+      - en: "interval / half-open interval"
+        fa: "بازه / بازهٔ نیم‌باز"
+        symbol: "$[a, b]$"
+        source_ref: "rudin-fa#p39,440,441"
+        forbidden: ["اینتروال"]
+      - en: "k-cell"
+        fa: "حجرهٔ $k$-بعدی"
+        source_ref: "rudin-fa#p39,445 (حجره)"
+        forbidden: ["سلول در متن اصلی بدون یادآوری"]
+        note: "مطابق ترجمهٔ معیار رودین/عالم‌زاده («حجرهٔ k-بعدی») قفل شد و در نخستین معرفی عبارت «$k$-سلول (k-cell)» یک‌بار یادآوری می‌شود"
+      - en: "open ball / closed ball"
+        fa: "گوی باز / گوی بسته"
+        symbol: "$N_r(p)$, $B_r(p)$"
+        source_ref: "rudin-fa#p39,453"
+        forbidden: ["توپ باز"]
+      - en: "convex set"
+        fa: "مجموعهٔ محدب"
+        source_ref: "rudin-fa#p454"
+        forbidden: ["کانوکس"]
+      - en: "neighborhood"
+        fa: "همسایگی"
+        symbol: "$N_r(p)$"
+        source_ref: "rudin-fa#p40,457"
+        forbidden: ["مجاورت"]
+      - en: "limit point (cluster/accumulation point)"
+        fa: "نقطهٔ حدی"
+        symbol: "$E'$"
+        source_ref: "rudin-fa#p40,457"
+        forbidden: ["نقطه مرزی"]
+      - en: "isolated point"
+        fa: "نقطهٔ تنها (منفرد)"
+        source_ref: "rudin-fa#p40,456 (نقطهٔ تنها)"
+        forbidden: ["نقطه ایزوله"]
+      - en: "interior point / interior"
+        fa: "نقطهٔ درونی / درونِ مجموعه"
+        symbol: "$E^\\circ$"
+        source_ref: "rudin-fa#p40,457"
+        forbidden: ["اینتریور"]
+      - en: "open set / closed set / clopen"
+        fa: "مجموعهٔ باز / مجموعهٔ بسته / هم باز و هم بسته"
+        source_ref: "rudin-fa#p454"
+        forbidden: ["اوپن", "کلوزد", "بسته به معنی غیرباز"]
+      - en: "perfect set"
+        fa: "مجموعهٔ کامل"
+        source_ref: "rudin-fa#p40,454"
+        forbidden: ["مجموعه تام به جای کامل", "پرفکت"]
+        note: "تمایز طلایی رودین در عالم‌زاده: perfect = «کامل»، complete = «تام»، compact = «فشرده»!"
+      - en: "complete metric space"
+        fa: "فضای متری تام"
+        source_ref: "rudin-fa#p450 (تام)"
+        forbidden: ["فضای متری کامل"]
+      - en: "bounded set"
+        fa: "مجموعهٔ کران‌دار"
+        source_ref: "rudin-fa#p454"
+        forbidden: ["مجموعه محدود"]
+      - en: "closure"
+        fa: "بستار"
+        symbol: "$\\overline{E}$"
+        source_ref: "ims-glossary (بستار) + rudin-fa#p441 (بست)"
+        forbidden: ["کلوژر", "بستگی"]
+        note: "عالم‌زاده «بست E» نوشته ولی در ریاضیات فارسی امروز «بستار E» کاملاً جاافتاده است (معادل «بست» یک‌بار ذکر می‌شود)"
+      - en: "boundary"
+        fa: "مرز"
+        symbol: "$\\partial E$"
+        source_ref: "ims-glossary + phase-0"
+        forbidden: ["باندری"]
+      - en: "relatively open"
+        fa: "نسبتاً باز (بازِ نسبی)"
+        source_ref: "rudin-fa#p454"
+        forbidden: ["باز مطلق"]
+      - en: "open cover / subcover"
+        fa: "پوشش باز / زیرپوشش"
+        source_ref: "rudin-fa#p441,447"
+        forbidden: ["کاور باز", "زیرکاور"]
+      - en: "compact set"
+        fa: "مجموعهٔ فشرده"
+        source_ref: "rudin-fa#p454"
+        forbidden: ["کامپکت"]
+      - en: "finite intersection property (FIP)"
+        fa: "خاصیت اشتراک متناهی"
+        source_ref: "ims-glossary"
+        forbidden: ["ویژگی تقاطع محدود"]
+      - en: "Heine–Borel theorem"
+        fa: "قضیهٔ هاینه–بورل"
+        source_ref: "rudin-fa (Thm 2.41)"
+        forbidden: ["هاین-بورل"]
+      - en: "Weierstrass (Bolzano–Weierstrass) theorem"
+        fa: "قضیهٔ وایرشتراس (بولزانو–وایرشتراس)"
+        source_ref: "rudin-fa (Thm 2.42)"
+        forbidden: ["ویرستراس"]
+      - en: "Cantor set"
+        fa: "مجموعهٔ کانتور"
+        source_ref: "rudin-fa#p454"
+        forbidden: ["ست کانتور"]
+      - en: "separated sets / disjoint sets"
+        fa: "مجموعه‌های جداشده / مجموعه‌های مجزا (از هم جدا)"
+        source_ref: "rudin-fa#p454 (از هم جداشده، از هم جدا)"
+        forbidden: ["یکسان پنداشتن مجزا و جداشده"]
+      - en: "connected set"
+        fa: "مجموعهٔ همبند"
+        source_ref: "rudin-fa#p455"
+        forbidden: ["کانکتد", "متصل"]
+
+  - id: "07_umko_ui_and_pedagogical_phrases"
+    title_fa: "بخش ۷ — برچسب‌های ساختاری UMKO v2.0 و عبارات استاندارد برهان"
+    entries:
+      - en: "Canonical statement / Definition"
+        fa: "بیان کانونی / تعریف کانونی"
+        source_ref: "04-Callouts"
+        forbidden: ["استیتمنت کانونی"]
+      - en: "Proof / Step / Warrant"
+        fa: "برهان / گام / مجوز منطقی (توجیه)"
+        source_ref: "04-Callouts"
+        forbidden: ["وارانت"]
+      - en: "Let ... be arbitrary"
+        fa: "فرض کنید ... دلخواه باشد"
+        source_ref: "rudin-fa"
+        forbidden: ["اجازه دهید ... دلخواه باشد"]
+      - en: "Suppose for the sake of contradiction"
+        fa: "به برهان خلف فرض می‌کنیم"
+        source_ref: "lin-fa + rudin-fa"
+        forbidden: ["برای هدف تناقض فرض کنید"]
+      - en: "Without loss of generality (WLOG)"
+        fa: "بدون از دست دادن کلیت"
+        source_ref: "ims-glossary"
+        forbidden: ["بدون کم شدن عمومیت به نحو ترجمه‌زده"]
+      - en: "By the triangle inequality"
+        fa: "بنا بر نامساوی مثلثی"
+        source_ref: "rudin-fa"
+        forbidden: ["توسط نابرابری مثلث"]
+      - en: "Remark / Historical enrichment"
+        fa: "یادآوری / تذکر تفسیری"
+        source_ref: "04-Callouts"
+        forbidden: ["ریمارک"]
+      - en: "Quick check / Self-test"
+        fa: "سنجش فوری / آزمونک"
+        source_ref: "08-ProblemSolving"
+        forbidden: ["کوئیک چک"]
+
+  - id: "08_rudin_exercises_and_ch1_completion"
+    title_fa: "بخش ۸ — تکمیل فصل ۱ رودین و حل تمارین فصل‌های ۱ و ۲"
+    entries:
+      - en: "extended real number system"
+        fa: "دستگاه گسترش‌یافتهٔ اعداد حقیقی"
+        source_ref: "ims-glossary + rudin-fa (1.23)"
+        forbidden: ["سیستم عدد حقیقی توسعه‌یافته"]
+      - en: "complex conjugate"
+        fa: "مزدوج مختلط"
+        symbol: "$\\overline{z}$"
+        source_ref: "ims-glossary"
+        forbidden: ["کانجوگیت مختلط"]
+      - en: "modulus / absolute value"
+        fa: "قدر مطلق / اندازه"
+        symbol: "$|z|$"
+        source_ref: "ims-glossary + rudin-fa (1.30)"
+        forbidden: ["مدولوس"]
+      - en: "lexicographic order / dictionary order"
+        fa: "ترتیب واژه‌نامه‌ای / ترتیب الفبایی"
+        source_ref: "ims-glossary + rudin-fa (Ex 1.9)"
+        forbidden: ["ترتیب دیکشنری"]
+      - en: "parallelogram law / parallelogram identity"
+        fa: "قانون متوازی‌الاضلاع"
+        source_ref: "ims-glossary"
+        forbidden: ["تساوی پاراللوگرام"]
+      - en: "algebraic number"
+        fa: "عدد جبری"
+        source_ref: "ims-glossary"
+        forbidden: ["شمارهٔ جبری"]
+      - en: "transcendental number"
+        fa: "عدد متعالی"
+        source_ref: "ims-glossary"
+        forbidden: ["عدد ترانسندنتال"]
+      - en: "discrete metric"
+        fa: "متریک گسسته"
+        source_ref: "ims-glossary"
+        forbidden: ["فاصلهٔ گسسته"]
+      - en: "separable space"
+        fa: "فضای جدایی‌پذیر"
+        source_ref: "ims-glossary"
+        forbidden: ["فضای سپارابل", "فضای جداشدنی"]
+      - en: "base / basis (of topology)"
+        fa: "پایه"
+        source_ref: "ims-glossary"
+        forbidden: ["بیس توپولوژی"]
+      - en: "condensation point"
+        fa: "نقطهٔ چگالش"
+        source_ref: "ims-glossary"
+        forbidden: ["نقطهٔ کندانسیون", "نقطهٔ تقطیر"]
+      - en: "convex set"
+        fa: "مجموعهٔ محدب"
+        source_ref: "ims-glossary"
+        forbidden: ["ست محدب", "مجموعهٔ کانوکس"]
+      - en: "Baire category theorem"
+        fa: "قضیهٔ رستهٔ بئر"
+        source_ref: "ims-glossary (قضیهٔ رستهٔ بِر)"
+        forbidden: ["قضیهٔ کتگوری بئر"]
+      - en: "isolated point"
+        fa: "نقطهٔ منفرد (ایزوله)"
+        source_ref: "ims-glossary + rudin-fa"
+        forbidden: ["نقطهٔ ایزوله‌شدهٔ خام"]

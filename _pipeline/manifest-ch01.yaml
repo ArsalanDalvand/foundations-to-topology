@@ -1,0 +1,453 @@
+schema_version: "2.0.0"
+course_slug: "foundations-to-topology"
+course_title_fa: "از منطق و برهان تا توپولوژی متری"
+theory_scope: "theory-foundations-to-topology"
+chapter_folder: "ch01-sentential-logic"
+chapter_id: "ch01-sentential-logic"
+chapter_title_fa: "فصل ۱ منطق گزاره‌ای"
+standing_assumptions:
+  - "All definitions, truth tables, and examples come strictly from Velleman 3rd ed., Chapter 1 (pp. 8-55)."
+  - "Classical two-valued propositional logic."
+
+atoms:
+  - slug: "deductive-validity-and-logical-form"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "type_concept"
+    status: "draft"
+    title_fa: "اعتبار استنتاجی و صورت منطقی"
+    title_en: "Deductive Validity and Logical Form"
+    slogan_fa: 'اعتبار استنتاجی و صورت منطقی'
+    slogan_en: 'Deductive Validity and Logical Form'
+    msc_primary: "03B05"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "theory-foundations-to-topology"
+    sources:
+      - "velleman-3e#Sec1.1:p8-10"
+
+  - slug: "basic-logical-connectives"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "type_concept"
+    status: "draft"
+    title_fa: "رابط‌های منطقی پایه"
+    title_en: "Basic Logical Connectives"
+    slogan_fa: 'رابط‌های منطقی پایه'
+    slogan_en: 'Basic Logical Connectives'
+    msc_primary: "03B05"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "deductive-validity-and-logical-form"
+    sources:
+      - "velleman-3e#Sec1.1:p10-14"
+
+  - slug: "truth-tables-and-tautologies"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "type_concept"
+    status: "draft"
+    title_fa: "جدول‌های ارزش و راست‌گوهرها"
+    title_en: "Truth Tables and Tautologies"
+    slogan_fa: 'جدول‌های ارزش و راست‌گوهرها'
+    slogan_en: 'Truth Tables and Tautologies'
+    msc_primary: "03B05"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "basic-logical-connectives"
+    sources:
+      - "velleman-3e#Sec1.2:p15-19"
+
+  - slug: "logical-equivalence"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "role_concept"
+    status: "draft"
+    title_fa: "هم‌ارزی منطقی"
+    title_en: "Logical Equivalence"
+    slogan_fa: 'هم‌ارزی منطقی'
+    slogan_en: 'Logical Equivalence'
+    msc_primary: "03B05"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "truth-tables-and-tautologies"
+    sources:
+      - "velleman-3e#Sec1.2:p18-20"
+
+  - slug: "de-morgans-and-algebraic-logic-laws"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "identity"
+    status: "draft"
+    title_fa: "قوانین دمورگان و جبر منطق"
+    title_en: "De Morgan's and Algebraic Laws of Logic"
+    slogan_fa: 'قوانین دمورگان و جبر منطق'
+    slogan_en: "De Morgan's and Algebraic Laws of Logic"
+    msc_primary: "03B05"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_depends_sig:
+      - "basic-logical-connectives"
+      - "logical-equivalence"
+    rel_requires:
+      - "logical-equivalence"
+    sources:
+      - "velleman-3e#Sec1.2:p20-23"
+
+  - slug: "pitfall-exclusive-vs-inclusive-or"
+    template: "BP-14"
+    kind: "pitfall"
+    subtype: "misconception"
+    status: "draft"
+    title_fa: "دام یای شمولی و یای طردی"
+    title_en: "Pitfall - Exclusive vs Inclusive Or"
+    slogan_fa: 'دام یای شمولی و یای طردی'
+    slogan_en: 'Pitfall - Exclusive vs Inclusive Or'
+    msc_primary: "03B05"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "basic-logical-connectives"
+      - "de-morgans-and-algebraic-logic-laws"
+    sources:
+      - "velleman-3e#Sec1.1:p10-11"
+      - "velleman-3e#Sec1.2:p20-21"
+
+  - slug: "free-and-bound-variables"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "role_concept"
+    status: "draft"
+    title_fa: "متغیرهای آزاد و مقید"
+    title_en: "Free and Bound Variables"
+    slogan_fa: 'متغیرهای آزاد و مقید'
+    slogan_en: 'Free and Bound Variables'
+    msc_primary: "03B05"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "basic-logical-connectives"
+    sources:
+      - "velleman-3e#Sec1.3:p26-29"
+
+  - slug: "truth-sets-and-elementhood-test"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "type_concept"
+    status: "draft"
+    title_fa: "مجموعه‌های درستی و آزمون عضویت"
+    title_en: "Truth Sets and the Elementhood Test"
+    slogan_fa: 'مجموعه‌های درستی و آزمون عضویت'
+    slogan_en: 'Truth Sets and the Elementhood Test'
+    msc_primary: "03E02"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "free-and-bound-variables"
+    sources:
+      - "velleman-3e#Sec1.3:p29-33"
+
+  - slug: "set-intersection-union-and-difference"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "اشتراک، اجتماع و تفاضل مجموعه‌ها"
+    title_en: "Set Intersection, Union, and Difference"
+    slogan_fa: 'اشتراک، اجتماع و تفاضل مجموعه‌ها'
+    slogan_en: 'Set Intersection, Union, and Difference'
+    msc_primary: "03E02"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "truth-sets-and-elementhood-test"
+    sources:
+      - "velleman-3e#Sec1.4:p35-38"
+
+  - slug: "symmetric-difference"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "تفاضل متقارن"
+    title_en: "Symmetric Difference"
+    slogan_fa: 'تفاضل متقارن'
+    slogan_en: 'Symmetric Difference'
+    msc_primary: "03E02"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "set-intersection-union-and-difference"
+    sources:
+      - "velleman-3e#Sec1.4:p41-44"
+
+  - slug: "set-algebra-laws"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "identity"
+    status: "draft"
+    title_fa: "قوانین جبر مجموعه‌ها"
+    title_en: "Laws of Set Algebra"
+    slogan_fa: 'قوانین جبر مجموعه‌ها'
+    slogan_en: 'Laws of Set Algebra'
+    msc_primary: "03E02"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_depends_sig:
+      - "set-intersection-union-and-difference"
+    rel_requires:
+      - "set-intersection-union-and-difference"
+      - "de-morgans-and-algebraic-logic-laws"
+    sources:
+      - "velleman-3e#Sec1.4:p38-41"
+
+  - slug: "venn-diagram-set-operations-lab"
+    template: "BP-15"
+    kind: "visual_lab"
+    subtype: "geogebra_2d"
+    status: "draft"
+    title_fa: "آزمایشگاه نمودار ون عملیات مجموعه‌ای"
+    title_en: "Venn Diagram Set Operations Lab"
+    slogan_fa: 'آزمایشگاه نمودار ون عملیات مجموعه‌ای'
+    slogan_en: 'Venn Diagram Set Operations Lab'
+    msc_primary: "03E02"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    visual_engine: "geogebra"
+    ggb_app: "geometry"
+    ggb_play_button: true
+    rel_visualizes:
+      - "set-intersection-union-and-difference"
+      - "set-algebra-laws"
+    rel_requires:
+      - "set-intersection-union-and-difference"
+    sources:
+      - "velleman-3e#Sec1.4:p36-41"
+
+  - slug: "conditional-connective"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "type_concept"
+    status: "draft"
+    title_fa: "رابط شرطی"
+    title_en: "The Conditional Connective"
+    slogan_fa: 'رابط شرطی'
+    slogan_en: 'The Conditional Connective'
+    msc_primary: "03B05"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "truth-tables-and-tautologies"
+    sources:
+      - "velleman-3e#Sec1.5:p45-53"
+
+  - slug: "biconditional-connective"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "type_concept"
+    status: "draft"
+    title_fa: "رابط دوشرطی"
+    title_en: "The Biconditional Connective"
+    slogan_fa: 'رابط دوشرطی'
+    slogan_en: 'The Biconditional Connective'
+    msc_primary: "03B05"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "conditional-connective"
+    sources:
+      - "velleman-3e#Sec1.5:p53-55"
+
+  - slug: "conditional-laws"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "identity"
+    status: "draft"
+    title_fa: "قوانین شرطی"
+    title_en: "Conditional Laws"
+    slogan_fa: 'قوانین شرطی'
+    slogan_en: 'Conditional Laws'
+    msc_primary: "03B05"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_depends_sig:
+      - "conditional-connective"
+      - "logical-equivalence"
+    rel_requires:
+      - "conditional-connective"
+      - "de-morgans-and-algebraic-logic-laws"
+    sources:
+      - "velleman-3e#Sec1.5:p48-49"
+
+  - slug: "contrapositive-law"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "identity"
+    status: "draft"
+    title_fa: "قانون عکس نقیض"
+    title_en: "Contrapositive Law"
+    slogan_fa: 'قانون عکس نقیض'
+    slogan_en: 'Contrapositive Law'
+    msc_primary: "03B05"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_depends_sig:
+      - "conditional-connective"
+      - "logical-equivalence"
+    rel_requires:
+      - "conditional-connective"
+      - "conditional-laws"
+    sources:
+      - "velleman-3e#Sec1.5:p51-52"
+
+  - slug: "pitfall-vacuous-truth"
+    template: "BP-14"
+    kind: "pitfall"
+    subtype: "misconception"
+    status: "draft"
+    title_fa: "دام درستی تهی"
+    title_en: "Pitfall - Vacuous Truth"
+    slogan_fa: 'دام درستی تهی'
+    slogan_en: 'Pitfall - Vacuous Truth'
+    msc_primary: "03B05"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "conditional-connective"
+    sources:
+      - "velleman-3e#Sec1.5:p46-48"
+
+  - slug: "pitfall-affirming-the-consequent"
+    template: "BP-14"
+    kind: "pitfall"
+    subtype: "logical_fallacy"
+    status: "draft"
+    title_fa: "دام اثبات تالی"
+    title_en: "Pitfall - Affirming the Consequent"
+    slogan_fa: 'دام اثبات تالی'
+    slogan_en: 'Pitfall - Affirming the Consequent'
+    msc_primary: "03B05"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "conditional-connective"
+      - "contrapositive-law"
+    sources:
+      - "velleman-3e#Sec1.5:p50-53"
+
+  - slug: "ch01-sentential-logic-handout"
+    template: "BP-16"
+    kind: "collection"
+    subtype: "chapter_handout"
+    status: "draft"
+    title_fa: "درسنامهٔ فصل ۱ منطق گزاره‌ای"
+    title_en: "Chapter 1 Handout - Sentential Logic"
+    slogan_fa: 'درسنامهٔ فصل ۱ منطق گزاره‌ای'
+    slogan_en: 'Chapter 1 Handout - Sentential Logic'
+    msc_primary: "03B05"
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "theory-foundations-to-topology"
+    sources:
+      - "velleman-3e#Ch1:p8-55"
+

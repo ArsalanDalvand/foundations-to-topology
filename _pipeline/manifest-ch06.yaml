@@ -1,0 +1,343 @@
+schema_version: "2.0.0"
+course_slug: "foundations-to-topology"
+course_title_fa: "از منطق و برهان تا توپولوژی متری"
+theory_scope: "theory-foundations-to-topology"
+chapter_folder: "ch06-order-choice-and-countability"
+chapter_id: "ch06-order-choice-and-countability"
+chapter_title_fa: "فصل ۶ ترتیب، اصل انتخاب و شمارش‌پذیری"
+standing_assumptions:
+  - "All definitions, axioms, and theorems come strictly from Halmos Naive Set Theory (Chapters 12, 13, 14, 15, 22, 23) and Rudin Principles of Mathematical Analysis (Chapter 2, 2.1-2.14)."
+  - "conv_nat: positive_only (N = {1, 2, 3, ...}; Halmos omega = {0, 1, 2, ...} is explicitly denoted N_0)."
+  - "conv_composition_order: right_to_left ((g o f)(x) = g(f(x)))."
+
+atoms:
+  - slug: "recursion-theorem"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیهٔ بازگشت و تعریف استقرایی"
+    title_en: "The Recursion Theorem"
+    slogan_fa: "وجود و یکتایی تابع تعریف‌شده با مقدار اولیه و قاعدهٔ بازگشتی روی اعداد طبیعی"
+    slogan_en: "Existence and uniqueness of a function defined by a base value and recurrence rule on omega"
+    msc_primary: '03E30'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "principle-of-mathematical-induction"
+      - "recursive-definitions-and-summations"
+    sources:
+      - "halmos-nst#Sec12"
+      - "halmos-nst#Sec13"
+
+  - slug: "finite-sets-and-pigeonhole"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "مجموعه‌های متناهی و اصل لانه‌کبوتری"
+    title_en: "Finite Sets and the Pigeonhole Principle"
+    slogan_fa: "تعریف متناهی بودن با تناظر یک‌به‌یک با یک عدد طبیعی و نبود تزریق به زیرمجموعهٔ سره‌تر"
+    slogan_en: "Finiteness via bijection with a natural number and impossibility of injection into a proper subset"
+    msc_primary: '03E10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "recursion-theorem"
+    sources:
+      - "halmos-nst#Sec13"
+      - "rudin-pma-3e#Sec2.1-2.4"
+
+  - slug: "partial-and-total-orders"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "ترتیب جزئی و ترتیب کلی"
+    title_en: "Partial Orders and Total Orders"
+    slogan_fa: "رابطهٔ بازتابی، پادمتقارن و متعدی، و زنجیرهایی که هر دو عضو در آن‌ها مقایسه‌پذیرند"
+    slogan_en: "Reflexive, antisymmetric, transitive relations, and chains where every pair is comparable"
+    msc_primary: '06A06'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "finite-sets-and-pigeonhole"
+    sources:
+      - "halmos-nst#Sec14"
+
+  - slug: "bounds-supremum-and-well-ordered-sets"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "کران‌ها، سوپریمم و مجموعه‌های خوش‌ترتیب"
+    title_en: "Bounds, Supremum, and Well-Ordered Sets"
+    slogan_fa: "کران بالا و پایین، کوچک‌ترین کران بالا، عضو ماکزیمال و شرط خوش‌ترتیبی"
+    slogan_en: "Upper and lower bounds, least upper bound, maximal elements, and well-ordering"
+    msc_primary: '06A06'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "partial-and-total-orders"
+      - "well-ordering-principle"
+    sources:
+      - "halmos-nst#Sec14"
+
+  - slug: "axiom-of-choice"
+    template: "BP-20"
+    kind: "axiom"
+    subtype: "foundational"
+    status: "draft"
+    title_fa: "اصل موضوع انتخاب"
+    title_en: "The Axiom of Choice"
+    slogan_fa: "حاصل‌ضرب دکارتی هر خانوادهٔ ناتهی از مجموعه‌های ناتهی، ناتهی است و تابع انتخاب وجود دارد"
+    slogan_en: "Every nonempty family of nonempty sets admits a choice function"
+    msc_primary: '03E25'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "bounds-supremum-and-well-ordered-sets"
+    sources:
+      - "halmos-nst#Sec15"
+
+  - slug: "equipotence-and-dominance"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "هم‌توانی و برتری کاردینالی"
+    title_en: "Equipotence and Cardinal Dominance"
+    slogan_fa: "مقایسهٔ اندازهٔ مجموعه‌ها از طریق وجود تناظر یک‌به‌یک و تابع یک‌به‌یک"
+    slogan_en: "Comparing set sizes via bijections (equipotence) and injections (dominance)"
+    msc_primary: '03E10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "finite-sets-and-pigeonhole"
+    sources:
+      - "halmos-nst#Sec22"
+      - "rudin-pma-3e#Sec2.1-2.4"
+
+  - slug: "pitfall-countability-and-choice-misconceptions"
+    template: "BP-14"
+    kind: "pitfall"
+    subtype: "misconception"
+    status: "draft"
+    title_fa: "خطاهای رایج در شمارش‌پذیری و اصل انتخاب"
+    title_en: "Common Pitfalls in Countability and Choice"
+    slogan_fa: "پرهیز از خلط شمارش‌پذیر و نامتناهی، کاربرد پنهان اصل انتخاب و قیاس نادرست با مجموعه‌های متناهی"
+    slogan_en: "Avoiding confusion between countable and finite, hidden uses of Choice, and finite-set intuition"
+    msc_primary: '03E25'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "evaluate"
+    bloom_knowledge: "metacognitive"
+    dok: 3
+    rel_requires:
+      - "axiom-of-choice"
+      - "equipotence-and-dominance"
+    sources:
+      - "halmos-nst#Sec15"
+      - "halmos-nst#Sec23"
+      - "rudin-pma-3e#Sec2.1-2.14"
+
+  - slug: "theorem-schroder-bernstein"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیهٔ شرودر-برنشتاین"
+    title_en: "The Schröder-Bernstein Theorem"
+    slogan_fa: "اگر دو مجموعه بر یکدیگر برتری داشته باشند، آنگاه هم‌توانند"
+    slogan_en: "Mutual cardinal dominance between two sets implies equipotence"
+    msc_primary: '03E10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "equipotence-and-dominance"
+    sources:
+      - "halmos-nst#Sec22"
+
+  - slug: "proof-schroder-bernstein"
+    template: "BP-04"
+    kind: "proof"
+    subtype: "rigorous"
+    status: "draft"
+    title_fa: "برهان قضیهٔ شرودر-برنشتاین"
+    title_en: "Proof of the Schröder-Bernstein Theorem"
+    slogan_fa: "ساخت تناظر یک‌به‌یک با تفکیک زنجیرهای تبار یا نقطهٔ ثابت بناستر-تارسکی"
+    slogan_en: "Constructing a bijection by partitioning ancestry chains"
+    msc_primary: '03E10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "procedural"
+    dok: 4
+    rel_proves:
+      - "theorem-schroder-bernstein"
+    rel_requires:
+      - "theorem-schroder-bernstein"
+    sources:
+      - "halmos-nst#Sec22"
+
+  - slug: "countable-sets-and-infinite-subsets"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "مجموعه‌های شمارا و زیرمجموعه‌های نامتناهی"
+    title_en: "Countable Sets and Infinite Subsets"
+    slogan_fa: "هر زیرمجموعهٔ نامتناهی از یک مجموعهٔ شمارا، شماراست"
+    slogan_en: "Every infinite subset of a countable set is countable"
+    msc_primary: '03E10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "equipotence-and-dominance"
+      - "well-ordering-principle"
+    sources:
+      - "halmos-nst#Sec23"
+      - "rudin-pma-3e#Sec2.4-2.8"
+
+  - slug: "countable-union-and-countability-of-q"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "اجتماع شمارای مجموعه‌های شمارا و شمارش‌پذیری گویاها"
+    title_en: "Countable Unions and Countability of Q"
+    slogan_fa: "اجتماع شمارا از مجموعه‌های شمارا شماراست و مجموعهٔ اعداد گویا شماراست"
+    slogan_en: "A countable union of countable sets is countable, and the rationals are countable"
+    msc_primary: '03E10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 3
+    rel_requires:
+      - "countable-sets-and-infinite-subsets"
+      - "axiom-of-choice"
+    sources:
+      - "halmos-nst#Sec23"
+      - "rudin-pma-3e#Sec2.9-2.13"
+
+  - slug: "theorem-cantor-power-set"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیهٔ کانتور دربارهٔ مجموعهٔ توانی و ناشمارایی"
+    title_en: "Cantor's Theorem on Power Sets and Uncountability"
+    slogan_fa: "هیچ مجموعه‌ای با مجموعهٔ توانی خود هم‌توان نیست و مجموعهٔ دنباله‌های دودویی ناشماراست"
+    slogan_en: "No set is equipotent to its power set, and binary sequences are uncountable"
+    msc_primary: '03E10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "equipotence-and-dominance"
+      - "countable-sets-and-infinite-subsets"
+    sources:
+      - "halmos-nst#Sec23"
+      - "rudin-pma-3e#Sec2.14"
+
+  - slug: "proof-cantor-power-set"
+    template: "BP-04"
+    kind: "proof"
+    subtype: "rigorous"
+    status: "draft"
+    title_fa: "برهان قضیهٔ کانتور و استدلال قطری"
+    title_en: "Proof of Cantor's Theorem and Diagonal Argument"
+    slogan_fa: "برهان خلف با ساخت زیرمجموعهٔ قطری که در برد هیچ نگاشتی نیست"
+    slogan_en: "Proof by contradiction constructing the diagonal subset outside the range of any map"
+    msc_primary: '03E10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_undergrad_core"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "procedural"
+    dok: 4
+    rel_proves:
+      - "theorem-cantor-power-set"
+    rel_requires:
+      - "theorem-cantor-power-set"
+    sources:
+      - "halmos-nst#Sec23"
+      - "rudin-pma-3e#Sec2.14"
+
+  - slug: "ch06-order-choice-and-countability-handout"
+    template: "BP-16"
+    kind: "collection"
+    subtype: "chapter_handout"
+    status: "draft"
+    title_fa: "جزوهٔ جمع‌بندی فصل ۶ ترتیب، اصل انتخاب و شمارش‌پذیری"
+    title_en: "Chapter 6 Handout: Order, Choice, and Countability"
+    slogan_fa: "مرور یکپارچهٔ قضیهٔ بازگشت، ترتیب‌ها، اصل انتخاب، شرودر-برنشتاین و شمارش‌پذیری"
+    slogan_en: "Unified summary of recursion, orders, Axiom of Choice, Schröder-Bernstein, and countability"
+    msc_primary: '03E10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "recursion-theorem"
+      - "axiom-of-choice"
+      - "theorem-schroder-bernstein"
+      - "theorem-cantor-power-set"
+    sources:
+      - "halmos-nst#Sec12-15,22-23"
+      - "rudin-pma-3e#Sec2.1-2.14"

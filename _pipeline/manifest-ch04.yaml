@@ -1,0 +1,327 @@
+schema_version: "2.0.0"
+course_slug: "foundations-to-topology"
+course_title_fa: "از منطق و برهان تا توپولوژی متری"
+theory_scope: "theory-foundations-to-topology"
+chapter_folder: "ch04-induction-and-recursion"
+chapter_id: "ch04-induction-and-recursion"
+chapter_title_fa: "فصل ۴ استقرای ریاضی و بازگشت"
+standing_assumptions:
+  - "All definitions, proof strategies, and examples come strictly from Velleman 3rd ed., Chapter 6 (§§6.1–6.4, pp. 273–315; skipping §6.5 Closures Again)."
+  - "Natural numbers N = {0, 1, 2, ...} unless explicitly shifted in a base case."
+
+atoms:
+  # Slice A (§§6.1–6.2)
+  - slug: "principle-of-mathematical-induction"
+    template: "BP-12"
+    kind: "technique"
+    subtype: "proof_strategy"
+    status: "draft"
+    title_fa: "اصل استقرای ریاضی"
+    title_en: "Principle of Mathematical Induction"
+    slogan_fa: "اثبات گزاره‌های سوری روی اعداد طبیعی با پایه و گام استقرا"
+    slogan_en: "Proving universal statements over natural numbers via base case and inductive step"
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    rel_requires:
+      - "strategy-proving-universal-goals"
+      - "givens-goal-proof-framework"
+    sources:
+      - "velleman-3e#Sec6.1:p273-279"
+
+  - slug: "theorem-induction-example-6-1-1"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیه مجموع توان‌های دو"
+    title_en: "Theorem Sum of Powers of Two (Example 6.1.1)"
+    slogan_fa: "مجموع توان‌های متوالی دو از صفر تا n برابر با توان بعدی منهای یک است"
+    slogan_en: "Sum of powers of two from 0 to n equals 2^(n+1) - 1"
+    msc_primary: '11A05'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "principle-of-mathematical-induction"
+    sources:
+      - "velleman-3e#Sec6.1:p274-276"
+
+  - slug: "proof-induction-example-6-1-1"
+    template: "BP-04"
+    kind: "proof"
+    subtype: "rigorous"
+    status: "draft"
+    title_fa: "برهان مجموع توان‌های دو با استقرا"
+    title_en: "Proof of Sum of Powers of Two by Induction"
+    slogan_fa: "اثبات فرمول مجموع توان‌های دو با پایه و گام استقرای ریاضی"
+    slogan_en: "Inductive proof of the sum of powers of two formula"
+    msc_primary: '11A05'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    proof_methods:
+      - "induction"
+    is_constructive: false
+    verification_tier: "L0_schema"
+    rel_proves:
+      - "theorem-induction-example-6-1-1"
+    rel_uses_technique:
+      - "principle-of-mathematical-induction"
+    sources:
+      - "velleman-3e#Sec6.1:p274-276"
+
+  - slug: "induction-inequalities-and-shifted-base"
+    template: "BP-05"
+    kind: "example"
+    subtype: "worked"
+    status: "draft"
+    title_fa: "استقرا در نابرابری‌ها و تغییر پایه"
+    title_en: "Induction for Inequalities and Shifted Base Cases"
+    slogan_fa: "کاربرد استقرای ریاضی برای نابرابری‌ها و شروع از پایه دلخواه"
+    slogan_en: "Applying mathematical induction to inequalities and shifted base cases"
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    rel_illustrates:
+      - "principle-of-mathematical-induction"
+    rel_requires:
+      - "principle-of-mathematical-induction"
+    sources:
+      - "velleman-3e#Sec6.1:p276-279"
+      - "velleman-3e#Sec6.2:p283-285"
+
+  - slug: "theorem-tromino-tiling"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیه کاشی‌کاری با ترومینو"
+    title_en: "Tromino Tiling Theorem"
+    slogan_fa: "هر جدول مربع به ابعاد توان دو با یک خانه حذف‌شده با ترومینو کاشی‌کاری می‌شود"
+    slogan_en: "Every 2^n x 2^n grid with one square removed can be tiled by L-trominoes"
+    msc_primary: '05B45'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_proof"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "principle-of-mathematical-induction"
+    sources:
+      - "velleman-3e#Sec6.2:p285-287"
+
+  - slug: "proof-tromino-tiling"
+    template: "BP-04"
+    kind: "proof"
+    subtype: "rigorous"
+    status: "draft"
+    title_fa: "برهان کاشی‌کاری با ترومینو"
+    title_en: "Proof of the Tromino Tiling Theorem"
+    slogan_fa: "اثبات سازنده کاشی‌کاری با ترومینو با تقسیم به چهار ربع و استقرا"
+    slogan_en: "Constructive inductive proof of tromino tiling via quadrant subdivision"
+    msc_primary: '05B45'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_proof"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "procedural"
+    dok: 3
+    proof_methods:
+      - "induction"
+    is_constructive: true
+    verification_tier: "L0_schema"
+    rel_proves:
+      - "theorem-tromino-tiling"
+    rel_uses_technique:
+      - "principle-of-mathematical-induction"
+    sources:
+      - "velleman-3e#Sec6.2:p285-287"
+
+  - slug: "tromino-tiling-visual-lab"
+    template: "BP-15"
+    kind: "visual_lab"
+    subtype: "geogebra_2d"
+    status: "draft"
+    title_fa: "آزمایشگاه کاشی‌کاری با ترومینو"
+    title_en: "Tromino Tiling Visual Lab"
+    slogan_fa: "کاوش تعاملی تقسیم بازگشتی جدول و چیدمان ترومینوها"
+    slogan_en: "Interactive exploration of recursive quadrant subdivision and tromino tiling"
+    msc_primary: '05B45'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    visual_engine: "geogebra"
+    ggb_app: "geometry"
+    ggb_play_button: true
+    rel_visualizes:
+      - "theorem-tromino-tiling"
+      - "proof-tromino-tiling"
+    rel_requires:
+      - "theorem-tromino-tiling"
+    sources:
+      - "velleman-3e#Sec6.2:p285-288"
+
+  # Slice B (§§6.3–6.4 + Handout)
+  - slug: "recursive-definitions-and-summations"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "type_concept"
+    status: "draft"
+    title_fa: "تعاریف بازگشتی و نماد سیگما"
+    title_en: "Recursive Definitions and Summations"
+    slogan_fa: "تعریف دنباله‌ها و مجموع‌ها با شرط پایه و رابطه بازگشتی"
+    slogan_en: "Defining sequences and summations via base cases and recurrence relations"
+    msc_primary: '03D20'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "principle-of-mathematical-induction"
+    sources:
+      - "velleman-3e#Sec6.3:p293-302"
+
+  - slug: "strategy-strong-induction"
+    template: "BP-12"
+    kind: "technique"
+    subtype: "proof_strategy"
+    status: "draft"
+    title_fa: "راهبرد استقرای قوی"
+    title_en: "Strategy of Strong Induction"
+    slogan_fa: "استفاده از درستی گزاره برای تمام مقادیر کوچکتر در گام استقرا"
+    slogan_en: "Assuming P(k) for all k < n in the inductive step"
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_proof"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 3
+    rel_requires:
+      - "principle-of-mathematical-induction"
+    sources:
+      - "velleman-3e#Sec6.4:p303-312"
+
+  - slug: "well-ordering-principle"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "اصل خوش‌ترتیبی"
+    title_en: "Well-Ordering Principle"
+    slogan_fa: "هر زیرمجموعه ناتهی از اعداد طبیعی دارای کوچکترین عضو است"
+    slogan_en: "Every nonempty subset of the natural numbers has a smallest element"
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_proof"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "strategy-strong-induction"
+      - "strategy-reexpressing-negations-and-contradiction"
+    sources:
+      - "velleman-3e#Sec6.4:p303-313"
+
+  - slug: "strong-induction-worked-examples"
+    template: "BP-05"
+    kind: "example"
+    subtype: "worked"
+    status: "draft"
+    title_fa: "مثال‌های حل‌شده استقرای قوی و خوش‌ترتیبی"
+    title_en: "Worked Examples of Strong Induction and Well-Ordering"
+    slogan_fa: "کاربرد استقرای قوی و اصل خوش‌ترتیبی در تجزیه به عوامل اول و تقسیم"
+    slogan_en: "Applying strong induction and well-ordering to prime factorization and division"
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_proof"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 3
+    rel_illustrates:
+      - "strategy-strong-induction"
+      - "well-ordering-principle"
+    rel_requires:
+      - "strategy-strong-induction"
+    sources:
+      - "velleman-3e#Sec6.4:p304-312"
+
+  - slug: "pitfall-induction-base-and-step-errors"
+    template: "BP-14"
+    kind: "pitfall"
+    subtype: "logical_fallacy"
+    status: "draft"
+    title_fa: "تله‌های پایه و گام استقرا"
+    title_en: "Pitfalls in Induction Base Cases and Inductive Steps"
+    slogan_fa: "خطاهای رایج در حذف پایه استقرا یا شکست گام استقرا در مقادیر کوچک"
+    slogan_en: "Common errors from omitting base cases or failing inductive steps at small n"
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "principle-of-mathematical-induction"
+      - "strategy-strong-induction"
+    sources:
+      - "velleman-3e#Sec6.1:p273-279"
+      - "velleman-3e#Sec6.4:p303-312"
+
+  - slug: "ch04-induction-and-recursion-handout"
+    template: "BP-16"
+    kind: "collection"
+    subtype: "chapter_handout"
+    status: "draft"
+    title_fa: "جزوه جمع‌بندی فصل ۴ استقرای ریاضی و بازگشت"
+    title_en: "Chapter 4 Handout Induction and Recursion"
+    slogan_fa: "مرور یکپارچه استقرای ریاضی، بازگشت، استقرای قوی و اصل خوش‌ترتیبی"
+    slogan_en: "Unified review of mathematical induction, recursion, strong induction, and well-ordering"
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "ch03-proof-strategies-handout"
+    sources:
+      - "velleman-3e#Sec6.1-6.4:p273-315"

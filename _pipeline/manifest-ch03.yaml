@@ -1,0 +1,430 @@
+schema_version: "2.0.0"
+course_slug: "foundations-to-topology"
+course_title_fa: "از منطق و برهان تا توپولوژی متری"
+theory_scope: "theory-foundations-to-topology"
+chapter_folder: "ch03-proof-strategies"
+chapter_id: "ch03-proof-strategies"
+chapter_title_fa: "فصل ۳ استراتژی‌های برهان"
+standing_assumptions:
+  - "All definitions, proof strategies, and examples come strictly from Velleman 3rd ed., Chapter 3 (pp. 89-171) and Summary of Proof Techniques (pp. 452-455)."
+  - "Classical first-order logic with standard set-theoretic and real-number conventions."
+
+atoms:
+  # Slice A (§§3.1–3.2)
+  - slug: "givens-goal-proof-framework"
+    template: "BP-12"
+    kind: "technique"
+    subtype: "proof_strategy"
+    status: "draft"
+    title_fa: "چارچوب داده‌ها و هدف در برهان"
+    title_en: "Givens-Goal Proof Framework"
+    slogan_fa: "تبدیل داده‌ها و هدف به ساختار گام‌به‌گام برهان"
+    slogan_en: "Structuring proofs by tracking givens and goals"
+    msc_primary: '03B05'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    rel_requires:
+      - "conditional-connective"
+    sources:
+      - "velleman-3e#Sec3.1:p89-96"
+
+  - slug: "strategy-proof-by-contrapositive"
+    template: "BP-12"
+    kind: "technique"
+    subtype: "proof_strategy"
+    status: "draft"
+    title_fa: "استراتژی برهان به عکس نقیض"
+    title_en: "Proof by Contrapositive Strategy"
+    slogan_fa: "اثبات شرطی از راه فرض نقیض تالی و نتیجه گرفتن نقیض مقدم"
+    slogan_en: "Proving P -> Q by assuming not Q and proving not P"
+    msc_primary: '03B05'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    rel_requires:
+      - "givens-goal-proof-framework"
+      - "contrapositive-law"
+    sources:
+      - "velleman-3e#Sec3.1:p96-98"
+
+  - slug: "theorem-contrapositive-real-inequality"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیه نابرابری حقیقی با عکس نقیض"
+    title_en: "Contrapositive Real Inequality Theorem"
+    slogan_fa: "اگر مربع عدد کوچکتر از عدد باشد آنگاه عدد کوچکتر از یک است"
+    slogan_en: "Real inequality proven cleanly via contrapositive"
+    msc_primary: '03B05'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_depends_sig:
+      - "conditional-connective"
+    rel_requires:
+      - "strategy-proof-by-contrapositive"
+    sources:
+      - "velleman-3e#Sec3.1:p97"
+
+  - slug: "proof-contrapositive-real-inequality"
+    template: "BP-04"
+    kind: "proof"
+    subtype: "rigorous"
+    status: "draft"
+    title_fa: "برهان قضیه نابرابری حقیقی با عکس نقیض"
+    title_en: "Proof of Contrapositive Real Inequality Theorem"
+    slogan_fa: "اثبات دقیق با فرض نقیض نتیجه و استنتاج نقیض فرض"
+    slogan_en: "Rigorous contrapositive proof of the real inequality"
+    msc_primary: '03B05'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    proof_methods:
+      - "contrapositive"
+    is_constructive: false
+    verification_tier: "L0_schema"
+    rel_proves:
+      - "theorem-contrapositive-real-inequality"
+    rel_depends_proof:
+      - "contrapositive-law"
+    rel_uses_technique:
+      - "strategy-proof-by-contrapositive"
+    sources:
+      - "velleman-3e#Sec3.1:p97"
+
+  - slug: "strategy-reexpressing-negations-and-contradiction"
+    template: "BP-12"
+    kind: "technique"
+    subtype: "proof_strategy"
+    status: "draft"
+    title_fa: "استراتژی بازنویسی نقیض و برهان خلف"
+    title_en: "Reexpressing Negations and Proof by Contradiction"
+    slogan_fa: "تبدیل هدف منفی یا استفاده از برهان خلف برای رسیدن به تناقض"
+    slogan_en: "Reexpressing negative goals and proving by contradiction"
+    msc_primary: '03B05'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    rel_requires:
+      - "givens-goal-proof-framework"
+      - "conditional-laws"
+    sources:
+      - "velleman-3e#Sec3.2:p100-108"
+
+  - slug: "rules-modus-ponens-and-modus-tollens"
+    template: "BP-12"
+    kind: "technique"
+    subtype: "proof_strategy"
+    status: "draft"
+    title_fa: "قواعد وضع مقدم و رفع تالی"
+    title_en: "Modus Ponens and Modus Tollens Rules"
+    slogan_fa: "بهره‌برداری از داده‌های شرطی با وضع مقدم و رفع تالی"
+    slogan_en: "Using conditional givens via modus ponens and modus tollens"
+    msc_primary: '03B05'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    rel_requires:
+      - "conditional-connective"
+      - "contrapositive-law"
+    sources:
+      - "velleman-3e#Sec3.2:p108-112"
+
+  # Slice B (§3.2 Ex. 3.2.3 + §§3.3–3.4)
+  - slug: "theorem-set-difference-contradiction"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "theorem"
+    status: "draft"
+    title_fa: "قضیه تفاضل مجموعه‌ها با برهان خلف"
+    title_en: "Set Difference Contradiction Theorem"
+    slogan_fa: "نتیجه‌گیری عضویت در تفاضل مجموعه‌ها از شمول تفاضل"
+    slogan_en: "Set difference membership theorem proven by contradiction"
+    msc_primary: '03E02'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_depends_sig:
+      - "set-intersection-union-and-difference"
+      - "subset-and-set-equality"
+    rel_requires:
+      - "strategy-reexpressing-negations-and-contradiction"
+    sources:
+      - "velleman-3e#Sec3.2:p106-107"
+
+  - slug: "proof-set-difference-contradiction"
+    template: "BP-04"
+    kind: "proof"
+    subtype: "rigorous"
+    status: "draft"
+    title_fa: "برهان قضیه تفاضل مجموعه‌ها با خلف"
+    title_en: "Proof of Set Difference Contradiction Theorem"
+    slogan_fa: "اثبات با فرض خلف و رسیدن به تناقض در عضویت مجموعه‌ای"
+    slogan_en: "Rigorous contradiction proof for set difference membership"
+    msc_primary: '03E02'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    proof_methods:
+      - "contradiction"
+    is_constructive: false
+    verification_tier: "L0_schema"
+    rel_proves:
+      - "theorem-set-difference-contradiction"
+    rel_depends_proof:
+      - "set-intersection-union-and-difference"
+      - "subset-and-set-equality"
+    rel_uses_technique:
+      - "strategy-reexpressing-negations-and-contradiction"
+    sources:
+      - "velleman-3e#Sec3.2:p106-107"
+
+  - slug: "strategy-proving-universal-goals"
+    template: "BP-12"
+    kind: "technique"
+    subtype: "proof_strategy"
+    status: "draft"
+    title_fa: "استراتژی اثبات هدف‌های عمومی"
+    title_en: "Proving Universal Goals Strategy"
+    slogan_fa: "انتخاب شیء دلخواه برای اثبات گزاره‌های دارای سور عمومی"
+    slogan_en: "Proving universal goals by introducing an arbitrary object"
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    rel_requires:
+      - "universal-quantifier"
+      - "givens-goal-proof-framework"
+    sources:
+      - "velleman-3e#Sec3.3:p113-118"
+
+  - slug: "strategy-proving-existential-goals"
+    template: "BP-12"
+    kind: "technique"
+    subtype: "proof_strategy"
+    status: "draft"
+    title_fa: "استراتژی اثبات هدف‌های وجودی"
+    title_en: "Proving Existential Goals Strategy"
+    slogan_fa: "یافتن و معرفی شاهد مشخص برای اثبات گزاره‌های وجودی"
+    slogan_en: "Proving existential goals by exhibiting a witness"
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    rel_requires:
+      - "existential-quantifier"
+      - "givens-goal-proof-framework"
+    sources:
+      - "velleman-3e#Sec3.3:p118-121"
+
+  - slug: "strategy-using-quantified-givens"
+    template: "BP-12"
+    kind: "technique"
+    subtype: "proof_strategy"
+    status: "draft"
+    title_fa: "استراتژی استفاده از داده‌های سوری"
+    title_en: "Using Quantified Givens Strategy"
+    slogan_fa: "نمونه‌سازی از سور عمومی و معرفی متغیر جدید از سور وجودی"
+    slogan_en: "Instantiating universal givens and naming existential witnesses"
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    rel_requires:
+      - "universal-quantifier"
+      - "existential-quantifier"
+      - "strategy-proving-universal-goals"
+    sources:
+      - "velleman-3e#Sec3.3:p121-128"
+
+  - slug: "strategy-conjunction-and-biconditional-proofs"
+    template: "BP-12"
+    kind: "technique"
+    subtype: "proof_strategy"
+    status: "draft"
+    title_fa: "استراتژی برهان عطف و دوشرطی"
+    title_en: "Conjunction and Biconditional Proof Strategies"
+    slogan_fa: "تفکیک هدف عطفی و اثبات دوشرطی در دو جهت"
+    slogan_en: "Splitting conjunctions and proving biconditionals in both directions"
+    msc_primary: '03B05'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    rel_requires:
+      - "biconditional-connective"
+      - "subset-and-set-equality"
+      - "strategy-proving-universal-goals"
+    sources:
+      - "velleman-3e#Sec3.4:p131-139"
+
+  # Slice C (§§3.5–3.7 + Summary + Handout)
+  - slug: "strategy-disjunction-and-proof-by-cases"
+    template: "BP-12"
+    kind: "technique"
+    subtype: "proof_strategy"
+    status: "draft"
+    title_fa: "استراتژی فصل و برهان حالت‌بندی"
+    title_en: "Disjunction and Proof by Cases Strategy"
+    slogan_fa: "تحلیل حالت‌های داده فصلی و اثبات هدف فصلی"
+    slogan_en: "Handling disjunctive givens and goals via proof by cases"
+    msc_primary: '03B05'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    rel_requires:
+      - "basic-logical-connectives"
+      - "givens-goal-proof-framework"
+    sources:
+      - "velleman-3e#Sec3.5:p140-149"
+
+  - slug: "strategy-existence-and-uniqueness"
+    template: "BP-12"
+    kind: "technique"
+    subtype: "proof_strategy"
+    status: "draft"
+    title_fa: "استراتژی برهان وجود و یکتایی"
+    title_en: "Existence and Uniqueness Proof Strategy"
+    slogan_fa: "اثبات وجود شاهد و نشان دادن یکتا بودن آن"
+    slogan_en: "Proving existence and uniqueness in two distinct parts"
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    rel_requires:
+      - "existential-quantifier"
+      - "strategy-proving-existential-goals"
+      - "strategy-proving-universal-goals"
+    sources:
+      - "velleman-3e#Sec3.6:p150-157"
+
+  - slug: "proof-strategy-decision-playbook"
+    template: "BP-12"
+    kind: "technique"
+    subtype: "proof_strategy"
+    status: "draft"
+    title_fa: "راهنمای تصمیم‌گیری استراتژی برهان"
+    title_en: "Proof Strategy Decision Playbook"
+    slogan_fa: "انتخاب روش برهان بر اساس ساختار منطقی هدف و داده‌ها"
+    slogan_en: "Selecting proof strategies from logical form of goals and givens"
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L3_calc_advanced"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "metacognitive"
+    dok: 3
+    rel_requires:
+      - "strategy-proof-by-contrapositive"
+      - "strategy-reexpressing-negations-and-contradiction"
+      - "strategy-using-quantified-givens"
+      - "strategy-conjunction-and-biconditional-proofs"
+      - "strategy-disjunction-and-proof-by-cases"
+      - "strategy-existence-and-uniqueness"
+    sources:
+      - "velleman-3e#Sec3.7:p158-165"
+      - "velleman-3e#Summary:p453-454"
+
+  - slug: "pitfall-variable-reuse-and-proof-scope"
+    template: "BP-14"
+    kind: "pitfall"
+    subtype: "logical_fallacy"
+    status: "draft"
+    title_fa: "تله استفاده مجدد از متغیر و دامنه برهان"
+    title_en: "Variable Reuse and Proof Scope Pitfall"
+    slogan_fa: "خطای به‌کارگیری نام متغیر تکراری یا بیرون از دامنه تعریف"
+    slogan_en: "Avoiding variable name collisions and out-of-scope references"
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "evaluate"
+    bloom_knowledge: "procedural"
+    dok: 2
+    rel_requires:
+      - "strategy-reexpressing-negations-and-contradiction"
+      - "strategy-using-quantified-givens"
+    sources:
+      - "velleman-3e#Sec3.2:p104"
+      - "velleman-3e#Sec3.3:p123-126"
+
+  - slug: "ch03-proof-strategies-handout"
+    template: "BP-16"
+    kind: "collection"
+    subtype: "chapter_handout"
+    status: "draft"
+    title_fa: "جزوه فصل ۳ استراتژی‌های برهان"
+    title_en: "Chapter 3 Handout Proof Strategies"
+    slogan_fa: "جمع‌بندی ساختاریافته استراتژی‌های برهان و کاربرد آن‌ها"
+    slogan_en: "Structured handout of Chapter 3 proof strategies"
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "ch02-quantificational-logic-handout"
+    sources:
+      - "velleman-3e#Ch3:p89-165"

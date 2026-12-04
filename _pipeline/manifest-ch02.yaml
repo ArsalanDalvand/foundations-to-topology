@@ -1,0 +1,325 @@
+schema_version: "2.0.0"
+course_slug: "foundations-to-topology"
+course_title_fa: "از منطق و برهان تا توپولوژی متری"
+theory_scope: "theory-foundations-to-topology"
+chapter_folder: "ch02-quantificational-logic"
+chapter_id: "ch02-quantificational-logic"
+chapter_title_fa: "فصل ۲ منطق سوری"
+standing_assumptions:
+  - "All definitions, equivalences, and examples come strictly from Velleman 3rd ed., Chapter 2 (pp. 58-88)."
+  - "Classical first-order quantificational logic with non-empty universe of discourse."
+
+atoms:
+  - slug: "universal-quantifier"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "type_concept"
+    status: "draft"
+    title_fa: "سور عمومی"
+    title_en: "Universal Quantifier"
+    slogan_fa: 'سور عمومی'
+    slogan_en: 'Universal Quantifier'
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "free-and-bound-variables"
+      - "conditional-connective"
+    sources:
+      - "velleman-3e#Sec2.1:p58-67"
+
+  - slug: "existential-quantifier"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "type_concept"
+    status: "draft"
+    title_fa: "سور وجودی"
+    title_en: "Existential Quantifier"
+    slogan_fa: 'سور وجودی'
+    slogan_en: 'Existential Quantifier'
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "free-and-bound-variables"
+      - "basic-logical-connectives"
+    sources:
+      - "velleman-3e#Sec2.1:p58-67"
+
+  - slug: "nested-quantifiers-and-order"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "role_concept"
+    status: "draft"
+    title_fa: "سورهای تودرتو و ترتیب آن‌ها"
+    title_en: "Nested Quantifiers and Order"
+    slogan_fa: 'سورهای تودرتو و ترتیب آن‌ها'
+    slogan_en: 'Nested Quantifiers and Order'
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "universal-quantifier"
+      - "existential-quantifier"
+    sources:
+      - "velleman-3e#Sec2.1:p61-67"
+
+  - slug: "quantifier-negation-laws"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "identity"
+    status: "draft"
+    title_fa: "قوانین نقیض سورها"
+    title_en: "Quantifier Negation Laws"
+    slogan_fa: 'قوانین نقیض سورها'
+    slogan_en: 'Quantifier Negation Laws'
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    rel_depends_sig:
+      - "universal-quantifier"
+      - "existential-quantifier"
+      - "logical-equivalence"
+    rel_requires:
+      - "universal-quantifier"
+      - "existential-quantifier"
+      - "logical-equivalence"
+    sources:
+      - "velleman-3e#Sec2.2:p68-73"
+
+  - slug: "quantifier-distribution-laws"
+    template: "BP-03"
+    kind: "assertion"
+    subtype: "identity"
+    status: "draft"
+    title_fa: "قوانین پخش‌پذیری سورها"
+    title_en: "Quantifier Distribution Laws"
+    slogan_fa: 'قوانین پخش‌پذیری سورها'
+    slogan_en: 'Quantifier Distribution Laws'
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "apply"
+    bloom_knowledge: "procedural"
+    dok: 2
+    rel_depends_sig:
+      - "universal-quantifier"
+      - "existential-quantifier"
+      - "logical-equivalence"
+    rel_requires:
+      - "universal-quantifier"
+      - "existential-quantifier"
+      - "quantifier-negation-laws"
+    sources:
+      - "velleman-3e#Sec2.2:p72-77"
+
+  - slug: "pitfall-quantifier-traps"
+    template: "BP-14"
+    kind: "pitfall"
+    subtype: "logical_fallacy"
+    status: "draft"
+    title_fa: "دام‌های رایج در سورها"
+    title_en: "Common Quantifier Traps"
+    slogan_fa: 'دام‌های رایج در سورها'
+    slogan_en: 'Common Quantifier Traps'
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "evaluate"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "nested-quantifiers-and-order"
+      - "quantifier-negation-laws"
+      - "quantifier-distribution-laws"
+    sources:
+      - "velleman-3e#Sec2.1:p61-65"
+      - "velleman-3e#Sec2.2:p68-76"
+
+  - slug: "quantifier-order-interactive-lab"
+    template: "BP-15"
+    kind: "visual_lab"
+    subtype: "geogebra_2d"
+    status: "draft"
+    title_fa: "آزمایشگاه تعاملی ترتیب سورها"
+    title_en: "Quantifier Order Interactive Lab"
+    slogan_fa: 'آزمایشگاه تعاملی ترتیب سورها'
+    slogan_en: 'Quantifier Order Interactive Lab'
+    msc_primary: '03B10'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "analyze"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    visual_engine: "geogebra"
+    ggb_app: "graphing"
+    ggb_play_button: true
+    rel_visualizes:
+      - "nested-quantifiers-and-order"
+      - "pitfall-quantifier-traps"
+    rel_requires:
+      - "nested-quantifiers-and-order"
+    sources:
+      - "velleman-3e#Sec2.1:p61-65"
+
+  - slug: "subset-and-set-equality"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "role_concept"
+    status: "draft"
+    title_fa: "زیرمجموعه و برابری مجموعه‌ها"
+    title_en: "Subset and Set Equality"
+    slogan_fa: 'زیرمجموعه و برابری مجموعه‌ها'
+    slogan_en: 'Subset and Set Equality'
+    msc_primary: '03E02'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "universal-quantifier"
+      - "truth-sets-and-elementhood-test"
+    sources:
+      - "velleman-3e#Sec2.3:p78-80"
+
+  - slug: "power-set"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "مجموعهٔ توانی"
+    title_en: "Power Set"
+    slogan_fa: 'مجموعهٔ توانی'
+    slogan_en: 'Power Set'
+    msc_primary: '03E02'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "subset-and-set-equality"
+    sources:
+      - "velleman-3e#Sec2.3:p78-81"
+
+  - slug: "union-and-intersection-of-a-family"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "اجتماع و اشتراک یک خانواده از مجموعه‌ها"
+    title_en: "Union and Intersection of a Family of Sets"
+    slogan_fa: 'اجتماع و اشتراک یک خانواده از مجموعه‌ها'
+    slogan_en: 'Union and Intersection of a Family of Sets'
+    msc_primary: '03E02'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "universal-quantifier"
+      - "existential-quantifier"
+      - "set-intersection-union-and-difference"
+    sources:
+      - "velleman-3e#Sec2.3:p81-85"
+
+  - slug: "indexed-families-of-sets"
+    template: "BP-01"
+    kind: "concept"
+    subtype: "structure"
+    status: "draft"
+    title_fa: "خانواده‌های اندیس‌دار مجموعه‌ها"
+    title_en: "Indexed Families of Sets"
+    slogan_fa: 'خانواده‌های اندیس‌دار مجموعه‌ها'
+    slogan_en: 'Indexed Families of Sets'
+    msc_primary: '03E02'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "union-and-intersection-of-a-family"
+    sources:
+      - "velleman-3e#Sec2.3:p84-88"
+
+  - slug: "pitfall-element-vs-subset-in-power-sets"
+    template: "BP-14"
+    kind: "pitfall"
+    subtype: "misconception"
+    status: "draft"
+    title_fa: "تفاوت عضو بودن و زیرمجموعه بودن در مجموعهٔ توانی"
+    title_en: "Element vs. Subset in Power Sets"
+    slogan_fa: 'تفاوت عضو بودن و زیرمجموعه بودن در مجموعهٔ توانی'
+    slogan_en: 'Element vs. Subset in Power Sets'
+    msc_primary: '03E02'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "evaluate"
+    bloom_knowledge: "conceptual"
+    dok: 3
+    rel_requires:
+      - "power-set"
+      - "subset-and-set-equality"
+    sources:
+      - "velleman-3e#Sec2.3:p78-82"
+
+  - slug: "ch02-quantificational-logic-handout"
+    template: "BP-16"
+    kind: "collection"
+    subtype: "chapter_handout"
+    status: "draft"
+    title_fa: "جزوهٔ جمع‌بندی فصل ۲ منطق سوری"
+    title_en: "Chapter 2 Handout — Quantificational Logic"
+    slogan_fa: 'جزوهٔ جمع‌بندی فصل ۲ منطق سوری'
+    slogan_en: 'Chapter 2 Handout — Quantificational Logic'
+    msc_primary: '03E02'
+    tracks:
+      - "pure_university"
+      - "cs_theory"
+    level: "L2_calc_basic"
+    bloom_cognitive: "understand"
+    bloom_knowledge: "conceptual"
+    dok: 2
+    rel_requires:
+      - "ch01-sentential-logic-handout"
+    sources:
+      - "velleman-3e#Ch2:p58-90"

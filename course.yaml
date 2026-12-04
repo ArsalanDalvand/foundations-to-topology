@@ -1,0 +1,184 @@
+schema_version: 2.0.0
+course_slug: foundations-to-topology
+title_fa: از منطق و برهان تا توپولوژی متری
+title_en: "Foundations to Metric Topology"
+locales:
+  - "fa"
+  - "en"
+default_locale: "fa"
+lang: "en"
+overview: "overview"
+theory_scope: theory-foundations-to-topology
+exclude:
+- README.md
+- LICENSE
+chapters:
+- id: ch00-foundations
+  title_fa: چارچوب نظری و نقشهٔ راه
+  title_en: Foundational Framework
+  atoms:
+  - theory-foundations-to-topology
+- id: ch01-sentential-logic
+  title_fa: فصل ۱ منطق گزاره‌ای
+  handout: ch01-sentential-logic-handout
+  atoms:
+  - deductive-validity-and-logical-form
+  - basic-logical-connectives
+  - truth-tables-and-tautologies
+  - logical-equivalence
+  - de-morgans-and-algebraic-logic-laws
+  - pitfall-exclusive-vs-inclusive-or
+  - free-and-bound-variables
+  - truth-sets-and-elementhood-test
+  - set-intersection-union-and-difference
+  - symmetric-difference
+  - set-algebra-laws
+  - venn-diagram-set-operations-lab
+  - conditional-connective
+  - biconditional-connective
+  - conditional-laws
+  - contrapositive-law
+  - pitfall-vacuous-truth
+  - pitfall-affirming-the-consequent
+- id: ch02-quantificational-logic
+  title_fa: فصل ۲ منطق سوری
+  handout: ch02-quantificational-logic-handout
+  atoms:
+  - universal-quantifier
+  - existential-quantifier
+  - nested-quantifiers-and-order
+  - quantifier-negation-laws
+  - quantifier-distribution-laws
+  - pitfall-quantifier-traps
+  - quantifier-order-interactive-lab
+  - subset-and-set-equality
+  - power-set
+  - union-and-intersection-of-a-family
+  - indexed-families-of-sets
+  - pitfall-element-vs-subset-in-power-sets
+- id: ch03-proof-strategies
+  title_fa: فصل ۳ استراتژی‌های برهان
+  handout: ch03-proof-strategies-handout
+  atoms:
+  - givens-goal-proof-framework
+  - strategy-proof-by-contrapositive
+  - theorem-contrapositive-real-inequality
+  - proof-contrapositive-real-inequality
+  - strategy-reexpressing-negations-and-contradiction
+  - rules-modus-ponens-and-modus-tollens
+  - theorem-set-difference-contradiction
+  - proof-set-difference-contradiction
+  - strategy-proving-universal-goals
+  - strategy-proving-existential-goals
+  - strategy-using-quantified-givens
+  - strategy-conjunction-and-biconditional-proofs
+  - strategy-disjunction-and-proof-by-cases
+  - strategy-existence-and-uniqueness
+  - proof-strategy-decision-playbook
+  - pitfall-variable-reuse-and-proof-scope
+- id: ch04-induction-and-recursion
+  title_fa: فصل ۴ استقرای ریاضی و بازگشت
+  handout: ch04-induction-and-recursion-handout
+  atoms:
+  - principle-of-mathematical-induction
+  - theorem-induction-example-6-1-1
+  - proof-induction-example-6-1-1
+  - induction-inequalities-and-shifted-base
+  - theorem-tromino-tiling
+  - proof-tromino-tiling
+  - tromino-tiling-visual-lab
+  - recursive-definitions-and-summations
+  - strategy-strong-induction
+  - well-ordering-principle
+  - strong-induction-worked-examples
+  - pitfall-induction-base-and-step-errors
+- id: ch05-sets-relations-and-functions
+  title_fa: فصل ۵ مجموعه‌ها، روابط و توابع
+  handout: ch05-sets-relations-and-functions-handout
+  atoms:
+  - axiom-of-extension
+  - axiom-of-specification-and-russells-paradox
+  - axiom-of-pairing
+  - axiom-of-unions-and-arbitrary-intersections
+  - complements-de-morgan-and-axiom-of-powers
+  - pitfall-unrestricted-comprehension-and-empty-intersection
+  - kuratowski-ordered-pair-and-cartesian-product
+  - relations-domain-and-range
+  - equivalence-relations-and-partitions
+  - functions-domain-range-and-restriction
+  - direct-and-inverse-images
+  - pitfall-direct-vs-inverse-image-identities
+  - indexed-families-and-general-cartesian-products
+  - function-composition-and-associativity
+  - injections-surjections-and-bijections
+  - inverse-functions-and-invertibility-criterion
+- id: ch06-order-choice-and-countability
+  title_fa: فصل ۶ ترتیب، اصل انتخاب و شمارش‌پذیری
+  handout: ch06-order-choice-and-countability-handout
+  atoms:
+  - recursion-theorem
+  - finite-sets-and-pigeonhole
+  - partial-and-total-orders
+  - bounds-supremum-and-well-ordered-sets
+  - axiom-of-choice
+  - equipotence-and-dominance
+  - pitfall-countability-and-choice-misconceptions
+  - theorem-schroder-bernstein
+  - proof-schroder-bernstein
+  - countable-sets-and-infinite-subsets
+  - countable-union-and-countability-of-q
+  - theorem-cantor-power-set
+  - proof-cantor-power-set
+- id: ch07-real-and-euclidean-spaces
+  title_fa: فصل ۷ میدان اعداد حقیقی و فضای اقلیدسی
+  handout: ch07-real-and-euclidean-spaces-handout
+  atoms:
+  - theorem-irrationality-of-sqrt2
+  - proof-irrationality-of-sqrt2
+  - ordered-set-and-least-upper-bound-property
+  - theorem-lub-implies-glb
+  - field-axioms-and-arithmetic-props
+  - ordered-field-and-order-props
+  - pitfall-supremum-vs-maximum
+  - real-field-existence-theorem
+  - archimedean-property-and-density-of-q
+  - theorem-existence-of-nth-roots
+  - proof-existence-of-nth-roots
+  - euclidean-space-inner-product-and-norm
+  - theorem-cauchy-schwarz-and-triangle-inequality
+  - proof-cauchy-schwarz-and-triangle-inequality
+- id: ch08-rudin-basic-topology
+  title_fa: فصل ۸ توپولوژی مقدماتی
+  handout: ch08-rudin-basic-topology-handout
+  atoms:
+  - rudin-countability-bridge
+  - metric-spaces-and-standard-examples
+  - lp-unit-balls-visual-lab
+  - neighborhoods-limit-points-and-open-closed-sets
+  - neighborhoods-open-and-infinite-limit-points
+  - open-closed-duality-and-arbitrary-unions
+  - closure-of-a-set-and-supremum-membership
+  - relative-openness-in-subspaces
+  - pitfall-open-closed-and-ball-closure
+  - open-covers-and-compact-sets
+  - compactness-mental-model
+  - intrinsic-nature-of-compactness
+  - theorem-compact-sets-are-closed
+  - proof-compact-sets-are-closed
+  - closed-subsets-of-compact-sets
+  - cantor-intersection-theorem-compact
+  - infinite-subsets-of-compact-sets
+  - nested-intervals-and-k-cells
+  - theorem-k-cells-are-compact
+  - proof-k-cells-are-compact
+  - theorem-heine-borel
+  - proof-heine-borel
+  - theorem-weierstrass-bolzano
+  - pitfall-closed-bounded-not-compact
+  - theorem-uncountability-of-perfect-sets
+  - proof-uncountability-of-perfect-sets
+  - cantor-set-construction-and-properties
+  - cantor-set-ternary-visual-lab
+  - separated-sets-and-connectedness
+  - theorem-connected-subsets-of-r
+  - proof-connected-subsets-of-r

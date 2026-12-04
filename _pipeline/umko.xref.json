@@ -1,0 +1,549 @@
+{
+  "schema_version": "2.0.0",
+  "course_slug": "foundations-to-topology",
+  "standing_assumptions": [
+    "All definitions, theorems, and proofs follow Rudin Principles of Mathematical Analysis (3rd ed., 1976), Chapter 2 (2.1-2.47, pp. 24-43), with countability bridge from Ch 6 (2.1-2.14).",
+    "conv_nat: positive_only (N = {1, 2, 3, ...}, matching Rudin's positive integer set J).",
+    "conv_compact: open_cover_only (in metric spaces, Hausdorff is automatic)."
+  ],
+  "atoms": {
+    "rudin-countability-bridge": {
+      "uid": "MK-KZ1VFC",
+      "slug": "rudin-countability-bridge",
+      "title_fa": "پل شمارایی رودین از فصل ششم به توپولوژی",
+      "title_en": "Rudin Countability Bridge (2.1-2.14)",
+      "kind": "remark",
+      "subtype": "intuition",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/rudin-countability-bridge.md",
+      "anchor": "",
+      "relations": {}
+    },
+    "metric-spaces-and-standard-examples": {
+      "uid": "MK-AS59GX",
+      "slug": "metric-spaces-and-standard-examples",
+      "title_fa": "فضای متری و مثال‌های استاندارد",
+      "title_en": "Metric Spaces and Standard Examples",
+      "kind": "concept",
+      "subtype": "structure",
+      "wave": 2,
+      "path": "ch08-rudin-basic-topology/metric-spaces-and-standard-examples.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "rudin-countability-bridge"
+        ]
+      }
+    },
+    "lp-unit-balls-visual-lab": {
+      "uid": "MK-XFANM1",
+      "slug": "lp-unit-balls-visual-lab",
+      "title_fa": "آزمایشگاه بصری گوی‌های واحد متریک‌های lp",
+      "title_en": "lp Unit Balls Visual Lab",
+      "kind": "visual_lab",
+      "subtype": "geogebra_2d",
+      "wave": 4,
+      "path": "ch08-rudin-basic-topology/lp-unit-balls-visual-lab.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "metric-spaces-and-standard-examples"
+        ]
+      }
+    },
+    "neighborhoods-limit-points-and-open-closed-sets": {
+      "uid": "MK-Y2MZ2Z",
+      "slug": "neighborhoods-limit-points-and-open-closed-sets",
+      "title_fa": "همسایگی، نقطهٔ حدی و مجموعه‌های باز و بسته",
+      "title_en": "Neighborhoods, Limit Points, and Open and Closed Sets",
+      "kind": "concept",
+      "subtype": "structure",
+      "wave": 3,
+      "path": "ch08-rudin-basic-topology/neighborhoods-limit-points-and-open-closed-sets.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "metric-spaces-and-standard-examples"
+        ]
+      }
+    },
+    "neighborhoods-open-and-infinite-limit-points": {
+      "uid": "MK-M7H0HA",
+      "slug": "neighborhoods-open-and-infinite-limit-points",
+      "title_fa": "باز بودن همسایگی و بی‌نهایت نقطه در اطراف نقطهٔ حدی",
+      "title_en": "Every Neighborhood Is Open and Limit Points Yield Infinitely Many Points",
+      "kind": "assertion",
+      "subtype": "theorem",
+      "wave": 4,
+      "path": "ch08-rudin-basic-topology/neighborhoods-open-and-infinite-limit-points.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "neighborhoods-limit-points-and-open-closed-sets"
+        ]
+      }
+    },
+    "open-closed-duality-and-arbitrary-unions": {
+      "uid": "MK-MH6994",
+      "slug": "open-closed-duality-and-arbitrary-unions",
+      "title_fa": "دوگانی باز و بسته و پایداری تحت اجتماع و اشتراک",
+      "title_en": "Open-Closed Duality and Arbitrary Unions / Finite Intersections",
+      "kind": "assertion",
+      "subtype": "theorem",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/open-closed-duality-and-arbitrary-unions.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "neighborhoods-open-and-infinite-limit-points"
+        ]
+      }
+    },
+    "closure-of-a-set-and-supremum-membership": {
+      "uid": "MK-XGXBFB",
+      "slug": "closure-of-a-set-and-supremum-membership",
+      "title_fa": "بستار مجموعه و عضویت سوپریمم در بستار",
+      "title_en": "Closure of a Set and Supremum Membership",
+      "kind": "assertion",
+      "subtype": "theorem",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/closure-of-a-set-and-supremum-membership.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "open-closed-duality-and-arbitrary-unions"
+        ]
+      }
+    },
+    "relative-openness-in-subspaces": {
+      "uid": "MK-8FN889",
+      "slug": "relative-openness-in-subspaces",
+      "title_fa": "باز بودن نسبی در زیرفضای متری",
+      "title_en": "Relative Openness in Metric Subspaces",
+      "kind": "assertion",
+      "subtype": "theorem",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/relative-openness-in-subspaces.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "open-closed-duality-and-arbitrary-unions"
+        ]
+      }
+    },
+    "pitfall-open-closed-and-ball-closure": {
+      "uid": "MK-R9Y32V",
+      "slug": "pitfall-open-closed-and-ball-closure",
+      "title_fa": "دام باز و بسته نبودن دوگانه و بستار گوی باز",
+      "title_en": "Pitfall Open-Closed Dichotomy and Closure of Open Balls",
+      "kind": "pitfall",
+      "subtype": "misconception",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/pitfall-open-closed-and-ball-closure.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "closure-of-a-set-and-supremum-membership",
+          "relative-openness-in-subspaces"
+        ]
+      }
+    },
+    "open-covers-and-compact-sets": {
+      "uid": "MK-JCVB89",
+      "slug": "open-covers-and-compact-sets",
+      "title_fa": "پوشش باز و مجموعه‌های فشرده",
+      "title_en": "Open Covers and Compact Sets",
+      "kind": "concept",
+      "subtype": "structure",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/open-covers-and-compact-sets.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "open-closed-duality-and-arbitrary-unions"
+        ]
+      }
+    },
+    "compactness-mental-model": {
+      "uid": "MK-XC06G5",
+      "slug": "compactness-mental-model",
+      "title_fa": "مدل ذهنی فشردگی به مثابهٔ بهترین جایگزین متناهی بودن",
+      "title_en": "Compactness Mental Model as the Next Best Thing to Finiteness",
+      "kind": "remark",
+      "subtype": "intuition",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/compactness-mental-model.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "open-covers-and-compact-sets"
+        ]
+      }
+    },
+    "intrinsic-nature-of-compactness": {
+      "uid": "MK-QJ9DRE",
+      "slug": "intrinsic-nature-of-compactness",
+      "title_fa": "ذاتی بودن خاصیت فشردگی نسبت به فضای دربرگیرنده",
+      "title_en": "Intrinsic Nature of Compactness (Theorem 2.33)",
+      "kind": "assertion",
+      "subtype": "theorem",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/intrinsic-nature-of-compactness.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "open-covers-and-compact-sets",
+          "relative-openness-in-subspaces"
+        ]
+      }
+    },
+    "theorem-compact-sets-are-closed": {
+      "uid": "MK-V7ZTP2",
+      "slug": "theorem-compact-sets-are-closed",
+      "title_fa": "قضیهٔ بسته بودن مجموعه‌های فشرده",
+      "title_en": "Theorem Compact Sets Are Closed (Theorem 2.34)",
+      "kind": "assertion",
+      "subtype": "theorem",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/theorem-compact-sets-are-closed.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "open-covers-and-compact-sets"
+        ]
+      }
+    },
+    "proof-compact-sets-are-closed": {
+      "uid": "MK-A8F639",
+      "slug": "proof-compact-sets-are-closed",
+      "title_fa": "برهان بسته بودن مجموعه‌های فشرده",
+      "title_en": "Proof That Compact Sets Are Closed",
+      "kind": "proof",
+      "subtype": "rigorous",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/proof-compact-sets-are-closed.md",
+      "anchor": "",
+      "relations": {
+        "rel_proves": [
+          "theorem-compact-sets-are-closed"
+        ],
+        "rel_requires": [
+          "theorem-compact-sets-are-closed"
+        ]
+      }
+    },
+    "closed-subsets-of-compact-sets": {
+      "uid": "MK-9P13VQ",
+      "slug": "closed-subsets-of-compact-sets",
+      "title_fa": "فشرده بودن زیرمجموعه‌های بسته از مجموعهٔ فشرده",
+      "title_en": "Closed Subsets of Compact Sets Are Compact (Theorem 2.35)",
+      "kind": "assertion",
+      "subtype": "theorem",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/closed-subsets-of-compact-sets.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "theorem-compact-sets-are-closed"
+        ]
+      }
+    },
+    "cantor-intersection-theorem-compact": {
+      "uid": "MK-F0J9V6",
+      "slug": "cantor-intersection-theorem-compact",
+      "title_fa": "قضیهٔ اشتراک کانتور برای مجموعه‌های فشرده",
+      "title_en": "Cantor Intersection Theorem for Compact Sets (Theorem 2.36)",
+      "kind": "assertion",
+      "subtype": "theorem",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/cantor-intersection-theorem-compact.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "theorem-compact-sets-are-closed",
+          "closed-subsets-of-compact-sets"
+        ]
+      }
+    },
+    "infinite-subsets-of-compact-sets": {
+      "uid": "MK-SX0P00",
+      "slug": "infinite-subsets-of-compact-sets",
+      "title_fa": "وجود نقطهٔ حدی برای زیرمجموعه‌های نامتناهی در مجموعهٔ فشرده",
+      "title_en": "Infinite Subsets of Compact Sets Have a Limit Point (Theorem 2.37)",
+      "kind": "assertion",
+      "subtype": "theorem",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/infinite-subsets-of-compact-sets.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "open-covers-and-compact-sets"
+        ]
+      }
+    },
+    "nested-intervals-and-k-cells": {
+      "uid": "MK-HN0YBS",
+      "slug": "nested-intervals-and-k-cells",
+      "title_fa": "بازه‌های تودرتو و k-سلول‌های تودرتو",
+      "title_en": "Nested Intervals and Nested k-Cells (Theorems 2.38-2.39)",
+      "kind": "assertion",
+      "subtype": "theorem",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/nested-intervals-and-k-cells.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "closure-of-a-set-and-supremum-membership"
+        ]
+      }
+    },
+    "theorem-k-cells-are-compact": {
+      "uid": "MK-P3KJCS",
+      "slug": "theorem-k-cells-are-compact",
+      "title_fa": "قضیهٔ فشرده بودن هر k-سلول در فضای اقلیدسی",
+      "title_en": "Theorem Every k-Cell Is Compact (Theorem 2.40)",
+      "kind": "assertion",
+      "subtype": "theorem",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/theorem-k-cells-are-compact.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "open-covers-and-compact-sets",
+          "nested-intervals-and-k-cells"
+        ]
+      }
+    },
+    "proof-k-cells-are-compact": {
+      "uid": "MK-DW8ACK",
+      "slug": "proof-k-cells-are-compact",
+      "title_fa": "برهان فشرده بودن هر k-سلول با دو نیم کردن پی‌درپی",
+      "title_en": "Proof That Every k-Cell Is Compact",
+      "kind": "proof",
+      "subtype": "rigorous",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/proof-k-cells-are-compact.md",
+      "anchor": "",
+      "relations": {
+        "rel_proves": [
+          "theorem-k-cells-are-compact"
+        ],
+        "rel_requires": [
+          "theorem-k-cells-are-compact",
+          "nested-intervals-and-k-cells"
+        ]
+      }
+    },
+    "theorem-heine-borel": {
+      "uid": "MK-ZVVAG4",
+      "slug": "theorem-heine-borel",
+      "title_fa": "قضیهٔ هاینه بورل در فضای اقلیدسی",
+      "title_en": "Heine-Borel Theorem (Theorem 2.41)",
+      "kind": "assertion",
+      "subtype": "theorem",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/theorem-heine-borel.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "theorem-k-cells-are-compact",
+          "theorem-compact-sets-are-closed",
+          "infinite-subsets-of-compact-sets"
+        ]
+      }
+    },
+    "proof-heine-borel": {
+      "uid": "MK-KCR5YZ",
+      "slug": "proof-heine-borel",
+      "title_fa": "برهان قضیهٔ هاینه بورل",
+      "title_en": "Proof of the Heine-Borel Theorem",
+      "kind": "proof",
+      "subtype": "rigorous",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/proof-heine-borel.md",
+      "anchor": "",
+      "relations": {
+        "rel_proves": [
+          "theorem-heine-borel"
+        ],
+        "rel_requires": [
+          "theorem-heine-borel",
+          "closed-subsets-of-compact-sets"
+        ]
+      }
+    },
+    "theorem-weierstrass-bolzano": {
+      "uid": "MK-YA1PVQ",
+      "slug": "theorem-weierstrass-bolzano",
+      "title_fa": "قضیهٔ وایرشتراس بولزانو",
+      "title_en": "Weierstrass-Bolzano Theorem (Theorem 2.42)",
+      "kind": "assertion",
+      "subtype": "theorem",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/theorem-weierstrass-bolzano.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "theorem-k-cells-are-compact",
+          "infinite-subsets-of-compact-sets"
+        ]
+      }
+    },
+    "pitfall-closed-bounded-not-compact": {
+      "uid": "MK-ZPBSDM",
+      "slug": "pitfall-closed-bounded-not-compact",
+      "title_fa": "دام بسته و کراندار بودن بدون فشردگی در فضاهای متری عمومی",
+      "title_en": "Pitfall Closed and Bounded Does Not Imply Compact in General Metric Spaces",
+      "kind": "pitfall",
+      "subtype": "misconception",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/pitfall-closed-bounded-not-compact.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "theorem-heine-borel"
+        ]
+      }
+    },
+    "theorem-uncountability-of-perfect-sets": {
+      "uid": "MK-6R68BG",
+      "slug": "theorem-uncountability-of-perfect-sets",
+      "title_fa": "قضیهٔ ناشمارا بودن مجموعه‌های کامل ناتهی در فضای اقلیدسی",
+      "title_en": "Theorem Nonempty Perfect Sets in R^k Are Uncountable (Theorem 2.43)",
+      "kind": "assertion",
+      "subtype": "theorem",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/theorem-uncountability-of-perfect-sets.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "cantor-intersection-theorem-compact",
+          "theorem-heine-borel"
+        ]
+      }
+    },
+    "proof-uncountability-of-perfect-sets": {
+      "uid": "MK-VSRA4C",
+      "slug": "proof-uncountability-of-perfect-sets",
+      "title_fa": "برهان ناشمارا بودن مجموعه‌های کامل ناتهی",
+      "title_en": "Proof That Nonempty Perfect Sets in R^k Are Uncountable",
+      "kind": "proof",
+      "subtype": "rigorous",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/proof-uncountability-of-perfect-sets.md",
+      "anchor": "",
+      "relations": {
+        "rel_proves": [
+          "theorem-uncountability-of-perfect-sets"
+        ],
+        "rel_requires": [
+          "theorem-uncountability-of-perfect-sets",
+          "cantor-intersection-theorem-compact"
+        ]
+      }
+    },
+    "cantor-set-construction-and-properties": {
+      "uid": "MK-KSTXTA",
+      "slug": "cantor-set-construction-and-properties",
+      "title_fa": "ساختار و خواص مجموعهٔ کانتور",
+      "title_en": "Cantor Set Construction and Properties (2.44)",
+      "kind": "concept",
+      "subtype": "structure",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/cantor-set-construction-and-properties.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "theorem-uncountability-of-perfect-sets",
+          "cantor-intersection-theorem-compact"
+        ]
+      }
+    },
+    "cantor-set-ternary-visual-lab": {
+      "uid": "MK-YBAM4G",
+      "slug": "cantor-set-ternary-visual-lab",
+      "title_fa": "آزمایشگاه بصری مجموعهٔ کانتور و نمایش مبنای سه",
+      "title_en": "Cantor Set Ternary Visual Lab",
+      "kind": "visual_lab",
+      "subtype": "geogebra_2d",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/cantor-set-ternary-visual-lab.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "cantor-set-construction-and-properties"
+        ]
+      }
+    },
+    "separated-sets-and-connectedness": {
+      "uid": "MK-7PHF2Y",
+      "slug": "separated-sets-and-connectedness",
+      "title_fa": "مجموعه‌های جداشده و همبندی",
+      "title_en": "Separated Sets and Connectedness (2.45-2.46)",
+      "kind": "concept",
+      "subtype": "structure",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/separated-sets-and-connectedness.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "closure-of-a-set-and-supremum-membership"
+        ]
+      }
+    },
+    "theorem-connected-subsets-of-r": {
+      "uid": "MK-T8EKSV",
+      "slug": "theorem-connected-subsets-of-r",
+      "title_fa": "قضیهٔ مشخصه‌سازی زیرمجموعه‌های همبند خط حقیقی",
+      "title_en": "Theorem Connected Subsets of R Are Intervals (Theorem 2.47)",
+      "kind": "assertion",
+      "subtype": "theorem",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/theorem-connected-subsets-of-r.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "separated-sets-and-connectedness"
+        ]
+      }
+    },
+    "proof-connected-subsets-of-r": {
+      "uid": "MK-ZQY5N5",
+      "slug": "proof-connected-subsets-of-r",
+      "title_fa": "برهان مشخصه‌سازی زیرمجموعه‌های همبند خط حقیقی",
+      "title_en": "Proof of Characterization of Connected Subsets of R",
+      "kind": "proof",
+      "subtype": "rigorous",
+      "wave": 5,
+      "path": "ch08-rudin-basic-topology/proof-connected-subsets-of-r.md",
+      "anchor": "",
+      "relations": {
+        "rel_proves": [
+          "theorem-connected-subsets-of-r"
+        ],
+        "rel_requires": [
+          "theorem-connected-subsets-of-r",
+          "closure-of-a-set-and-supremum-membership"
+        ]
+      }
+    },
+    "ch08-rudin-basic-topology-handout": {
+      "uid": "MK-MBJQRB",
+      "slug": "ch08-rudin-basic-topology-handout",
+      "title_fa": "درسنامهٔ فصل ۸ توپولوژی مقدماتی",
+      "title_en": "Chapter 8 Handout Rudin Basic Topology",
+      "kind": "collection",
+      "subtype": "chapter_handout",
+      "wave": 6,
+      "path": "ch08-rudin-basic-topology/ch08-rudin-basic-topology-handout.md",
+      "anchor": "",
+      "relations": {
+        "rel_requires": [
+          "metric-spaces-and-standard-examples",
+          "theorem-heine-borel",
+          "theorem-connected-subsets-of-r"
+        ]
+      }
+    }
+  }
+}

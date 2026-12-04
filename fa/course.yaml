@@ -1,0 +1,283 @@
+schema_version: 2.0.0
+course_slug: foundations-to-topology
+title_fa: مبانی منطق، برهان و نظریهٔ مجموعه‌ها
+title_en: "Foundations: Logic, Proofs & Set Theory"
+lang: "fa"
+overview: "overview"
+theory_scope: theory-foundations-to-topology
+exclude:
+- README.md
+- LICENSE
+chapters:
+- id: ch00-foundations
+  title_fa: چارچوب نظری و نقشهٔ راه
+  title_en: Foundational Framework
+  atoms:
+  - theory-foundations-to-topology
+- id: ch01-sentential-logic
+  title_fa: فصل ۱ منطق گزاره‌ای
+  handout: ch01-sentential-logic-handout
+  atoms:
+  - deductive-validity-and-logical-form
+  - basic-logical-connectives
+  - truth-tables-and-tautologies
+  - logical-equivalence
+  - de-morgans-and-algebraic-logic-laws
+  - pitfall-exclusive-vs-inclusive-or
+  - free-and-bound-variables
+  - truth-sets-and-elementhood-test
+  - set-intersection-union-and-difference
+  - symmetric-difference
+  - set-algebra-laws
+  - venn-diagram-set-operations-lab
+  - conditional-connective
+  - biconditional-connective
+  - conditional-laws
+  - contrapositive-law
+  - pitfall-vacuous-truth
+  - pitfall-affirming-the-consequent
+- id: ch02-quantificational-logic
+  title_fa: فصل ۲ منطق سوری
+  handout: ch02-quantificational-logic-handout
+  atoms:
+  - universal-quantifier
+  - existential-quantifier
+  - nested-quantifiers-and-order
+  - quantifier-negation-laws
+  - quantifier-distribution-laws
+  - pitfall-quantifier-traps
+  - quantifier-order-interactive-lab
+  - subset-and-set-equality
+  - power-set
+  - union-and-intersection-of-a-family
+  - indexed-families-of-sets
+  - pitfall-element-vs-subset-in-power-sets
+- id: ch03-proof-strategies
+  title_fa: فصل ۳ استراتژی‌های برهان
+  handout: ch03-proof-strategies-handout
+  atoms:
+  - givens-goal-proof-framework
+  - strategy-proof-by-contrapositive
+  - theorem-contrapositive-real-inequality
+  - proof-contrapositive-real-inequality
+  - strategy-reexpressing-negations-and-contradiction
+  - rules-modus-ponens-and-modus-tollens
+  - theorem-set-difference-contradiction
+  - proof-set-difference-contradiction
+  - strategy-proving-universal-goals
+  - strategy-proving-existential-goals
+  - strategy-using-quantified-givens
+  - strategy-conjunction-and-biconditional-proofs
+  - strategy-disjunction-and-proof-by-cases
+  - strategy-existence-and-uniqueness
+  - proof-strategy-decision-playbook
+  - pitfall-variable-reuse-and-proof-scope
+- id: ch04-induction-and-recursion
+  title_fa: فصل ۴ استقرای ریاضی و بازگشت
+  handout: ch04-induction-and-recursion-handout
+  atoms:
+  - principle-of-mathematical-induction
+  - theorem-induction-example-6-1-1
+  - proof-induction-example-6-1-1
+  - induction-inequalities-and-shifted-base
+  - theorem-tromino-tiling
+  - proof-tromino-tiling
+  - tromino-tiling-visual-lab
+  - recursive-definitions-and-summations
+  - strategy-strong-induction
+  - well-ordering-principle
+  - strong-induction-worked-examples
+  - pitfall-induction-base-and-step-errors
+- id: ch05-sets-relations-and-functions
+  title_fa: فصل ۵ مجموعه‌ها، روابط و توابع
+  handout: ch05-sets-relations-and-functions-handout
+  atoms:
+  - axiom-of-extension
+  - axiom-of-specification-and-russells-paradox
+  - axiom-of-pairing
+  - axiom-of-unions-and-arbitrary-intersections
+  - complements-de-morgan-and-axiom-of-powers
+  - pitfall-unrestricted-comprehension-and-empty-intersection
+  - kuratowski-ordered-pair-and-cartesian-product
+  - relations-domain-and-range
+  - equivalence-relations-and-partitions
+  - functions-domain-range-and-restriction
+  - direct-and-inverse-images
+  - pitfall-direct-vs-inverse-image-identities
+  - indexed-families-and-general-cartesian-products
+  - function-composition-and-associativity
+  - injections-surjections-and-bijections
+  - inverse-functions-and-invertibility-criterion
+- id: ch06-order-choice-and-countability
+  title_fa: فصل ۶ ترتیب، اصل انتخاب و شمارایی
+  handout: ch06-order-choice-and-countability-handout
+  atoms:
+  - recursion-theorem
+  - finite-sets-and-pigeonhole
+  - partial-and-total-orders
+  - bounds-supremum-and-well-ordered-sets
+  - axiom-of-choice
+  - equipotence-and-dominance
+  - pitfall-countability-and-choice-misconceptions
+  - theorem-schroder-bernstein
+  - proof-schroder-bernstein
+  - countable-sets-and-infinite-subsets
+  - countable-union-and-countability-of-q
+  - theorem-cantor-power-set
+  - proof-cantor-power-set
+- id: ch07-real-and-euclidean-spaces
+  book_slug: baby-rudin
+  book_title_fa: "اصول آنالیز ریاضی (والتر رودین)"
+  book_title_en: "Principles of Mathematical Analysis (Rudin)"
+  book_entry: rudin-overview
+  title_fa: فصل ۱ رودین — دستگاه اعداد حقیقی و مختلط
+  title_en: Rudin Ch 1 — Real and Complex Number Systems
+  handout: ch07-real-and-euclidean-spaces-handout
+  groups:
+  - id: sec1-order-fields
+    title_fa: "۱.۱ تا ۱.۲۱ — ترتیب، میدان و کامل بودن"
+    title_en: "1.1–1.21 — Order, Fields & Completeness"
+    atoms:
+    - theorem-irrationality-of-sqrt2
+    - proof-irrationality-of-sqrt2
+    - ordered-set-and-least-upper-bound-property
+    - theorem-lub-implies-glb
+    - field-axioms-and-arithmetic-props
+    - ordered-field-and-order-props
+    - pitfall-supremum-vs-maximum
+    - real-field-existence-theorem
+    - archimedean-property-and-density-of-q
+    - theorem-existence-of-nth-roots
+    - proof-existence-of-nth-roots
+  - id: sec1-complex-euclidean
+    title_fa: "۱.۲۲ تا ۱.۳۸ و ضمیمه — مختلط، اقلیدسی و بریدگی ددکیند"
+    title_en: "1.22–1.38 & Appendix — Complex, Euclidean & Dedekind"
+    atoms:
+    - decimals-and-extended-real-system
+    - complex-field-and-modulus
+    - theorem-complex-schwarz-inequality
+    - proof-complex-schwarz-inequality
+    - euclidean-space-inner-product-and-norm
+    - theorem-cauchy-schwarz-and-triangle-inequality
+    - proof-cauchy-schwarz-and-triangle-inequality
+    - dedekind-cuts-construction-of-r
+  - id: ch07-exercises
+    title_fa: "تمرین‌های فصل ۱ رودین (۱ تا ۲۰)"
+    title_en: "Rudin Ch 1 Exercises (1–20)"
+    atoms:
+    - ch07-rudin-ch1-exercises-hub
+    - rudin-ch1-ex-01
+    - rudin-ch1-ex-02
+    - rudin-ch1-ex-03
+    - rudin-ch1-ex-04
+    - rudin-ch1-ex-05
+    - rudin-ch1-ex-06
+    - rudin-ch1-ex-07
+    - rudin-ch1-ex-08
+    - rudin-ch1-ex-09
+    - rudin-ch1-ex-10
+    - rudin-ch1-ex-11
+    - rudin-ch1-ex-12
+    - rudin-ch1-ex-13
+    - rudin-ch1-ex-14
+    - rudin-ch1-ex-15
+    - rudin-ch1-ex-16
+    - rudin-ch1-ex-17
+    - rudin-ch1-ex-18
+    - rudin-ch1-ex-19
+    - rudin-ch1-ex-20
+- id: ch08-rudin-basic-topology
+  book_slug: baby-rudin
+  book_title_fa: "اصول آنالیز ریاضی (والتر رودین)"
+  book_title_en: "Principles of Mathematical Analysis (Rudin)"
+  book_entry: rudin-overview
+  title_fa: فصل ۲ رودین — توپولوژی مقدماتی
+  title_en: Rudin Ch 2 — Basic Topology
+  handout: ch08-rudin-basic-topology-handout
+  groups:
+  - id: sec2-countability-metrics
+    title_fa: "۲.۱ تا ۲.۳۰ — شمارایی، فضاهای متری، باز و بسته"
+    title_en: "2.1–2.30 — Countability, Metric Spaces, Open & Closed"
+    atoms:
+    - rudin-countability-bridge
+    - metric-spaces-and-standard-examples
+    - lp-unit-balls-visual-lab
+    - neighborhoods-limit-points-and-open-closed-sets
+    - neighborhoods-open-and-infinite-limit-points
+    - rudin-ch2-examples-2-21-and-2-5
+    - open-closed-duality-and-arbitrary-unions
+    - closure-of-a-set-and-supremum-membership
+    - relative-openness-in-subspaces
+    - pitfall-open-closed-and-ball-closure
+  - id: sec2-compactness
+    title_fa: "۲.۳۱ تا ۲.۴۲ — فشردگی و هاینه–بورل"
+    title_en: "2.31–2.42 — Compactness & Heine–Borel"
+    atoms:
+    - open-covers-and-compact-sets
+    - compactness-mental-model
+    - intrinsic-nature-of-compactness
+    - theorem-compact-sets-are-closed
+    - proof-compact-sets-are-closed
+    - closed-subsets-of-compact-sets
+    - cantor-intersection-theorem-compact
+    - infinite-subsets-of-compact-sets
+    - nested-intervals-and-k-cells
+    - theorem-k-cells-are-compact
+    - proof-k-cells-are-compact
+    - open-cover-and-bisection-visual-lab
+    - theorem-heine-borel
+    - proof-heine-borel
+    - theorem-weierstrass-bolzano
+    - pitfall-closed-bounded-not-compact
+  - id: sec2-perfect-connected
+    title_fa: "۲.۴۳ تا ۲.۴۷ — مجموعه‌های کامل، کانتور و همبندی"
+    title_en: "2.43–2.47 — Perfect Sets, Cantor & Connectedness"
+    atoms:
+    - theorem-uncountability-of-perfect-sets
+    - proof-uncountability-of-perfect-sets
+    - cantor-set-construction-and-properties
+    - cantor-set-ternary-visual-lab
+    - separated-sets-and-connectedness
+    - theorem-connected-subsets-of-r
+    - proof-connected-subsets-of-r
+  - id: ch08-exam-prep
+    title_fa: "آمادگی امتحان — چکیده‌نامه و آزمون شبیه‌ساز"
+    title_en: "Exam Prep — Cheatsheet & Mock Midterm"
+    atoms:
+    - ch08-exam-cheatsheet-and-counterexamples
+    - ch08-mock-midterm-exam
+  - id: ch08-exercises
+    title_fa: "تمرین‌های فصل ۲ رودین (۱ تا ۳۰)"
+    title_en: "Rudin Ch 2 Exercises (1–30)"
+    atoms:
+    - ch08-rudin-ch2-exercises-hub
+    - rudin-ch2-ex-01
+    - rudin-ch2-ex-02
+    - rudin-ch2-ex-03
+    - rudin-ch2-ex-04
+    - rudin-ch2-ex-05
+    - rudin-ch2-ex-06
+    - rudin-ch2-ex-07
+    - rudin-ch2-ex-08
+    - rudin-ch2-ex-09
+    - rudin-ch2-ex-10
+    - rudin-ch2-ex-11
+    - rudin-ch2-ex-12
+    - rudin-ch2-ex-13
+    - rudin-ch2-ex-14
+    - rudin-ch2-ex-15
+    - rudin-ch2-ex-16
+    - rudin-ch2-ex-17
+    - rudin-ch2-ex-18
+    - rudin-ch2-ex-19
+    - rudin-ch2-ex-20
+    - rudin-ch2-ex-21
+    - rudin-ch2-ex-22
+    - rudin-ch2-ex-23
+    - rudin-ch2-ex-24
+    - rudin-ch2-ex-25
+    - rudin-ch2-ex-26
+    - rudin-ch2-ex-27
+    - rudin-ch2-ex-28
+    - rudin-ch2-ex-29
+    - rudin-ch2-ex-30

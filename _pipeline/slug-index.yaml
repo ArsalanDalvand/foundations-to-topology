@@ -1,0 +1,161 @@
+entries:
+- uid: MK-KZ1VFC
+  slug: rudin-countability-bridge
+  title_fa: پل شمارایی رودین از فصل ششم به توپولوژی
+  wave: 5
+  path: ch08-rudin-basic-topology/rudin-countability-bridge.md
+- uid: MK-AS59GX
+  slug: metric-spaces-and-standard-examples
+  title_fa: فضای متری و مثال‌های استاندارد
+  wave: 2
+  path: ch08-rudin-basic-topology/metric-spaces-and-standard-examples.md
+- uid: MK-XFANM1
+  slug: lp-unit-balls-visual-lab
+  title_fa: آزمایشگاه بصری گوی‌های واحد متریک‌های lp
+  wave: 4
+  path: ch08-rudin-basic-topology/lp-unit-balls-visual-lab.md
+- uid: MK-Y2MZ2Z
+  slug: neighborhoods-limit-points-and-open-closed-sets
+  title_fa: همسایگی، نقطهٔ حدی و مجموعه‌های باز و بسته
+  wave: 3
+  path: ch08-rudin-basic-topology/neighborhoods-limit-points-and-open-closed-sets.md
+- uid: MK-M7H0HA
+  slug: neighborhoods-open-and-infinite-limit-points
+  title_fa: باز بودن همسایگی و بی‌نهایت نقطه در اطراف نقطهٔ حدی
+  wave: 4
+  path: ch08-rudin-basic-topology/neighborhoods-open-and-infinite-limit-points.md
+- uid: MK-MH6994
+  slug: open-closed-duality-and-arbitrary-unions
+  title_fa: دوگانی باز و بسته و پایداری تحت اجتماع و اشتراک
+  wave: 5
+  path: ch08-rudin-basic-topology/open-closed-duality-and-arbitrary-unions.md
+- uid: MK-XGXBFB
+  slug: closure-of-a-set-and-supremum-membership
+  title_fa: بستار مجموعه و عضویت سوپریمم در بستار
+  wave: 5
+  path: ch08-rudin-basic-topology/closure-of-a-set-and-supremum-membership.md
+- uid: MK-8FN889
+  slug: relative-openness-in-subspaces
+  title_fa: باز بودن نسبی در زیرفضای متری
+  wave: 5
+  path: ch08-rudin-basic-topology/relative-openness-in-subspaces.md
+- uid: MK-R9Y32V
+  slug: pitfall-open-closed-and-ball-closure
+  title_fa: دام باز و بسته نبودن دوگانه و بستار گوی باز
+  wave: 5
+  path: ch08-rudin-basic-topology/pitfall-open-closed-and-ball-closure.md
+- uid: MK-JCVB89
+  slug: open-covers-and-compact-sets
+  title_fa: پوشش باز و مجموعه‌های فشرده
+  wave: 5
+  path: ch08-rudin-basic-topology/open-covers-and-compact-sets.md
+- uid: MK-XC06G5
+  slug: compactness-mental-model
+  title_fa: مدل ذهنی فشردگی به مثابهٔ بهترین جایگزین متناهی بودن
+  wave: 5
+  path: ch08-rudin-basic-topology/compactness-mental-model.md
+- uid: MK-QJ9DRE
+  slug: intrinsic-nature-of-compactness
+  title_fa: ذاتی بودن خاصیت فشردگی نسبت به فضای دربرگیرنده
+  wave: 5
+  path: ch08-rudin-basic-topology/intrinsic-nature-of-compactness.md
+- uid: MK-V7ZTP2
+  slug: theorem-compact-sets-are-closed
+  title_fa: قضیهٔ بسته بودن مجموعه‌های فشرده
+  wave: 5
+  path: ch08-rudin-basic-topology/theorem-compact-sets-are-closed.md
+- uid: MK-A8F639
+  slug: proof-compact-sets-are-closed
+  title_fa: برهان بسته بودن مجموعه‌های فشرده
+  wave: 5
+  path: ch08-rudin-basic-topology/proof-compact-sets-are-closed.md
+- uid: MK-9P13VQ
+  slug: closed-subsets-of-compact-sets
+  title_fa: فشرده بودن زیرمجموعه‌های بسته از مجموعهٔ فشرده
+  wave: 5
+  path: ch08-rudin-basic-topology/closed-subsets-of-compact-sets.md
+- uid: MK-F0J9V6
+  slug: cantor-intersection-theorem-compact
+  title_fa: قضیهٔ اشتراک کانتور برای مجموعه‌های فشرده
+  wave: 5
+  path: ch08-rudin-basic-topology/cantor-intersection-theorem-compact.md
+- uid: MK-SX0P00
+  slug: infinite-subsets-of-compact-sets
+  title_fa: وجود نقطهٔ حدی برای زیرمجموعه‌های نامتناهی در مجموعهٔ فشرده
+  wave: 5
+  path: ch08-rudin-basic-topology/infinite-subsets-of-compact-sets.md
+- uid: MK-HN0YBS
+  slug: nested-intervals-and-k-cells
+  title_fa: بازه‌های تودرتو و k-سلول‌های تودرتو
+  wave: 5
+  path: ch08-rudin-basic-topology/nested-intervals-and-k-cells.md
+- uid: MK-P3KJCS
+  slug: theorem-k-cells-are-compact
+  title_fa: قضیهٔ فشرده بودن هر k-سلول در فضای اقلیدسی
+  wave: 5
+  path: ch08-rudin-basic-topology/theorem-k-cells-are-compact.md
+- uid: MK-DW8ACK
+  slug: proof-k-cells-are-compact
+  title_fa: برهان فشرده بودن هر k-سلول با دو نیم کردن پی‌درپی
+  wave: 5
+  path: ch08-rudin-basic-topology/proof-k-cells-are-compact.md
+- uid: MK-ZVVAG4
+  slug: theorem-heine-borel
+  title_fa: قضیهٔ هاینه بورل در فضای اقلیدسی
+  wave: 5
+  path: ch08-rudin-basic-topology/theorem-heine-borel.md
+- uid: MK-KCR5YZ
+  slug: proof-heine-borel
+  title_fa: برهان قضیهٔ هاینه بورل
+  wave: 5
+  path: ch08-rudin-basic-topology/proof-heine-borel.md
+- uid: MK-YA1PVQ
+  slug: theorem-weierstrass-bolzano
+  title_fa: قضیهٔ وایرشتراس بولزانو
+  wave: 5
+  path: ch08-rudin-basic-topology/theorem-weierstrass-bolzano.md
+- uid: MK-ZPBSDM
+  slug: pitfall-closed-bounded-not-compact
+  title_fa: دام بسته و کراندار بودن بدون فشردگی در فضاهای متری عمومی
+  wave: 5
+  path: ch08-rudin-basic-topology/pitfall-closed-bounded-not-compact.md
+- uid: MK-6R68BG
+  slug: theorem-uncountability-of-perfect-sets
+  title_fa: قضیهٔ ناشمارا بودن مجموعه‌های کامل ناتهی در فضای اقلیدسی
+  wave: 5
+  path: ch08-rudin-basic-topology/theorem-uncountability-of-perfect-sets.md
+- uid: MK-VSRA4C
+  slug: proof-uncountability-of-perfect-sets
+  title_fa: برهان ناشمارا بودن مجموعه‌های کامل ناتهی
+  wave: 5
+  path: ch08-rudin-basic-topology/proof-uncountability-of-perfect-sets.md
+- uid: MK-KSTXTA
+  slug: cantor-set-construction-and-properties
+  title_fa: ساختار و خواص مجموعهٔ کانتور
+  wave: 5
+  path: ch08-rudin-basic-topology/cantor-set-construction-and-properties.md
+- uid: MK-YBAM4G
+  slug: cantor-set-ternary-visual-lab
+  title_fa: آزمایشگاه بصری مجموعهٔ کانتور و نمایش مبنای سه
+  wave: 5
+  path: ch08-rudin-basic-topology/cantor-set-ternary-visual-lab.md
+- uid: MK-7PHF2Y
+  slug: separated-sets-and-connectedness
+  title_fa: مجموعه‌های جداشده و همبندی
+  wave: 5
+  path: ch08-rudin-basic-topology/separated-sets-and-connectedness.md
+- uid: MK-T8EKSV
+  slug: theorem-connected-subsets-of-r
+  title_fa: قضیهٔ مشخصه‌سازی زیرمجموعه‌های همبند خط حقیقی
+  wave: 5
+  path: ch08-rudin-basic-topology/theorem-connected-subsets-of-r.md
+- uid: MK-ZQY5N5
+  slug: proof-connected-subsets-of-r
+  title_fa: برهان مشخصه‌سازی زیرمجموعه‌های همبند خط حقیقی
+  wave: 5
+  path: ch08-rudin-basic-topology/proof-connected-subsets-of-r.md
+- uid: MK-MBJQRB
+  slug: ch08-rudin-basic-topology-handout
+  title_fa: درسنامهٔ فصل ۸ توپولوژی مقدماتی
+  wave: 6
+  path: ch08-rudin-basic-topology/ch08-rudin-basic-topology-handout.md
