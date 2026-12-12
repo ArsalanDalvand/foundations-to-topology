@@ -9,7 +9,7 @@ lang: "fa"
 translation_role: "translation"
 translation_status: "synced"
 source_lang: "en"
-source_hash: "sha256:96de544822fc"
+source_hash: "sha256:7e89c2e2972a"
 translators:
   - "process:ai-translator/2.0"
 title_fa: "آزمایشگاه نمودار ون عملیات مجموعه‌ای"
@@ -66,10 +66,10 @@ tags:
 :::pane
 با کلیدهای پیش‌تنظیم زیر، هر چهار عملگر بخش ۱.۴ وِلمن را بررسی کنید:
 
-1. با :param[اشتراک (حالت ۱)]{lab="venn-lab" set="mode=1"} آغاز کنید تا $A \cap B$ را ببینید.
-2. به :param[اجتماع (حالت ۲)]{lab="venn-lab" set="mode=2"} بروید تا $A \cup B$ (یای شمولی) نمایش داده شود.
-3. :param[تفاضل (حالت ۳)]{lab="venn-lab" set="mode=3"} را بررسی کنید تا $A \setminus B$ را مشاهده کنید.
-4. با :param[تفاضل متقارن (حالت ۴)]{lab="venn-lab" set="mode=4"} مقایسه کنید تا $A \triangle B$ آشکار شود.
+1. با :param[اشتراک ($A \cap B$)]{lab="venn-lab" set="mode=1"} آغاز کنید تا $A \cap B$ را ببینید.
+2. به :param[اجتماع ($A \cup B$)]{lab="venn-lab" set="mode=2"} بروید تا $A \cup B$ (یای شمولی) نمایش داده شود.
+3. :param[تفاضل ($A \setminus B$)]{lab="venn-lab" set="mode=3"} را بررسی کنید تا $A \setminus B$ را مشاهده کنید.
+4. با :param[تفاضل متقارن ($A \triangle B$)]{lab="venn-lab" set="mode=4"} مقایسه کنید تا $A \triangle B$ آشکار شود.
 :::
 
 :::pane
@@ -118,12 +118,79 @@ commands:
   - "Text(\"U\", (-4.2, 2.5))"
   - "ZoomIn(-5, -3.5, 5, 3.5)"
 
-caption: 'نمودار ون تعاملی برای اشتراک، اجتماع، تفاضل و تفاضل متقارن'
+# --- LAB-ENHANCED-START ---
+bounds: [-5, 5, -3.5, 3.5]
+summary: 'نمایش تعاملی نمودار ون برای اشتراک، اجتماع، تفاضل و تفاضل متقارن دو مجموعه'
+watch: ["mode"]
+controls:
+  - name: mode
+    type: segmented
+    label: 'عملیات مجموعه‌ای'
+    default: 1
+    options:
+      - { value: 1, label: '$A \cap B$' }
+      - { value: 2, label: '$A \cup B$' }
+      - { value: 3, label: '$A \setminus B$' }
+      - { value: 4, label: '$A \triangle B$' }
+readouts:
+  - label: 'ناحیهٔ انتخاب‌شده'
+    vars: ["mode"]
+    cases:
+      - { value: 1, text: 'اشتراک $A \cap B$' }
+      - { value: 2, text: 'اجتماع $A \cup B$' }
+      - { value: 3, text: 'تفاضل $A \setminus B$' }
+      - { value: 4, text: 'تفاضل متقارن $A \triangle B$' }
+  - label: 'شرط عضویت $x$'
+    vars: ["mode"]
+    cases:
+      - { value: 1, text: '$x \in A \;\land\; x \in B$' }
+      - { value: 2, text: '$x \in A \;\lor\; x \in B$' }
+      - { value: 3, text: '$x \in A \;\land\; x \notin B$' }
+      - { value: 4, text: '$(x \in A) \oplus (x \in B)$' }
+presets:
+  - id: inter
+    label: '$A \cap B$'
+    set: { mode: 1 }
+    note: 'تنها ناحیهٔ هم‌پوشان مشترک میان $A$ و $B$ هاشور می‌خورد.'
+  - id: union
+    label: '$A \cup B$'
+    set: { mode: 2 }
+    note: 'کل اجتماع دو دایره، مطابق «یای شمولی» منطقی.'
+  - id: diff
+    label: '$A \setminus B$'
+    set: { mode: 3 }
+    note: 'بخش‌هایی از $A$ که عضو $B$ نیستند.'
+  - id: sym
+    label: '$A \triangle B$'
+    set: { mode: 4 }
+    note: 'نقطه‌هایی که دقیقاً در یکی از دو مجموعهٔ $A$ یا $B$ قرار دارند.'
+# --- LAB-ENHANCED-END ---
+caption: 'نمودار ون تعاملی برای اشتراک ($A \cap B$)، اجتماع ($A \cup B$)، تفاضل ($A \setminus B$) و تفاضل متقارن ($A \triangle B$)'
 explain:
-  - 'حالت ۱ ناحیهٔ هم‌پوشانی را هاشور می‌زند که در آن هر دو شرط عضویت در A و عضویت در B برقرارند.'
-  - 'حالت ۲ هر نقطه‌ای را که درون A، درون B، یا درون هر دو دایره باشد هاشور می‌زند.'
-  - 'حالت ۳ ناحیهٔ هم‌پوشانی را از دایرهٔ A حذف می‌کند و تنها A \ B را باقی می‌گذارد.'
-  - 'حالت ۴ ناحیهٔ هم‌پوشانی را از اجتماع A و B حذف می‌کند که دقیقاً با اجتماع (A \ B) و (B \ A) برابر است.'
+  - text: 'ناحیهٔ هم‌پوشانی را هاشور می‌زند که در آن هر دو شرط $x \in A$ و $x \in B$ هم‌زمان برقرارند.'
+    color: '#2563eb'
+    style: square
+    tag: 'حالت ۱'
+    when: 'mode == 1'
+    set: { mode: 1 }
+  - text: 'هر نقطه‌ای را که درون $A$، درون $B$ یا درون هر دو دایره باشد هاشور می‌زند.'
+    color: '#0d9488'
+    style: square
+    tag: 'حالت ۲'
+    when: 'mode == 2'
+    set: { mode: 2 }
+  - text: 'ناحیهٔ هم‌پوشانی را از دایرهٔ $A$ حذف می‌کند و تنها $A \setminus B$ را باقی می‌گذارد.'
+    color: '#d97706'
+    style: square
+    tag: 'حالت ۳'
+    when: 'mode == 3'
+    set: { mode: 3 }
+  - text: 'هم‌پوشانی را از اجتماع $A \cup B$ کنار می‌گذارد و دقیقاً برابر با $(A \setminus B) \cup (B \setminus A)$ است.'
+    color: '#7c3aed'
+    style: square
+    tag: 'حالت ۴'
+    when: 'mode == 4'
+    set: { mode: 4 }
 ```
 :::
 ::::

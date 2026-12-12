@@ -55,7 +55,7 @@ Let $X$ be a metric space in which every infinite subset has a limit point. Prov
 :::
 
 :::hint[Hint 1: Framing & Setup]{#tier-1 tier=1 foldable}
-For any fixed $\delta > 0$, build a greedy $\delta$-separated set $\{x_1, x_2, \dots\}$: at step $j+1$, pick $x_{j+1}$ at distance at least $\delta$ from all previously chosen points $x_1, \dots, x_j$, as long as such a point exists.
+Fix any $\delta > 0$ and build a greedy $\delta$-separated set $\{x_1, x_2, \dots\}$. At step $j+1$, pick $x_{j+1}$ at distance at least $\delta$ from all previously chosen points $x_1, \dots, x_j$, as long as such a point exists.
 :::
 
 :::hint[Hint 2: Key Idea & Tools]{#tier-2 tier=2 foldable}
@@ -64,11 +64,17 @@ If the greedy choice never terminated, $\{x_1, x_2, \dots\}$ would be an infinit
 
 :::hint[Hint 3: Proof Skeleton]{#tier-3 tier=3 foldable}
 1. Prove by contradiction that for every $\delta > 0$, the greedy $\delta$-separated selection stops after finitely many points $x_1, \dots, x_m$.
-2. Deduce from termination that $X = \bigcup_{i=1}^m N_\delta(x_i)$ (if any $x \in X$ lay outside all these $\delta$-balls, $x$ would satisfy $d(x_i, x) \ge \delta$ for all $i$, so the process could have continued).
-3. Apply this with $\delta = 1/n$ ($n = 1, 2, 3, \dots$) to obtain finite sets $F_n \subseteq X$ with $X = \bigcup_{p \in F_n} N_{1/n}(p)$, and prove $D = \bigcup_{n=1}^\infty F_n$ is countable and dense in $X$.
+
+2. Deduce from termination that $X = \bigcup_{i=1}^m N_\delta(x_i)$. (Any point $x$ outside all these balls would satisfy $d(x_i, x) \ge \delta$ for all $i$, so the process would continue.)
+
+3. Apply this with $\delta = 1/n$ ($n \ge 1$) to get finite sets $F_n \subseteq X$ with $X = \bigcup_{p \in F_n} N_{1/n}(p)$, and prove $D = \bigcup_{n=1}^\infty F_n$ is countable and dense.
 :::
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
+
+:::tip[Key Insight]
+Any infinite $\delta$-separated set would force a limit point whose $\delta/2$-ball traps two distinct points closer than $\delta$. Thus greedy $\delta$-packing must halt in finitely many steps, yielding finite $1/n$-nets whose union is countable and dense.
+:::
 
 :::::proof[Separability of Limit-Point Compact Metric Spaces]{#proof-ex24}
 
@@ -123,7 +129,7 @@ $$
 
 Each $F_n$ is finite (hence at most countable), and $D$ is a countable union of finite sets, so by [[countable-union-and-countability-of-q|Rudin Theorem 2.12 Corollary]], $D$ is at most countable.
 
-Furthermore, whenever $X$ is infinite, $D$ is genuinely countably infinite (matching Rudin Definition 2.4): if $D$ were finite and $X$ were infinite, we could pick $x \in X \setminus D$, set $\eta = \min_{y \in D} d(x, y) > 0$, and choose $n \in \mathbb{N}$ with $1/n < \eta$ ([[archimedean-property-and-density-of-q|Rudin Theorem 1.20(a)]]); then $x \in N_{1/n}(p)$ for some $p \in F_n \subseteq D$, giving $d(x, p) < 1/n < \eta \le d(x, p)$, a contradiction.
+Furthermore, whenever $X$ is infinite, $D$ is genuinely countably infinite (matching Rudin Definition 2.4). Indeed, if $D$ were finite and $X$ were infinite, we could pick $x \in X \setminus D$, set $\eta = \min_{y \in D} d(x, y) > 0$, and choose $n \in \mathbb{N}$ with $1/n < \eta$ ([[archimedean-property-and-density-of-q|Rudin Theorem 1.20(a)]]). Then $x \in N_{1/n}(p)$ for some $p \in F_n \subseteq D$, giving $d(x, p) < 1/n < \eta \le d(x, p)$, a contradiction.
 ::::
 
 ::::step[Step 4: Verify Density of $D$ in $X$]{#step-4 uses="step-3" cites="archimedean-property-and-density-of-q,neighborhoods-limit-points-and-open-closed-sets"}
@@ -135,7 +141,7 @@ $$
 d(x, p) < \frac{1}{n} < r,
 $$
 
-so $p \in N_r(x) \cap D$. Now either $x \in D$, or $x \notin D$; in the latter case, $p \in D$ automatically satisfies $p \neq x$, and since $r > 0$ was arbitrary, every neighborhood of $x$ contains a point of $D$ distinct from $x$, making $x$ a limit point of $D$. Thus every $x \in X$ is either a point of $D$ or a limit point of $D$, so $D$ is dense in $X$ by [[neighborhoods-limit-points-and-open-closed-sets|Rudin Definition 2.18(j)]].
+so $p \in N_r(x) \cap D$. Either $x \in D$, or $x \notin D$; if $x \notin D$, then $p \neq x$ holds for every $r > 0$, so $x$ is a limit point of $D$. Thus every $x \in X$ is either in $D$ or a limit point of $D$, proving $D$ is dense in $X$ by [[neighborhoods-limit-points-and-open-closed-sets|Rudin Definition 2.18(j)]].
 
 Therefore $X$ contains a countable dense subset $D$, so $X$ is separable.
 ::::
@@ -145,11 +151,13 @@ Therefore $X$ contains a countable dense subset $D$, so $X$ is separable.
 ::::::
 
 :::pitfall[Common Pitfalls & Edge Cases]
-1. **Using strict inequality $d(x_i, x_{j+1}) > \delta$ vs. non-strict $d(x_i, x_{j+1}) \ge \delta$:** If the selection condition were $d(x_i, x_{j+1}) > \delta$, stopping would only guarantee $d(x_i, x) \le \delta$ (closed balls), not $x \in N_\delta(x_i)$ (open neighborhoods). Using $d(x_i, x_{j+1}) \ge \delta$ makes the negation exact: $d(x_i, x) < \delta$, so open neighborhoods $N_\delta(x_i)$ cover $X$.
+1. **Using strict inequality $d(x_i, x_{j+1}) > \delta$ vs. non-strict $d(x_i, x_{j+1}) \ge \delta$:** If the selection condition were $d(x_i, x_{j+1}) > \delta$, stopping would only guarantee $d(x_i, x) \le \delta$ (closed balls), not $x \in N_\delta(x_i)$. Using $d(x_i, x_{j+1}) \ge \delta$ makes the negation exact: $d(x_i, x) < \delta$, so open balls cover $X$.
+
 2. **Assuming $N_\delta(p)$ instead of $N_{\delta/2}(p)$ in Step 1:** Around a limit point $p$ of $E$, $N_\delta(p)$ only bounds distances between $x_m, x_n \in E$ by $d(x_m, x_n) < 2\delta$, which does *not* contradict $d(x_m, x_n) \ge \delta$. You must halve the radius to $\delta/2$.
-3. **Forgetting to check why $E$ is infinite in Step 1:** If the points $x_1, x_2, \dots$ were not verified to be pairwise distinct, the set $\{x_1, x_2, \dots\}$ might be finite! The condition $d(x_i, x_j) \ge \delta > 0$ for $i \neq j$ ensures all terms are distinct, so $E$ is genuinely an infinite subset of $X$.
+
+3. **Forgetting to check why $E$ is infinite in Step 1:** If the points $x_1, x_2, \dots$ were not shown pairwise distinct, $\{x_1, x_2, \dots\}$ might be finite. The condition $d(x_i, x_j) \ge \delta > 0$ for $i \neq j$ ensures all terms are distinct, so $E$ is genuinely infinite.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-This exercise proves the key topological step toward the equivalence of **limit-point compactness** and **compactness** in metric spaces: together with [[rudin-ch2-ex-23]], it gives a countable base for $X$, which Rudin Exercise 2.26 uses to extract a countable subcover and then a finite subcover. Notice also that Step 2 establishes **total boundedness**: for every $\delta > 0$, $X$ can be covered by finitely many balls of radius $\delta$.
+This exercise proves the key topological step toward the equivalence of **limit-point compactness** and **compactness** in metric spaces. Together with [[rudin-ch2-ex-23]], it gives a countable base for $X$, which Rudin Exercise 2.26 uses to extract a countable subcover and then a finite subcover. Notice also that Step 2 establishes **total boundedness**: for every $\delta > 0$, $X$ can be covered by finitely many balls of radius $\delta$.
 :::

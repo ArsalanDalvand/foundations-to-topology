@@ -57,10 +57,14 @@ For Part 2, test a subset bounded above by elements whose real part is $0$ (or $
 :::hint[Hint 3: Proof Skeleton]{#tier-3 tier=3 foldable}
 1. **Trichotomy:** Compare $a$ and $c$ in $\mathbb{R}$; if $a = c$, compare $b$ and $d$ in $\mathbb{R}$. Verify that exactly one of $z < w$, $z = w$, $w < z$ holds.
 2. **Transitivity:** Given $z < w$ and $w < \zeta = e + fi$, separate into cases ($a < c$, $c < e$, or $a = c = e$).
-3. **Failure of LUB:** Show $E = \{a + bi \in \mathbb{C} \mid a < 0\}$ is nonempty and bounded above (for example by $0 + 0i$ or $1 + 0i$), yet for every upper bound $\alpha = x + yi$ of $E$, we must have $x \ge 0$, and then either $0 + 0i < \alpha$ (if $x > 0$) or $0 + (y - 1)i < \alpha$ (if $x = 0$) is a strictly smaller upper bound.
+3. **Failure of LUB:** Show $E = \{a + bi \in \mathbb{C} \mid a < 0\}$ is nonempty and bounded above (for example by $0 + 0i$). Yet any upper bound $\alpha = x + yi$ must satisfy $x \ge 0$, leaving a smaller bound $0 + 0i$ (if $x > 0$) or $0 + (y - 1)i$ (if $x = 0$).
 :::
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
+
+:::tip[Key Insight]
+Dictionary order inherits trichotomy and transitivity coordinate-by-coordinate from $\mathbb{R}$, yet fails the LUB property because the vertical line $\{0 + yi \mid y \in \mathbb{R}\}$ bounds $\{a + bi \mid a < 0\}$ above with no bottom element.
+:::
 
 :::::proof[Verification of Ordered-Set Axioms and Counterexample to LUB]
 
@@ -97,7 +101,7 @@ $$
 1. **$E$ is nonempty:** $-1 + 0i \in E$ because $-1 < 0$.
 2. **$E$ is bounded above:** Both $0 + 0i$ and $1 + 0i$ are upper bounds of $E$; indeed, for any $z = a + bi \in E$, we have $a < 0 < 1$, so $z < 0 + 0i < 1 + 0i$.
 3. **$E$ has no least upper bound:** Suppose $\alpha = x + yi$ ($x, y \in \mathbb{R}$) is any upper bound of $E$. We claim that $x \ge 0$ and that there exists an upper bound $\gamma$ of $E$ with $\gamma < \alpha$:
-   * If $x < 0$, then the point $z_0 = x + (y + 1)i$ belongs to $E$ (its real part is $x < 0$), yet $\alpha < z_0$ because they have the same real part $x$ and $y < y + 1$, contradicting that $\alpha$ is an upper bound of $E$. Hence $x \ge 0$.
+   * If $x < 0$, then $z_0 = x + (y + 1)i$ belongs to $E$ because its real part is $x < 0$. Yet $\alpha < z_0$ since they share real part $x$ and $y < y + 1$, contradicting that $\alpha$ bounds $E$ above; hence $x \ge 0$.
    * If $x > 0$, put $\gamma = 0 + 0i$. For every $a + bi \in E$, $a < 0$ implies $a + bi < \gamma$, so $\gamma$ is an upper bound of $E$ satisfying $\gamma < \alpha$ (since $0 < x$).
    * If $x = 0$, put $\gamma = 0 + (y - 1)i$. For every $a + bi \in E$, $a < 0$ implies $a + bi < \gamma$, so $\gamma$ is still an upper bound of $E$, while $\gamma < 0 + yi = \alpha$ (since $y - 1 < y$).
 
@@ -119,5 +123,5 @@ Yes. The set $E_0 = \{0 + bi \mid b \in \mathbb{R}\}$ is nonempty and bounded ab
 :::
 
 :::remark[Big-Picture Insight & Connections]
-The failure of the least-upper-bound property here is caused by the unboundedness below of the second coordinate $\mathbb{R}$: whenever a subset $E$ approaches a vertical barrier $x = x_0$ from the left, the entire vertical line $\{x_0 + yi \mid y \in \mathbb{R}\}$ sits above $E$ and lacks a minimum. By contrast, replacing $\mathbb{R} \times \mathbb{R}$ with $[0, 1] \times [0, 1]$ under the lexicographic order *does* yield an ordered set with the least-upper-bound property (the order topology on $[0, 1]^2$, known as the *ordered square*, is compact and connected, though not metrizable).
+The failure of the least-upper-bound property here stems from the unboundedness below of the second coordinate $\mathbb{R}$. Whenever a subset $E$ approaches a vertical barrier $x = x_0$ from the left, the entire vertical line $\{x_0 + yi \mid y \in \mathbb{R}\}$ sits above $E$ and lacks a minimum. By contrast, replacing $\mathbb{R} \times \mathbb{R}$ with $[0, 1] \times [0, 1]$ under the lexicographic order *does* yield an ordered set with the least-upper-bound property (the order topology on $[0, 1]^2$, known as the *ordered square*, is compact and connected, though not metrizable).
 :::

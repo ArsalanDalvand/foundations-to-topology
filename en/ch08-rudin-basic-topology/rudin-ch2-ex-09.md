@@ -74,6 +74,10 @@ For (d), write out the logical negation of $p \in E^\circ$, i.e., negate "$\exis
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Interior and closure are exact De Morgan duals via $(E^\circ)^c = \overline{E^c}$, because failing to have a ball inside $E$ means every ball hits $E^c$. Yet passing between $E$, $E^\circ$, and $\overline{E}$ need not commute, as $\mathbb{Q} \subseteq \mathbb{R}^1$ shows.
+:::
+
 :::::proof[Interior Characterization, Duality, and Counterexamples]
 
 ::::step[Part (a): E^\circ Is Always Open]{uses="H1" cites="neighborhoods-limit-points-and-open-closed-sets,neighborhoods-open-and-infinite-limit-points"}
@@ -151,5 +155,7 @@ A single set $E = \mathbb{Q} \subseteq \mathbb{R}^1$ refutes both claims simulta
 :::
 
 :::remark[Big-Picture Insight & Connections]
-Parts (a)–(d) complete the exact duality between interior and closure: $E^\circ$ is the union of all open subsets of $E$, just as $\overline{E}$ is the intersection of all closed supersets of $E$, and complementation interchanges them via $(E^\circ)^c = \overline{E^c}$ and $(\overline{E})^c = (E^c)^\circ$. Sets satisfying $E = (\overline{E})^\circ$ are called *regular open*, and sets satisfying $E = \overline{E^\circ}$ are called *regular closed*; Kuratowski's celebrated $14$-set theorem investigates how many distinct sets can be generated from one set $E$ by repeatedly applying closure and complementation (equivalently, closure and interior).
+Parts (a)–(d) complete the exact duality between interior and closure. $E^\circ$ is the union of all open subsets of $E$, just as $\overline{E}$ is the intersection of all closed supersets of $E$, and complementation interchanges them via $(E^\circ)^c = \overline{E^c}$ and $(\overline{E})^c = (E^c)^\circ$.
+
+Sets satisfying $E = (\overline{E})^\circ$ are called *regular open*, and sets satisfying $E = \overline{E^\circ}$ are called *regular closed*. Kuratowski's celebrated $14$-set theorem asks how many distinct sets can be generated from one set $E$ by repeatedly applying closure and complementation (equivalently, closure and interior).
 :::

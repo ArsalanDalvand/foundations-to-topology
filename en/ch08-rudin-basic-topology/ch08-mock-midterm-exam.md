@@ -27,7 +27,7 @@ sources:
 authors:
   - human:arsalan-dalvand
 created: '2026-12-04T16:30:00Z'
-updated: '2026-12-04T16:30:00Z'
+updated: '2026-12-06T10:45:00Z'
 rel_requires:
   - ch08-exam-cheatsheet-and-counterexamples
   - theorem-heine-borel
@@ -40,8 +40,10 @@ tags:
 ---
 
 :::abstract[Mock Midterm Protocol (75 Minutes Suggested)]
-Attempt all three parts under exam conditions without consulting [[ch08-exam-cheatsheet-and-counterexamples]]. First answer the 6 confidence-based interactive questions (Part I), then write explicit proofs or counterexamples for the 6 True/False statements (Part II) and the 2 long-answer proofs (Part III) before opening any solution drawers.
+Attempt all three parts under exam conditions before opening [[ch08-exam-cheatsheet-and-counterexamples]]. First answer the 6 confidence-based interactive questions (Part I). Then write full proofs or explicit counterexamples for the 6 True/False statements (Part II) and the 2 structured proofs (Part III) before opening any solution drawer.
 :::
+
+**In plain terms:** Treat this exam as a diagnostic dress rehearsal: every question targets a classic quantifier flip, ambient-space slip, or Heine–Borel trap.:sidenote[With confidence-based marking (CBM), honest uncertainty scores better than a confident guess—pause before clicking high certainty on subtle ambient-space questions.]
 
 ---
 
@@ -177,7 +179,7 @@ options:
 
 ## Part II. True / False — Prove or Give an Explicit Counterexample (6 × 7 pts)
 
-Write complete reasoning for each statement before checking the solution tabs below.
+Write complete reasoning for each statement before checking the solution drawer below.:sidenote[On False statements, a valid exam answer must state both the explicit counterexample and which defining condition breaks—never stop at naming a set alone.]
 
 1. **Statement T1:** In any metric space $(X, d)$, every compact set is bounded and closed.
 2. **Statement T2:** In $\mathbb{R}^1$, if $E$ is countable and closed, then $E$ cannot be perfect unless $E = \emptyset$.
@@ -187,12 +189,12 @@ Write complete reasoning for each statement before checking the solution tabs be
 6. **Statement T6:** Every open cover of $[0, 1] \cap \mathbb{Q}$ in the subspace metric $\mathbb{Q}$ admits a finite subcover.
 
 :::success[Solutions for Part II (T1–T6)]{foldable}
-1. **T1 — TRUE.** Compactness implies closedness by [[theorem-compact-sets-are-closed]] (`2.34`), and compactness implies boundedness by covering $K$ with concentric unit balls $\{B_1(p)\}_{p \in K}$ (or $\{B_r(x_0)\}_{r \in \mathbb{N}}$) and taking the finite subcover radius max.
-2. **T2 — TRUE.** By [[theorem-uncountability-of-perfect-sets]] (`2.43`), any nonempty perfect set in $\mathbb{R}^1$ is uncountable. Contrapositive: a countable closed set with no isolated points must be empty.
-3. **T3 — FALSE.** Take $A = (0, 1)$, $B = (2, 3)$ (separated since $\overline{A}=[0,1]$ misses $B$ and $\overline{B}=[2,3]$ misses $A$), and enlarge them to $C = (0, 2)$, $D = (1, 3)$, which overlap on $(1, 2)$ and are not separated.
-4. **T4 — TRUE.** Proved completely in [[rudin-ch2-ex-05]] / Rudin 2.27 reasoning: if $p \in (E')'$, every $B_r(p)$ contains a $q \in E' \setminus \{p\}$, and choosing $\delta = \min(r - d(p,q), d(p,q)) > 0$ puts a point of $E \setminus \{p\}$ inside $B_\delta(q) \subseteq B_r(p)$, so $p \in E'$.
-5. **T5 — FALSE.** Take $\mathbb{Z} \times \{0\} \subset \mathbb{R}^2$: it is infinite and closed in $\mathbb{R}^2$, yet has no limit points because it is unbounded (Bolzano–Weierstrass 2.42 requires **boundedness**!).
-6. **T6 — FALSE.** The set $E = [0, 1] \cap \mathbb{Q}$ is not closed in $\mathbb{R}^1$ (irrationals in $[0,1]$ are missing), hence not compact (Rudin [[theorem-heine-borel]] + [[rudin-ch2-ex-16]]). For an explicit cover in $\mathbb{Q}$, pick irrational $c \in (0,1)$ such as $1/\sqrt{2}$ and cover $\mathbb{Q} \cap [0,1]$ by $\{[0, c - 1/n) \cap \mathbb{Q} : n \ge 2\} \cup \{(c, 1] \cap \mathbb{Q}\}$.
+1. **T1 — TRUE.** Compactness implies closedness by [[theorem-compact-sets-are-closed]] (`2.34`). To prove boundedness, fix $x_0 \in X$, cover $K$ by $\{B_n(x_0)\}_{n \in \mathbb{N}}$ (or unit balls $\{B_1(p)\}_{p \in K}$), and take the largest radius in a finite subcover.
+2. **T2 — TRUE.** By [[theorem-uncountability-of-perfect-sets]] (`2.43`), any nonempty perfect set in $\mathbb{R}^1$ is uncountable. By contrapositive, a countable closed set with no isolated points must be empty.
+3. **T3 — FALSE.** Take $A = (0, 1)$ and $B = (2, 3)$ (separated since $\overline{A} = [0, 1]$ misses $B$ and $\overline{B} = [2, 3]$ misses $A$). Enlarging them to $C = (0, 2)$ and $D = (1, 3)$ creates overlap on $(1, 2)$, so $C$ and $D$ are not separated.
+4. **T4 — TRUE.** By [[rudin-ch2-ex-06]], if $p \in (E')'$, every $B_r(p)$ contains some $q \in E' \setminus \{p\}$. Choosing $\delta = \min(r - d(p,q), d(p,q)) > 0$ puts a point of $E \setminus \{p\}$ inside $B_\delta(q) \subseteq B_r(p)$, so $p \in E'$.
+5. **T5 — FALSE.** Take $\mathbb{Z} \times \{0\} \subset \mathbb{R}^2$: it is infinite and closed in $\mathbb{R}^2$, yet has no limit points because it is unbounded (Bolzano–Weierstrass `2.42` requires **boundedness**).
+6. **T6 — FALSE.** The set $E = [0, 1] \cap \mathbb{Q}$ is not closed in $\mathbb{R}^1$ (irrationals in $[0,1]$ are missing), hence not compact ([[theorem-heine-borel]] and [[rudin-ch2-ex-16]]). Explicitly, pick an irrational $c \in (0, 1)$ such as $1/\sqrt{2}$; then $\{[0, c - 1/n) \cap \mathbb{Q} : n \ge 2\} \cup \{(c, 1] \cap \mathbb{Q}\}$ covers $E$ in $\mathbb{Q}$ with no finite subcover.
 :::
 
 ---
@@ -201,23 +203,23 @@ Write complete reasoning for each statement before checking the solution tabs be
 
 ### Problem P1 — Closure Under Intersection with a Compact Set
 
-Let $K \subset X$ be compact and $F \subset X$ be closed in a metric space $(X, d)$. Prove from definitions (or Rudin 2.35) that $K \cap F$ is compact, **and** explain why replacing "$F$ is closed" by "$F$ is bounded" fails in a general metric space.
+Let $K \subset X$ be compact and $F \subset X$ be closed in a metric space $(X, d)$. Prove from definitions (or Rudin `2.35`) that $K \cap F$ is compact, **and** explain why replacing "$F$ is closed" by "$F$ is bounded" fails in a general metric space.
 
 :::success[Model Solution for P1]{foldable}
 1. By [[theorem-compact-sets-are-closed]], $K$ is closed in $X$. Because the intersection of two closed sets is closed ([[open-closed-duality-and-arbitrary-unions]]), $K \cap F$ is closed in $X$.
-2. Clearly $K \cap F \subseteq K$. Applying [[closed-subsets-of-compact-sets]] (Rudin Theorem 2.35) yields that $K \cap F$ is compact. *(Direct cover proof: if $\{G_\alpha\}$ is an open cover of $K \cap F$, then $\{G_\alpha\} \cup \{F^c\}$ is an open cover of $K$ because $F^c$ is open; extract a finite subcover of $K$ and drop $F^c$ if present to get a finite subcover of $K \cap F$.)*
-3. **Why "$F$ is bounded" is insufficient:** Take $K = [0, 1] \subset \mathbb{R}^1$ (compact) and $F = (0, 1)$ (bounded, not closed). Then $K \cap F = (0, 1)$ is not closed in $\mathbb{R}^1$ and hence not compact (the open cover $\{(1/n, 1)\}_{n \ge 2}$ has no finite subcover).
+2. Because $K \cap F \subseteq K$, applying [[closed-subsets-of-compact-sets]] (Rudin Theorem `2.35`) yields that $K \cap F$ is compact. *(Direct cover proof: if $\{G_\alpha\}$ is an open cover of $K \cap F$, then $\{G_\alpha\} \cup \{F^c\}$ is an open cover of $K$ because $F^c$ is open; extract a finite subcover of $K$ and drop $F^c$ if present.)*
+3. **Why "$F$ is bounded" is insufficient:** Take $K = [0, 1] \subset \mathbb{R}^1$ (compact) and $F = (0, 1)$ (bounded, not closed). Then $K \cap F = (0, 1)$ is not closed in $\mathbb{R}^1$ and hence not compact, as the open cover $\{(1/n, 1)\}_{n \ge 2}$ has no finite subcover.
 :::
 
 ### Problem P2 — Connected Sets with a Common Closure Point
 
-Prove directly from Rudin Definition 2.45 ([[separated-sets-and-connectedness]]) that if $E \subset X$ is connected and $E \subseteq A \subseteq \overline{E}$, then $A$ is also connected (thus $\overline{E}$ is connected).
+Prove directly from Rudin Definition `2.45` ([[separated-sets-and-connectedness]]) that if $E \subset X$ is connected and $E \subseteq A \subseteq \overline{E}$, then $A$ is also connected (thus $\overline{E}$ is connected).:sidenote[Notice how the proof pulls a separation of the larger set A back down to E: because A sits inside the closure of E, any nonempty open-ish piece U of A must trap points of E inside it.]
 
 :::success[Model Solution for P2]{foldable}
 Suppose toward a contradiction that $A$ is disconnected, so $A = U \cup V$ where $U, V$ are nonempty separated sets: $\overline{U} \cap V = \emptyset$ and $U \cap \overline{V} = \emptyset$.
 
-1. Since $E \subseteq A = U \cup V$, we can decompose $E = (E \cap U) \cup (E \cap V)$. Notice $(E \cap U)$ and $(E \cap V)$ have closures inside $\overline{U}$ and $\overline{V}$ respectively, so $\overline{E \cap U} \cap (E \cap V) \subseteq \overline{U} \cap V = \emptyset$ and $(E \cap U) \cap \overline{E \cap V} = \emptyset$.
+1. Since $E \subseteq A = U \cup V$, we decompose $E = (E \cap U) \cup (E \cap V)$. Because closures preserve inclusions, $\overline{E \cap U} \cap (E \cap V) \subseteq \overline{U} \cap V = \emptyset$ and $(E \cap U) \cap \overline{E \cap V} = \emptyset$.
 2. Because $E$ is connected, it cannot be the union of two nonempty separated sets; hence either $E \cap U = \emptyset$ or $E \cap V = \emptyset$.
 3. Without loss of generality assume $E \cap U = \emptyset$. Then $E \subseteq V \subseteq \overline{V}$, which implies $\overline{E} \subseteq \overline{V}$ since $\overline{V}$ is closed.
-4. But $U \subseteq A \subseteq \overline{E} \subseteq \overline{V}$, so $U = U \cap \overline{V} = \emptyset$, contradicting $U \neq \emptyset$! Therefore $A$ is connected. (Compare [[rudin-ch2-ex-19]].)
+4. However, $U \subseteq A \subseteq \overline{E} \subseteq \overline{V}$, so $U = U \cap \overline{V} = \emptyset$, contradicting $U \neq \emptyset$. Therefore $A$ is connected (compare [[rudin-ch2-ex-20]]).
 :::

@@ -65,6 +65,10 @@ Define $E_k = \{k + 1/n : n \in \mathbb{Z}^+\}$ for $k \in \{1, 2, 3\}$ and put 
 
 :::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Translate the prototype sequence $\{1/n : n \in \mathbb{Z}^+\}$ to the three centers $1, 2, 3$ so each piece contributes exactly one limit point. Taking their finite union keeps the set bounded and preserves its limit points additively.
+:::
+
 **Construction:** Let $\mathbb{Z}^+ = \{1, 2, 3, \dots\}$. For each $k \in \{1, 2, 3\}$, define
 $$
 E_k = \left\{k + \frac{1}{n} : n \in \mathbb{Z}^+\right\},
@@ -130,7 +134,7 @@ Therefore $E' = E_1' \cup E_2' \cup E_3' = \{1, 2, 3\}$, so $E$ is a bounded sub
 
 :::pitfall[Common Pitfalls & Edge Cases]
 1. **Confusing limit points with elements of $E$:** Every element $k + 1/n \in E$ is an *isolated point* of $E$ (not a limit point), while the three limit points $1, 2, 3$ do not belong to $E$ at all. Limit points of $E$ need not lie in $E$ ([[neighborhoods-limit-points-and-open-closed-sets]]).
-2. **Choosing an open interval with three endpoints, or failing to check Case 3 ($k < p \le k + 1$):** Any open interval $(a, b)$ with $a < b$ has *uncountably many* limit points ($[a, b]$), not finitely many. Conversely, when analyzing $E_k$, forgetting to separate points $p \in E_k$ (such as $p = k + 1/2$) from $k$ can lead to a broken neighborhood argument unless one takes the minimum distance over the finitely many terms with $1 \le n < N$.
+2. **Choosing an open interval with three endpoints, or failing to check Case 3 ($k < p \le k + 1$):** Any open interval $(a, b)$ with $a < b$ has *uncountably many* limit points ($[a, b]$), not finitely many. Conversely, when analyzing $E_k$, do not overlook points $p \in E_k$ (such as $p = k + 1/2$). A neighborhood argument breaks down unless you take the minimum distance over the finitely many terms with $1 \le n < N$.
 3. **Leaving $E$ unbounded:** For instance, taking $\{1/n : n \in \mathbb{Z}^+\} \cup \mathbb{Z}$ fails boundedness, even though its limit point set $\{0\}$ is finite. Adding a finite set $\{1, 2, 3\}$ to $\{1, 2, 3\}$ yields no limit points at all (Theorem 2.20, [[neighborhoods-open-and-infinite-limit-points]]).
 :::
 

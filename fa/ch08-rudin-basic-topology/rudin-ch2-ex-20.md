@@ -9,7 +9,7 @@ lang: "fa"
 translation_role: "translation"
 translation_status: "synced"
 source_lang: "en"
-source_hash: "sha256:ad8341045291"
+source_hash: "sha256:c3bac2e8924a"
 translators:
   - "process:ai-translator/2.0"
 title_fa: تمرین ۲.۲۰ رودین — همبندی بستار و ناهمبندیِ ممکنِ درون مجموعه‌های همبند
@@ -63,14 +63,14 @@ tags:
 :::
 
 :::hint[راهنمایی ۲: ایدهٔ کلیدی و ابزارها]{#tier-2 tier=2 foldable}
-برای بستار: اگر $\overline{E} = A \cup B$ با $A$ و $B$ جداشده باشد، با $E$ اشتراک بگیرید تا قطعه‌های جداشدهٔ $E \cap A$ و $E \cap B$ به دست آیند؛ همبندی $E$ ایجاب می‌کند $E \subseteq A$ (یا $E \subseteq B$) و با بستارگیری از طریق [[closure-of-a-set-and-supremum-membership|قضیهٔ ۲.۲۷(c)]] به $\overline{E} \subseteq \overline{A}$ و تناقض با $B \neq \emptyset$ می‌رسید. برای درون: دو گوی باز واحد در $\mathbb{R}^2$ را با در نظر گرفتن اجتماع دو قرص بستهٔ واحدِ مماس در یک نقطهٔ مرزی مشترک $(0, 0)$ به هم بچسبانید.
+برای بستار: اگر $\overline{E} = A \cup B$ با $A$ و $B$ جداشده باشد، با $E$ اشتراک بگیرید تا قطعه‌های جداشدهٔ $E \cap A$ و $E \cap B$ به دست آیند. آنگاه همبندی $E$ ایجاب می‌کند $E \subseteq A$ (یا $E \subseteq B$) و با [[closure-of-a-set-and-supremum-membership|قضیهٔ ۲.۲۷(پ)]] به $\overline{E} \subseteq \overline{A}$ و تناقض با $B \neq \emptyset$ می‌رسید. برای درون: دو گوی باز واحد در $\mathbb{R}^2$ را با اجتماع دو قرص بستهٔ مماس در $(0, 0)$ به هم بچسبانید.
 :::
 
 :::hint[راهنمایی ۳: اسکلت برهان]{#tier-3 tier=3 foldable}
 1. **بستارها (بله، همیشه):** فرض کنید $\overline{E} = A \cup B$ با $A$ و $B$ ناتهی و جداشده باشد. نشان دهید $E \cap A$ و $E \cap B$ جداشده‌اند، نتیجه بگیرید یکی تهی است (مثلاً $E \cap B = \emptyset$)، سپس $E \subseteq A \implies \overline{E} \subseteq \overline{A}$ و در نتیجه $B \subseteq \overline{A} \cap B = \emptyset$ را استنتاج کنید.
 2. **درون‌ها (خیر، در حالت کلی):** در $\mathbb{R}^2$ قرار دهید $E = D_1 \cup D_2$ که در آن $D_1 = \overline{B_1(-1, 0)}$ و $D_2 = \overline{B_1(1, 0)}$ است.
 3. همبند بودن $E$ را با پاره‌خط‌های واصل از $(0, 0) \in D_1 \cap D_2$ و [[theorem-connected-subsets-of-r|قضیهٔ ۲.۴۷]] روی $[0, 1]$ ثابت کنید.
-4. ثابت کنید $E^\circ = N_1(-1, 0) \cup N_1(1, 0)$ است و نشان دهید این دو گوی بازِ ناتهی و مجزا بنا بر [[rudin-ch2-ex-19|تمرین ۲.۱۹(b)]] مجموعهٔ $E^\circ$ را ناهمبند می‌کنند.
+4. ثابت کنید $E^\circ = N_1(-1, 0) \cup N_1(1, 0)$ است و نشان دهید این دو گوی بازِ ناتهی و مجزا بنا بر [[rudin-ch2-ex-19|تمرین ۲.۱۹(ب)]] مجموعهٔ $E^\circ$ را ناهمبند می‌کنند.
 :::
 
 ::::::solution[راه‌حل کامل و استوار]{#solution foldable}
@@ -79,6 +79,10 @@ tags:
 
 1. **بستارها:** **بله.** بستارِ $\overline{E}$ برای هر زیرمجموعهٔ همبند $E$ در هر فضای متری $X$ همیشه همبند است.
 2. **درون‌ها:** **خیر.** درونِ $E^\circ$ برای یک زیرمجموعهٔ همبند $E \subseteq \mathbb{R}^2$ لزوماً همبند نیست.
+
+:::tip[جرقهٔ کلیدی]
+افزودن نقاط حدی به یک مجموعهٔ همبند هرگز جداسازی پدید نمی‌آورد، زیرا هر جداسازیِ $\overline{E}$ به جداسازیِ $E$ تحدید می‌شود مگر آنکه یک تکه به‌کلی با $E$ بی‌اشتراک باشد. در مقابل، درون‌گیری نقاط مرزی را حذف می‌کند؛ به همین دلیل دو قرص در $\mathbb{R}^2$ که تنها در $(0, 0)$ پیوند خورده‌اند، در $E^\circ$ پل ارتباطی خود را از دست می‌دهند.
+:::
 
 :::::proof[بخش ۱: بستارِ هر مجموعهٔ همبند همبند است]{#proof-closure}
 
@@ -89,7 +93,7 @@ $$
 \overline{E} = A \cup B, \qquad A \cap \overline{B} = \emptyset, \qquad \overline{A} \cap B = \emptyset.
 $$
 
-تعریف کنید $A_1 = E \cap A$ و $B_1 = E \cap B$. از آنجا که $E \subseteq \overline{E} = A \cup B$ است، داریم $E = A_1 \cup B_1$. افزون بر این، $A_1 \subseteq A$ و $B_1 \subseteq B$ ایجاب می‌کنند $\overline{A_1} \subseteq \overline{A}$ و $\overline{B_1} \subseteq \overline{B}$ (بنا بر [[closure-of-a-set-and-supremum-membership|قضیهٔ ۲.۲۷(c)]]، زیرا $\overline{A}$ و $\overline{B}$ بسته‌اند). در نتیجه:
+تعریف کنید $A_1 = E \cap A$ و $B_1 = E \cap B$. از آنجا که $E \subseteq \overline{E} = A \cup B$ است، داریم $E = A_1 \cup B_1$. افزون بر این، $A_1 \subseteq A$ و $B_1 \subseteq B$ ایجاب می‌کنند $\overline{A_1} \subseteq \overline{A}$ و $\overline{B_1} \subseteq \overline{B}$ (بنا بر [[closure-of-a-set-and-supremum-membership|قضیهٔ ۲.۲۷(پ)]]، زیرا $\overline{A}$ و $\overline{B}$ بسته‌اند). در نتیجه:
 
 $$
 A_1 \cap \overline{B_1} \subseteq A \cap \overline{B} = \emptyset,
@@ -103,7 +107,7 @@ $$
 ::::step[گام ۲: بهره‌گیری از همبندی E و یکنوایی بستار برای رسیدن به تناقض]{#step-cl-2 uses="step-cl-1" cites="closure-of-a-set-and-supremum-membership,separated-sets-and-connectedness"}
 چون $E = A_1 \cup B_1$ همبند است و $A_1, B_1$ جداشده‌اند، دست‌کم یکی از $A_1$ یا $B_1$ باید تهی باشد. بدون از دست دادن کلیت (در صورت نیاز با جابه‌جایی $A$ و $B$)، فرض کنید $B_1 = E \cap B = \emptyset$.
 
-آنگاه $E = A_1 \subseteq A \subseteq \overline{A}$. چون $\overline{A}$ بنا بر [[closure-of-a-set-and-supremum-membership|قضیهٔ ۲.۲۷(a)]] بسته است، [[closure-of-a-set-and-supremum-membership|قضیهٔ ۲.۲۷(c)]] می‌دهد $\overline{E} \subseteq \overline{A}$. از آنجا که $B \subseteq \overline{E}$ است، نتیجه می‌شود $B \subseteq \overline{A}$ و بنابراین
+آنگاه $E = A_1 \subseteq A \subseteq \overline{A}$. چون $\overline{A}$ بنا بر [[closure-of-a-set-and-supremum-membership|قضیهٔ ۲.۲۷(الف)]] بسته است، [[closure-of-a-set-and-supremum-membership|قضیهٔ ۲.۲۷(پ)]] می‌دهد $\overline{E} \subseteq \overline{A}$. از آنجا که $B \subseteq \overline{E}$ است، نتیجه می‌شود $B \subseteq \overline{A}$ و بنابراین
 
 $$
 B = \overline{A} \cap B = \emptyset,
@@ -156,9 +160,9 @@ $$
 
 1. **$U_1 \cup U_2 \subseteq E^\circ$:** هر گوی باز $U_1$ و $U_2$ در $\mathbb{R}^2$ باز (قضیهٔ ۲.۱۹) و مشمول در $D_1 \cup D_2 = E$ است، پس $U_1 \cup U_2$ زیرمجموعه‌ای باز از $E$ است. بنابراین هر نقطهٔ $U_1 \cup U_2$ نقطهٔ درونی $E$ است.
 2. **$E^\circ \subseteq U_1 \cup U_2$:** هر نقطهٔ $(x, y) \in E \setminus (U_1 \cup U_2)$ و هر $r > 0$ را در نظر بگیرید. نقطه‌ای در $N_r(x, y) \setminus E$ می‌یابیم:
-   * **حالت A ($(x, y) = (0, 0)$):** قرار دهید $\delta = \min(r/2, 1/2) > 0$. آنگاه $(0, \delta) \in N_r(0, 0)$، در حالی که $(0 \pm 1)^2 + \delta^2 = 1 + \delta^2 > 1$، پس $(0, \delta) \notin D_1 \cup D_2 = E$.
-   * **حالت B ($(x, y) \in (D_1 \setminus U_1) \setminus \{(0, 0)\}$):** در این صورت $(x + 1)^2 + y^2 = 1$ و $(x, y) \neq (0, 0)$، که نتیجه می‌دهد $x < 0$ (زیرا $x \ge 0$ موجب $(x + 1)^2 \ge 1$ و در نتیجه $x = y = 0$ می‌شد). قرار دهید $t = \min(r/2, -x/2) > 0$ و $\mathbf{z} = (x_1, y_1) = \mathbf{c}_1 + (1 + t)(x + 1, y)$. آنگاه $|\mathbf{z} - (x, y)| = t|(x+1, y)| = t < r$، پس $\mathbf{z} \in N_r(x, y)$؛ همچنین $|\mathbf{z} - \mathbf{c}_1| = 1 + t > 1$، پس $\mathbf{z} \notin D_1$؛ و چون $x + 1 \le 1$ است، داریم $x_1 = x + t(x + 1) \le x + t \le x/2 < 0$، پس $(x_1 - 1)^2 + y_1^2 > 1$ و $\mathbf{z} \notin D_2$.
-   * **حالت C ($(x, y) \in (D_2 \setminus U_2) \setminus \{(0, 0)\}$):** به‌طور متقارن، $x > 0$؛ با قرار دادن $t = \min(r/2, x/2) > 0$ و $\mathbf{z} = \mathbf{c}_2 + (1 + t)(x - 1, y)$ به دست می‌آوریم $\mathbf{z} \in N_r(x, y) \setminus (D_1 \cup D_2)$.
+   * **حالت (الف) ($(x, y) = (0, 0)$):** قرار دهید $\delta = \min(r/2, 1/2) > 0$. آنگاه $(0, \delta) \in N_r(0, 0)$، در حالی که $(0 \pm 1)^2 + \delta^2 = 1 + \delta^2 > 1$، پس $(0, \delta) \notin D_1 \cup D_2 = E$.
+   * **حالت (ب) ($(x, y) \in (D_1 \setminus U_1) \setminus \{(0, 0)\}$):** در این صورت $(x + 1)^2 + y^2 = 1$ و $(x, y) \neq (0, 0)$، که نتیجه می‌دهد $x < 0$ (زیرا $x \ge 0$ موجب $(x + 1)^2 \ge 1$ و در نتیجه $x = y = 0$ می‌شد). قرار دهید $t = \min(r/2, -x/2) > 0$ و $\mathbf{z} = (x_1, y_1) = \mathbf{c}_1 + (1 + t)(x + 1, y)$. آنگاه $|\mathbf{z} - (x, y)| = t|(x+1, y)| = t < r$، پس $\mathbf{z} \in N_r(x, y)$؛ همچنین $|\mathbf{z} - \mathbf{c}_1| = 1 + t > 1$، پس $\mathbf{z} \notin D_1$؛ و چون $x + 1 \le 1$ است، داریم $x_1 = x + t(x + 1) \le x + t \le x/2 < 0$، پس $(x_1 - 1)^2 + y_1^2 > 1$ و $\mathbf{z} \notin D_2$.
+   * **حالت (پ) ($(x, y) \in (D_2 \setminus U_2) \setminus \{(0, 0)\}$):** به‌طور متقارن، $x > 0$؛ با قرار دادن $t = \min(r/2, x/2) > 0$ و $\mathbf{z} = \mathbf{c}_2 + (1 + t)(x - 1, y)$ به دست می‌آوریم $\mathbf{z} \in N_r(x, y) \setminus (D_1 \cup D_2)$.
 
 پس هیچ نقطهٔ $E \setminus (U_1 \cup U_2)$ نقطهٔ درونی $E$ نیست و لذا $E^\circ = U_1 \cup U_2$.
 ::::
@@ -166,7 +170,7 @@ $$
 ::::step[گام ۴: نشان دادن ناهمبند بودن E^o]{#step-int-4 uses="step-int-3" cites="rudin-ch2-ex-19,separated-sets-and-connectedness"}
 هر دو مجموعهٔ $U_1$ و $U_2$ ناتهی‌اند ($\mathbf{c}_1 \in U_1$ و $\mathbf{c}_2 \in U_2$) و در $\mathbb{R}^2$ بازند. افزون بر این، اگر $(x, y) \in U_1$ باشد، آنگاه $(x + 1)^2 < 1 \implies x < 0$؛ و اگر $(x, y) \in U_2$ باشد، آنگاه $(x - 1)^2 < 1 \implies x > 0$. پس $U_1 \cap U_2 = \emptyset$.
 
-چون $U_1$ و $U_2$ مجموعه‌های بازِ مجزای ناتهی در $\mathbb{R}^2$ هستند، بنا بر [[rudin-ch2-ex-19|تمرین ۲.۱۹(b)]] (یا مستقیماً زیرا $\overline{U_1} \subseteq \{x \le 0\}$ و $\overline{U_2} \subseteq \{x \ge 0\}$) جداشده‌اند. از آنجا که $E^\circ = U_1 \cup U_2$ است، درونِ $E^\circ$ همبند نیست.
+چون $U_1$ و $U_2$ مجموعه‌های بازِ مجزای ناتهی در $\mathbb{R}^2$ هستند، بنا بر [[rudin-ch2-ex-19|تمرین ۲.۱۹(ب)]] (یا مستقیماً زیرا $\overline{U_1} \subseteq \{x \le 0\}$ و $\overline{U_2} \subseteq \{x \ge 0\}$) جداشده‌اند. از آنجا که $E^\circ = U_1 \cup U_2$ است، درونِ $E^\circ$ همبند نیست.
 ::::
 
 :::::
@@ -180,7 +184,7 @@ $$
 :::
 
 :::remark[نگرش کلان و پیوندها]
-بخش ۱ در واقع با همین استدلال حکمی اندکی قوی‌تر را ثابت می‌کند: اگر $E$ همبند باشد و $E \subseteq S \subseteq \overline{E}$، آنگاه $S$ نیز همبند است (برای نمونه، افزودن هر زیرمجموعه‌ای از نقاط مرزی به یک مجموعهٔ بازِ همبند، همبندی را حفظ می‌کند).
+بخش ۱ در واقع با همین استدلال حکمی اندکی قوی‌تر را ثابت می‌کند. اگر $E$ همبند باشد و $E \subseteq S \subseteq \overline{E}$، آنگاه $S$ نیز همبند است (برای نمونه، افزودن نقاط مرزی به یک مجموعهٔ بازِ همبند، همبندی را حفظ می‌کند).
 
-از سوی دیگر، بخش ۲ نشان می‌دهد چرا عملگرِ درون $E \mapsto E^\circ$ در $\mathbb{R}^k$ برای $k \ge 2$ همبندی را حفظ نمی‌کند: یک نقطهٔ تماسِ تک‌نقطه‌ای چون $(0, 0)$ می‌تواند دو مؤلفه را در $E$ به هم پیوند دهد بی‌آنکه همسایگی دوبعدی‌ای درون $E$ داشته باشد، پس گرفتنِ $E^\circ$ پل ارتباطی را برمی‌دارد و $E^\circ$ را به دو تکه می‌شکند.
+از سوی دیگر، بخش ۲ نشان می‌دهد چرا عملگرِ درون $E \mapsto E^\circ$ در $\mathbb{R}^k$ برای $k \ge 2$ همبندی را حفظ نمی‌کند. یک نقطهٔ تماسِ تک‌نقطه‌ای چون $(0, 0)$ می‌تواند دو مؤلفه را در $E$ به هم پیوند دهد بی‌آنکه همسایگی دوبعدی‌ای درون $E$ داشته باشد، پس گرفتنِ $E^\circ$ پل ارتباطی را برمی‌دارد.
 :::

@@ -9,7 +9,7 @@ lang: "fa"
 translation_role: "translation"
 translation_status: "synced"
 source_lang: "en"
-source_hash: "sha256:1faed7f64a38"
+source_hash: "sha256:8e3e4c0808a6"
 translators:
   - "process:ai-translator/2.0"
 title_fa: 'تمرین ۲.۱ رودین — زیرمجموعه بودن مجموعهٔ تهی برای هر مجموعه'
@@ -68,6 +68,10 @@ tags:
 
 :::::solution[راه‌حل کامل و استوار]{#solution foldable}
 
+:::tip[جرقهٔ کلیدی]
+شمول $\emptyset \subseteq A$ یعنی «هر عضو $\emptyset$ در $A$ جای دارد». از آنجا که $\emptyset$ هیچ عضوی ندارد، هیچ مثال نقضی برای این استلزام وجود ندارد و حکم به صورت تهی برقرار است.
+:::
+
 ::::proof[برهان مستقیم با درستی تهی و بررسی از راه برهان خلف]
 
 :::step[گام ۱: باز کردن هدف برای یک مجموعهٔ دلخواه]{cites="subset-and-set-equality,strategy-proving-universal-goals"}
@@ -91,7 +95,7 @@ $$
 :::::
 
 :::pitfall[خطاهای رایج و حالت‌های مرزی]
-1. **اشتباه گرفتن $\emptyset \subseteq A$ با $\emptyset \in A$:** رابطهٔ زیرمجموعه بودنِ $\emptyset \subseteq A$ برای **هر** مجموعهٔ $A$ (از جمله $A = \emptyset$) برقرار است، در حالی که عضویتِ $\emptyset \in A$ تنها هنگامی درست است که $\emptyset$ صریحاً یکی از اعضای $A$ باشد. برای نمونه، $\emptyset \subseteq \{1, 2\}$ درست و $\emptyset \in \{1, 2\}$ نادرست است؛ در مقابل، هر دو رابطهٔ $\emptyset \in \{\emptyset\}$ و $\emptyset \subseteq \{\emptyset\}$ درست هستند.
+1. **اشتباه گرفتن $\emptyset \subseteq A$ با $\emptyset \in A$:** رابطهٔ $\emptyset \subseteq A$ برای **هر** مجموعهٔ $A$ (از جمله $A = \emptyset$) برقرار است. اما عضویت $\emptyset \in A$ تنها وقتی درست است که $\emptyset$ صریحاً یکی از اعضای $A$ باشد. برای نمونه، $\emptyset \subseteq \{1, 2\}$ درست و $\emptyset \in \{1, 2\}$ نادرست است، ولی $\emptyset \in \{\emptyset\}$ و $\emptyset \subseteq \{\emptyset\}$ هر دو درستند.
 2. **پنداشتن نادرستی $\emptyset \subseteq \emptyset$:** قرار دادن $A = \emptyset$ رابطهٔ $\emptyset \subseteq \emptyset$ را می‌دهد که هم به سبب زیرمجموعه بودن هر مجموعه برای خودش و هم بنا بر استلزام تهیِ بالا درست است.
 3. **یکسان پنداشتن $\emptyset$ و $\{\emptyset\}$:** مجموعهٔ $\emptyset$ دارای $0$ عضو است، حال آنکه $\{\emptyset\}$ دارای $1$ عضو (یعنی خودِ $\emptyset$) است. بنابراین $\{\emptyset\} \subseteq \{1, 2\}$ نادرست است، زیرا $\emptyset \notin \{1, 2\}$.
 :::

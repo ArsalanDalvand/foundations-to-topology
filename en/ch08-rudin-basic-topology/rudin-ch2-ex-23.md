@@ -49,7 +49,7 @@ tags:
 ---
 
 :::question[Exercise 2.23 — Countable Base of a Separable Metric Space]{#problem}
-A collection $\{V_\alpha\}$ of open subsets of $X$ is said to be a *base* for $X$ if the following is true: For every $x \in X$ and every open set $G \subseteq X$ such that $x \in G$, we have $x \in V_\alpha \subseteq G$ for some $\alpha$. In other words, every open set in $X$ is the union of a subcollection of $\{V_\alpha\}$.
+A collection $\{V_\alpha\}$ of open subsets of $X$ is called a *base* for $X$ if for every $x \in X$ and every open set $G \subseteq X$ with $x \in G$, there exists $\alpha$ such that $x \in V_\alpha \subseteq G$. In other words, every open set in $X$ is the union of a subcollection of $\{V_\alpha\}$.
 
 Prove that every separable metric space has a countable base.
 
@@ -66,17 +66,26 @@ If $x \in G$ and $G$ is open, there exists $\varepsilon > 0$ with $N_\varepsilon
 
 :::hint[Hint 3: Proof Skeleton]{#tier-3 tier=3 foldable}
 1. Verify each $N_r(p) \in \mathcal{B}$ is open by Rudin Theorem 2.19 ([[neighborhoods-open-and-infinite-limit-points]]).
+
 2. Show $\mathcal{B} = \bigcup_{p \in D} \{N_r(p) : r \in \mathbb{Q}_+\}$ is at most countable by Rudin Theorem 2.12 Corollary (and strictly countably infinite whenever $X$ is infinite).
-3. Given $x \in G$ ($G$ open), pick $\varepsilon > 0$ with $N_\varepsilon(x) \subseteq G$, choose $r \in \mathbb{Q} \cap (0, \varepsilon/2)$, find $p \in D \cap N_r(x)$, and prove $x \in N_r(p) \subseteq N_\varepsilon(x) \subseteq G$ via the triangle inequality.
+
+3. Given $x \in G$ ($G$ open), pick $\varepsilon > 0$ with $N_\varepsilon(x) \subseteq G$ and $r \in \mathbb{Q} \cap (0, \varepsilon/2)$. Find $p \in D \cap N_r(x)$ and prove $x \in N_r(p) \subseteq N_\varepsilon(x) \subseteq G$ via the triangle inequality.
+
 4. Also confirm the equivalence between the pointwise base property and "every open set is a union of a subcollection of $\{V_\alpha\}$."
 :::
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Replacing an arbitrary open ball around $x$ by a rational-radius ball centered at a nearby point $p \in D$ works by halving the radius ($r < \varepsilon/2$). The triangle inequality then traps the entire ball $N_r(p)$ inside $N_\varepsilon(x) \subseteq G$.
+:::
+
 :::::proof[Construction and Verification of a Countable Base for a Separable Metric Space]{#proof-ex23}
 
 ::::step[Step 1: Define the Candidate Collection $\mathcal{B}$ and Check Openness]{#step-1 cites="metric-spaces-and-standard-examples,neighborhoods-open-and-infinite-limit-points"}
-Let $(X, d)$ be a separable metric space. By definition, $X$ contains a countable dense subset $D \subseteq X$. (Here, as in Exercises 2.22–2.25, "countable" allows finite spaces under the "at most countable" convention: if $X = \emptyset$, then $\mathcal{B} = \emptyset$ is vacuously an at most countable base; if $X$ is finite and nonempty, $D = X$ is finite and any collection of subsets of $X$ is finite. Below we treat general nonempty $X$ uniformly and also verify countably infinite cardinality whenever $X$ is infinite.)
+Let $(X, d)$ be a separable metric space. By definition, $X$ contains a countable dense subset $D \subseteq X$.
+
+(Here, as in Exercises 2.22–2.25, "countable" allows finite spaces under the "at most countable" convention. If $X = \emptyset$, then $\mathcal{B} = \emptyset$ is vacuously an at most countable base; if $X$ is finite and nonempty, $D = X$ is finite and any collection of subsets is finite. Below we treat general nonempty $X$ uniformly and also verify countably infinite cardinality whenever $X$ is infinite.)
 
 Let $\mathbb{Q}_+ = \{ r \in \mathbb{Q} : r > 0 \}$ be the set of positive rational numbers, and define
 
@@ -130,8 +139,10 @@ with $N_r(p) \in \mathcal{B}$. Hence $\mathcal{B}$ is a countable base for $X$.
 ::::
 
 ::::step[Step 4: Equivalence with the Union Formulation]{#step-4 uses="step-3"}
-For completeness, we verify Rudin's remark ("In other words, every open set in $X$ is the union of a subcollection of $\{V_\alpha\}$"):
-* If $\{V_\alpha\}$ satisfies the base condition and $G \subseteq X$ is open, then for each $x \in G$ there exists $\alpha(x)$ with $x \in V_{\alpha(x)} \subseteq G$. Taking the union over all $x \in G$ gives $G \subseteq \bigcup_{x \in G} V_{\alpha(x)} \subseteq G$, so $G = \bigcup_{x \in G} V_{\alpha(x)}$ (where if $G = \emptyset$, the empty union equals $\emptyset$).
+We now verify Rudin's remark that every open set in $X$ is the union of a subcollection of $\{V_\alpha\}$.
+
+* Suppose $\{V_\alpha\}$ satisfies the base condition and $G \subseteq X$ is open. For each $x \in G$, pick $\alpha(x)$ with $x \in V_{\alpha(x)} \subseteq G$; taking the union over $x \in G$ gives $G = \bigcup_{x \in G} V_{\alpha(x)}$ (with the empty union for $G = \emptyset$).
+
 * Conversely, if every open set $G \subseteq X$ is a union of a subcollection of $\{V_\alpha\}$ and $x \in G$, then $x$ lies in at least one $V_\alpha$ from that subcollection, so $x \in V_\alpha \subseteq G$.
 ::::
 
@@ -140,11 +151,15 @@ For completeness, we verify Rudin's remark ("In other words, every open set in $
 ::::::
 
 :::pitfall[Common Pitfalls & Edge Cases]
-1. **Choosing $r < \varepsilon$ instead of $r < \varepsilon / 2$:** If you only choose $r < \varepsilon$ and pick $p \in D \cap N_r(x)$, the triangle inequality gives $d(y, x) < 2r$, which can be as large as $2\varepsilon$ and escape $N_\varepsilon(x) \subseteq G$. Halving the radius ($0 < r < \varepsilon / 2$) keeps $2r < \varepsilon$.
-2. **Picking a base ball centered at $x$ directly:** The point $x \in X$ need not belong to the countable dense subset $D$, so $N_r(x)$ is generally *not* in $\mathcal{B}$! You must shift the center from $x$ to a nearby point $p \in D \cap N_r(x)$ while keeping $x \in N_r(p)$.
-3. **Rudin's strict "countable" vs. "at most countable" on finite spaces:** Under Rudin Definition 2.4, "countable" means countably infinite ([[rudin-countability-bridge]]). For any finite metric space $X$, $\mathcal{P}(X)$ is finite, so no collection of subsets of $X$ can be countably infinite; hence in Exercises 2.22–2.25, "countable" includes finite spaces ("at most countable"), whereas for every infinite separable metric space $\mathcal{B}$ is genuinely countably infinite.
+1. **Choosing $r < \varepsilon$ instead of $r < \varepsilon / 2$:** If you only choose $r < \varepsilon$ and pick $p \in D \cap N_r(x)$, the triangle inequality gives $d(y, x) < 2r$, which can reach $2\varepsilon$ and escape $N_\varepsilon(x) \subseteq G$. Halving the radius ($0 < r < \varepsilon / 2$) keeps $2r < \varepsilon$.
+
+2. **Picking a base ball centered at $x$ directly:** The point $x \in X$ need not belong to $D$, so $N_r(x)$ is generally *not* in $\mathcal{B}$. You must shift the center from $x$ to a nearby point $p \in D \cap N_r(x)$ while keeping $x \in N_r(p)$.
+
+3. **Rudin's strict "countable" vs. "at most countable" on finite spaces:** Under Rudin Definition 2.4, "countable" means countably infinite ([[rudin-countability-bridge]]). For any finite metric space $X$, $\mathcal{P}(X)$ is finite, so no collection of subsets of $X$ can be countably infinite. Hence in Exercises 2.22–2.25, "countable" includes finite spaces, whereas for infinite separable metric spaces $\mathcal{B}$ is genuinely countably infinite.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-In general topology, having a countable base (second-countability) is strictly stronger than having a countable dense subset (separability). Exercise 2.23 shows that **within the class of metric spaces, separability implies second-countability** (and the converse holds in every topological space by picking one point from each nonempty basic open set; see [[rudin-ch2-ex-25]]). This theorem is the gateway to the Lindelöf property (every open cover of a separable metric space has a countable subcover), used immediately in Exercise 2.26.
+In general topology, having a countable base (second-countability) is strictly stronger than having a countable dense subset (separability). Exercise 2.23 shows that **within the class of metric spaces, separability implies second-countability**.
+
+The converse holds in every topological space by picking one point from each nonempty basic open set (see [[rudin-ch2-ex-25]]). This theorem is the gateway to the Lindelöf property, used immediately in Exercise 2.26.
 :::

@@ -22,6 +22,7 @@ bloom_knowledge: conceptual
 dok: 3
 sources:
   - rudin-pma-3e#Ex1.1-1.20:p21-23
+  - silvia-companion-1999#Sec1.5:p43-48
 authors:
   - human:arsalan-dalvand
 created: '2026-12-04T15:10:00Z'
@@ -43,7 +44,7 @@ tags:
 ---
 
 :::abstract[Problem-Set Overview & Study Roadmap]
-This hub organizes all **20 exercises of Rudin Chapter 1** (*The Real and Complex Number Systems*, pp. 21–23) into four coherent problem clusters. Building directly on [[ch07-real-and-euclidean-spaces-handout]], [[complex-field-and-modulus]], [[theorem-complex-schwarz-inequality]], and [[dedekind-cuts-construction-of-r]], these exercises stress-test order completeness, real exponentiation, complex arithmetic, Euclidean geometry in $\mathbb{R}^k$, and the exact role of property (III) in Dedekind cuts.
+This hub organizes all **20 exercises of Rudin Chapter 1** (*The Real and Complex Number Systems*, pp. 21–23) into four problem clusters.:sidenote[Start with [[ch07-exam-cheatsheet-and-counterexamples]] for quick definitions or test yourself first on [[ch07-mock-midterm-exam]].] Building directly on [[ch07-real-and-euclidean-spaces-handout]], [[complex-field-and-modulus]], [[theorem-complex-schwarz-inequality]], and [[dedekind-cuts-construction-of-r]], these exercises stress-test completeness, real powers, complex arithmetic, $\mathbb{R}^k$ geometry, and Dedekind's axiom (III).
 :::
 
 ```mermaid
@@ -90,6 +91,8 @@ This capstone exercise tests why Dedekind's no-largest-element axiom (III) is in
 
 * **Advanced:** [[rudin-ch1-ex-20]] (omitting property (III) preserves LUB and (A1)–(A4) with zero $0^\# = \{r \le 0\}$, while breaking additive inverses (A5)).
 
+> **Before Solving Exercises 16–19:** Explore the Apollonius transition visually in [[complex-loci-visual-lab]] and review the core theorem network in [[ch07-exam-cheatsheet-and-counterexamples]]. When finished, benchmark your readiness on [[ch07-mock-midterm-exam]].:sidenote[In Cluster 1 (Ex. 6–7), Rudin avoids calculus completely and constructs $b^x$ and logarithms solely from rational approximations and the least-upper-bound axiom.]
+
 ---
 
 ## 2. Complete Exercise Index (Exercises 1.1–1.20)
@@ -127,4 +130,21 @@ False. Every $c + di$ with $c > 0$ is an upper bound of $E$, yet no $0 + di$ can
 
 :::quick-check[True or False: If property (III) is omitted from the definition of a Dedekind cut, the resulting ordered set loses the least-upper-bound property before addition is even considered.]{answer="false"}
 False. The ordered set still satisfies the least-upper-bound property (the supremum of any nonempty bounded-above family is still its union $\bigcup \alpha$); what fails is additive inverse axiom (A5) with respect to the new zero $0^\# = \{r \in \mathbb{Q} : r \le 0\}$ ([[rudin-ch1-ex-20]]).
+:::
+
+---
+
+## 4. Warm-Up Drills Before Rudin Problems (Inspired by Silvia Problem Set A)
+
+:::question[Warm-Up Drills Before Rudin Problems (Inspired by Silvia Problem Set A)]{foldable}
+Test your mastery of Chapter 1 fundamentals with these eight warm-up drills adapted from Silvia Section 1.5 (pp. 43–48):
+
+1. **Finite field table check (Silvia #1):** On $F = \{r, q, p\}$ with additive identity $r$, multiplicative identity $q$, $p \oplus p = q$, and $p \otimes p = q$, simplify $(r \oplus q) \otimes (p \oplus p^{-1})$. Answer: :cloze[$q$]{hint="r + q = q, and p^{-1} = p gives p + p = q"}.
+2. **Ordered-field product inequality (Silvia #6b):** In an ordered field $F$, if $0 < a < b$ and $0 < c < d$, applying Proposition 1.18(b) twice gives $ac < bc$ and $bc < bd$; hence :cloze[$ac < bd$]{hint="apply transitivity of <"}.
+3. **Obstruction to ordering (Silvia #20):** Why can $\mathbb{C}$ never be made into an ordered field? Because $i \neq 0$ satisfies $i^2 = -1 < 0$, contradicting :cloze[$x^2 > 0$ for all $x \neq 0$]{hint="Proposition 1.18(d) in every ordered field"}.
+4. **Alternating sequence bounds (Silvia #8a):** Find $\sup S_1$ and $\inf S_1$ for $S_1 = \{(n + (-1)^n)/n \mid n \in \mathbb{N}\}$. Answer: :cloze[$\sup = 3/2,\ \inf = 0$]{hint="maximum at n = 2, minimum at n = 1"}.
+5. **Sum of reciprocals (Silvia #8c):** Find $\sup S_2$ and $\inf S_2$ for $S_2 = \{1/m + 1/n \mid m, n \in \mathbb{N}\}$. Answer: :cloze[$\sup = 2,\ \inf = 0$]{hint="attained at m = n = 1; approaches 0 by the Archimedean property"}.
+6. **Rational function on an open interval (Silvia #8g):** Find $\sup S_3$ and $\inf S_3$ for $S_3 = \{x + 1/x \mid 1/2 < x < 2\}$. Answer: :cloze[$\sup = 5/2,\ \inf = 2$]{hint="use (x - 1)^2 >= 0 for min and (x - 1/2)(x - 2) < 0 for upper bound"}.
+7. **Complex perpendicular bisector (Silvia #24b):** Describe the set $\{z \in \mathbb{C} \mid |(z - 3)/(z + 2)| = 1\}$ geometrically. Answer: :cloze[vertical line $\operatorname{Re}(z) = 1/2$]{hint="perpendicular bisector of -2 and 3"}.
+8. **Complex ellipse (Silvia #24g):** Describe the set $\{z \in \mathbb{C} \mid |z - 2| + |z + 2| = 5\}$ geometrically. Answer: :cloze[ellipse with foci $\pm 2$ and major axis $5$]{hint="focal distance 4 < 5, semiminor axis 3/2"}.
 :::

@@ -63,6 +63,10 @@ Because $\mathbb{Q}$ is a subfield of $\mathbb{R}$ ([[real-field-existence-theor
 
 :::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Solve for $x$ in terms of $r$ and the assumed rational combination $r + x$ or $rx$; closure of the subfield $\mathbb{Q}$ under subtraction and nonzero division forces $x \in \mathbb{Q}$, contradicting irrationality.
+:::
+
 ::::proof[Proof by Contradiction Using Field Closure of Q]
 
 :::step[Step 1: Prove That r + x Is Irrational]{uses="H1,H2" cites="field-axioms-and-arithmetic-props,strategy-reexpressing-negations-and-contradiction"}

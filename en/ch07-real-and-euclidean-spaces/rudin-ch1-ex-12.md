@@ -63,6 +63,10 @@ Group the sum of $n + 1$ complex numbers as $(z_1 + \cdots + z_n) + z_{n+1}$ by 
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Treat $\sum_{k=1}^n z_k$ as a single complex number $u$; then each inductive step needs only one application of the two-term triangle inequality to $u + z_{n+1}$.
+:::
+
 :::::proof[Proof by Mathematical Induction from the Two-Term Case]
 
 ::::step[Step 1: Formulate the Inductive Predicate P(n) and Verify the Base Case]{uses="H1" cites="principle-of-mathematical-induction,complex-field-and-modulus"}
@@ -70,6 +74,7 @@ For each positive integer $n \ge 1$, let $P(n)$ denote the statement:
 $$
 \forall z_1, \dots, z_n \in \mathbb{C}, \qquad \left|\sum_{k=1}^n z_k\right| \le \sum_{k=1}^n |z_k|.
 $$
+
 * **Base case ($n = 1$):** For any $z_1 \in \mathbb{C}$, the left-hand side is $|z_1|$ and the right-hand side is $|z_1|$, so $|z_1| \le |z_1|$ holds with equality.
 * *(Two-term foundation, $n = 2$):* By Rudin Theorem 1.33(e) in [[complex-field-and-modulus]], $|z_1 + z_2| \le |z_1| + |z_2|$ holds for all $z_1, z_2 \in \mathbb{C}$.
 ::::
@@ -86,6 +91,7 @@ $$
 &\le |u| + |z_{n+1}| = \left|\sum_{k=1}^n z_k\right| + |z_{n+1}|.
 \end{aligned}
 $$
+
 By the induction hypothesis $P(n)$, we have $\left|\sum_{k=1}^n z_k\right| \le \sum_{k=1}^n |z_k|$. Adding $|z_{n+1}|$ to both sides (translation invariance in $\mathbb{R}$, Definition 1.17(i) in [[ordered-field-and-order-props]]) and using transitivity of $\le$ yields
 $$
 \left|\sum_{k=1}^{n+1} z_k\right| \le \sum_{k=1}^n |z_k| + |z_{n+1}| = \sum_{k=1}^{n+1} |z_k|.

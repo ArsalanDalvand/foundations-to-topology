@@ -72,6 +72,10 @@ $$
 
 so refuting the modified Corollary immediately refutes the modified Theorem 2.36 as well.
 
+:::tip[Key Insight]
+In $\mathbb{R}^1$, compactness requires both closedness and boundedness, so dropping either property lets a nested sequence escape to an empty intersection. Closed rays $[n, \infty)$ escape to $+\infty$, while bounded open intervals $(0, 1/n)$ leak out through the missing limit point $0$.
+:::
+
 :::::proof[Part 1: Replacing "Compact" by "Closed"]{#proof-closed}
 
 ::::step[Step 1: Define the Sequence and Verify Nonemptiness and Closedness]{#step-closed-1 cites="neighborhoods-limit-points-and-open-closed-sets,open-closed-duality-and-arbitrary-unions"}

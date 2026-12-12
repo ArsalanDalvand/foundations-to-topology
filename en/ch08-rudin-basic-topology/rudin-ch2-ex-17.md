@@ -84,6 +84,10 @@ $$
 
 which has length $\frac{1}{3 \cdot 10^k}$.
 
+:::tip[Key Insight]
+Omitting $0$ and $9$ makes every decimal representation in $\{4, 7\}^{\mathbb{N}}$ unique and splits $E$ at each digit into two disjoint closed subintervals of scale $1/10$. Thus $E$ behaves just like the Cantor set: closed, bounded, perfect, uncountable, and nowhere dense in $[0, 1]$.
+:::
+
 :::::proof[Complete Verification of Uniqueness and All Four Properties]{#proof-ex-17}
 
 ::::step[Step 1: Interval Containment and Uniqueness of Representation]{#step-1 cites="decimals-and-extended-real-system,ordered-set-and-least-upper-bound-property"}
@@ -190,5 +194,7 @@ so $y \in N_\varepsilon(x) \cap E$ with $y \neq x$. Thus every point of $E$ is a
 :::
 
 :::remark[Big-Picture Insight & Connections]
-The set $E$ is a base-$10$ cousin of the Cantor middle-thirds set ([[cantor-set-construction-and-properties]]): at each step, instead of keeping the first and third thirds of $[0, 1]$, we keep two closed subintervals of length $\frac{1}{10}$ of the current scale (specifically, digits $4$ and $7$ out of $\{0, 1, \dots, 9\}$). Just like the Cantor set, $E$ is nonempty, compact, perfect, uncountable, and nowhere dense (its complement is open and dense). Notice also that once Step 4 and Step 5 establish that $E$ is nonempty and perfect, uncountability of $E$ also follows immediately from [[theorem-uncountability-of-perfect-sets|Theorem 2.43]].
+The set $E$ is a base-$10$ cousin of the Cantor middle-thirds set ([[cantor-set-construction-and-properties]]). At each step, instead of keeping the first and third thirds of $[0, 1]$, we keep two closed subintervals of length $\frac{1}{10}$ of the current scale (digits $4$ and $7$ out of $\{0, 1, \dots, 9\}$).
+
+Just like the Cantor set, $E$ is nonempty, compact, perfect, uncountable, and nowhere dense (its complement is open and dense). Once Step 4 and Step 5 establish that $E$ is nonempty and perfect, uncountability also follows immediately from [[theorem-uncountability-of-perfect-sets|Theorem 2.43]].
 :::

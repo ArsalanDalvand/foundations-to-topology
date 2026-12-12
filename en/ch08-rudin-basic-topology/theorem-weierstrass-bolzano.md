@@ -26,10 +26,13 @@ dok: 3
 verification_tier: L0_schema
 sources:
   - rudin-pma-3e#Sec2.42:p40
+  - cummings-real-analysis#Sec5.4:p146-151
+  - mattuck-analysis#Ch6:p78-93
+  - su-real-analysis-lectures#Lec13
 authors:
   - human:arsalan-dalvand
 created: '2026-12-03T23:03:31Z'
-updated: '2026-12-03T23:03:31Z'
+updated: '2026-12-06T11:00:00Z'
 rel_requires:
   - theorem-k-cells-are-compact
   - infinite-subsets-of-compact-sets
@@ -43,8 +46,10 @@ tags:
 ---
 
 :::abstract[Core Message and Intuition]
-An infinite set trapped inside a bounded region of $\mathbb{R}^k$ cannot keep its points separated forever: they must pile up near at least one point of $\mathbb{R}^k$. Rudin Theorem 2.42 proves this in two lines by enclosing the set in a compact $k$-cell and invoking [[infinite-subsets-of-compact-sets]].
+Try packing infinitely many distinct points into a finite box in $\mathbb{R}^k$: they cannot stay socially distanced forever, and must crowd near at least one point of $\mathbb{R}^k$. Rudin Theorem 2.42 proves this pigeonhole-of-the-continuum fact in two lines by trapping $E$ inside a compact $k$-cell and invoking [[infinite-subsets-of-compact-sets]].
 :::
+
+**In plain terms:** If you scatter infinitely many dots inside a bounded room in $\mathbb{R}^k$, at least one spot in the room gets infinitely crowded nearby.:sidenote[Think of Weierstrass–Bolzano as the infinite, continuous cousin of the pigeonhole principle: bounded space cannot keep infinitely many points uniformly separated.]
 
 ---
 
@@ -56,24 +61,44 @@ Every :hyp[bounded]{#H1} :hyp[infinite subset $E$ of $\mathbb{R}^k$]{#H2} :goal[
 
 ---
 
-## 2. Sharpness of Hypotheses and Where the Limit Point Lives
+## 2. Rudin's Set Version vs. Sequence Subsequence Version (Mattuck §6.3)
 
-* **The limit point need not lie in $E$:** Theorem 2.42 guarantees a limit point in the ambient space $\mathbb{R}^k$, not inside $E$ itself. For example, $E = \{1/n \mid n \in \mathbb{N}\} \subseteq \mathbb{R}$ is bounded and infinite, and its sole limit point $0$ lies outside $E$. If $E$ is also *closed*, then the limit point automatically belongs to $E$ (matching condition (c) of [[theorem-heine-borel]]).
-* **Boundedness is essential:** The integers $\mathbb{Z} \subseteq \mathbb{R}$ form an infinite set with no limit point in $\mathbb{R}$.
-* **Infiniteness is essential:** By the Corollary to Rudin Theorem 2.20 ([[neighborhoods-open-and-infinite-limit-points]]), every finite point set has no limit points.
+Students often meet Bolzano–Weierstrass twice in two different dialects:
+
+* **Rudin's set formulation (Theorem 2.42):** Any bounded infinite **subset** $E \subseteq \mathbb{R}^k$ has a **limit point** in $\mathbb{R}^k$.
+* **Mattuck's sequence formulation (§6.3, pp. 80–83 & Cummings §5.4):** Every bounded **sequence** $\{\mathbf{x}_n\}$ in $\mathbb{R}^k$ has a **convergent subsequence**. Mattuck proves this by repeated bisection keeping infinitely many indices inside one half.:sidenote[Watch the subtle difference: the constant or alternating sequence (-1)^n has a convergent subsequence converging to 1, even though its range {-1, 1} is finite and has zero limit points!]
+* **Where the limit point lives:** Theorem 2.42 guarantees a limit point in $\mathbb{R}^k$, not necessarily inside $E$ itself. For $E = \{1/n \mid n \in \mathbb{N}\}$, the sole limit point $0$ sits outside $E$; adding closedness puts the limit point inside $E$, matching condition (c) of [[theorem-heine-borel]].
 
 ---
 
-## 3. Formal Proof (Rudin Theorem 2.42)
+## 3. Hypothesis Stress Test and Converse Check
+
+| Condition Changed | Behavior of $E$ | Explicit Counterexample |
+| :--- | :--- | :--- |
+| Drop boundedness | Infinite in $\mathbb{R}$, no limit point | $E = \mathbb{Z} \subseteq \mathbb{R}$; points stay distance $\ge 1$ apart |
+| Drop infiniteness | Bounded in $\mathbb{R}$, no limit point | $E = \{0, 1\}$; finite sets have no limit points ([[neighborhoods-open-and-infinite-limit-points]]) |
+| Switch ambient space to $\mathbb{Q}$ | Bounded and infinite in $\mathbb{Q}$ | $E = \{q \in \mathbb{Q} : 0 < q < \sqrt{2}\}$ or rational approximations to $\sqrt{2}$ can miss limit points in $\mathbb{Q}$ |
+
+Take $E = \{q_n\}$ to be decimal truncations of $\sqrt{2} = 1.4142\dots$ inside $\mathbb{Q}$. Here $E$ is bounded and infinite in $\mathbb{Q}$, yet its unique limit point $\sqrt{2}$ lies outside $\mathbb{Q}$.:sidenote[In Mattuck (§6.3), the direct bisection proof constructs the cluster point via nested closed intervals; in Rudin, Theorem 2.40 already absorbed that bisection work.]
+
+**Is the converse true?** If $E \subseteq \mathbb{R}^k$ has a limit point in $\mathbb{R}^k$, must $E$ be bounded and infinite? It **must be infinite** (by the Corollary to Rudin Theorem 2.20). However, it **need not be bounded**—for instance, $E = \mathbb{Z} \cup \{1/n \mid n \in \mathbb{N}\}$ is unbounded yet has limit point $0$.
+
+---
+
+## 4. Formal Proof (Rudin Theorem 2.42)
 
 :::::proof[Verbatim Proof of Rudin Theorem 2.42]{foldable}
 
-::::step[Step 1: Enclose E Inside a k-Cell]{uses="H1"}
-Being bounded ($H1$), the set $E \subseteq \mathbb{R}^k$ is a subset of some $k$-cell $I \subseteq \mathbb{R}^k$.
+::::step[[Box Enclosure] Step 1: Enclose E Inside a k-Cell]{uses="H1"}
+Being bounded ($H1$), the set $E \subseteq \mathbb{R}^k$ lies inside some $k$-cell $I \subseteq \mathbb{R}^k$ (for instance, $[-M, M]^k$ once $|\mathbf{x}| \le M$ for all $\mathbf{x} \in E$).
 ::::
 
-::::step[Step 2: Apply Compactness of k-Cells and Limit-Point Existence]{uses="H1,H2" cites="theorem-k-cells-are-compact,infinite-subsets-of-compact-sets" proves="G"}
-By [[theorem-k-cells-are-compact]] (Rudin Theorem 2.40), $I$ is compact. Since $E$ is an infinite subset of the compact set $I$ ($H2$), [[infinite-subsets-of-compact-sets]] (Rudin Theorem 2.37) implies that $E$ has a limit point in $I \subseteq \mathbb{R}^k$, establishing ($G$). $\blacksquare$
+::::step[[Close Proof] Step 2: Apply Compactness of k-Cells and Limit-Point Existence]{uses="H1,H2" cites="theorem-k-cells-are-compact,infinite-subsets-of-compact-sets" proves="G"}
+By [[theorem-k-cells-are-compact]] (Rudin Theorem 2.40), $I$ is compact. Since $E$ is an infinite subset of $I$ ($H2$), [[infinite-subsets-of-compact-sets]] (Theorem 2.37) gives $E$ a limit point in $I \subseteq \mathbb{R}^k$, proving ($G$). $\blacksquare$:sidenote[Notice the two-step division of labor: Theorem 2.40 supplies a compact box containing E, and Theorem 2.37 converts infiniteness inside a compact set into a limit point.]
 ::::
 
 :::::
+
+:::tip[30-Second Takeaway]
+Every bounded infinite subset $E \subseteq \mathbb{R}^k$ fits inside a compact $k$-cell $I$, so Theorem 2.37 gives $E$ a limit point in $I \subseteq \mathbb{R}^k$. Unlike the sequence version (allowing repeated values like $(-1)^n$), Rudin's theorem needs infinitely many distinct points.
+:::

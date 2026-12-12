@@ -9,7 +9,7 @@ lang: "fa"
 translation_role: "translation"
 translation_status: "synced"
 source_lang: "en"
-source_hash: "sha256:cb910a762f59"
+source_hash: "sha256:e82267e858c8"
 translators:
   - "process:ai-translator/2.0"
 title_fa: 'تمرین ۲.۴ رودین — ناشمارا بودن مجموعهٔ اعداد گنگ'
@@ -73,6 +73,10 @@ tags:
 
 **پاسخ:** **خیر.** مجموعهٔ $I = \mathbb{R} \setminus \mathbb{Q}$ شامل همهٔ اعداد حقیقی گنگ **ناشمارا** است.
 
+:::tip[جرقهٔ کلیدی]
+چون $\mathbb{R} = \mathbb{Q} \cup (\mathbb{R} \setminus \mathbb{Q})$ و $\mathbb{Q}$ شمارا است، شمارا بودن گنگ‌ها باعث می‌شد $\mathbb{R}$ حداکثر شمارا باشد. این نتیجه با ناشمارا بودن $\mathbb{R}$ در تناقض است.
+:::
+
 ::::proof[برهان خلف از راه اجتماع شمارا]
 
 :::step[گام ۱: افراز R به گویاها و گنگ‌ها]{}
@@ -85,7 +89,7 @@ $$
 :::step[گام ۲: فرض حداکثر شمارا بودن I و کاربرد قضیهٔ ۲.۱۲]{cites="countable-union-and-countability-of-q,rudin-countability-bridge,strategy-reexpressing-negations-and-contradiction"}
 به برهان خلف فرض می‌کنیم $I$ شمارا (یا به طور کلی‌تر، حداکثر شمارا) باشد. بنا بر نتیجهٔ قضیهٔ ۲.۱۳ رودین ([[countable-union-and-countability-of-q|اجتماع شمارا و شمارا بودن گویاها]])، مجموعهٔ $\mathbb{Q}$ اعداد گویا شمارا است.
 
-اجتماع $\mathbb{Q} \cup I$ را به صورت اجتماع شمارای $\bigcup_{n=1}^{\infty} E_n$ با $E_1 = \mathbb{Q}$ و $E_n = I$ برای هر $n \ge 2$ در نظر بگیرید. چون هر $E_n$ حداکثر شمارا است، نتیجهٔ قضیهٔ ۲.۱۲ رودین ([[countable-union-and-countability-of-q|اجتماع شمارا و شمارا بودن گویاها]]، [[rudin-countability-bridge|پل شمارایی رودین]]) ایجاب می‌کند که $\mathbb{R} = \mathbb{Q} \cup I$ حداکثر شمارا باشد.
+اجتماع $\mathbb{Q} \cup I$ را به صورت اجتماع شمارای $\bigcup_{n=1}^{\infty} E_n$ با $E_1 = \mathbb{Q}$ و $E_n = I$ برای هر $n \ge 2$ در نظر بگیرید. چون هر $E_n$ حداکثر شمارا است، نتیجهٔ قضیهٔ ۲.۱۲ رودین ([[countable-union-and-countability-of-q|اجتماع شمارا و شمارا بودن گویاها]]، [[rudin-countability-bridge|پل شمارایی رودین]]) نتیجه می‌دهد که $\mathbb{R} = \mathbb{Q} \cup I$ حداکثر شمارا باشد.
 :::
 
 :::step[گام ۳: تناقض با ناشمارا بودن R]{proves="G" cites="theorem-uncountability-of-perfect-sets"}

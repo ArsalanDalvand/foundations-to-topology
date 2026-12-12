@@ -63,6 +63,10 @@ How does a conditional statement $P \to Q$ behave when its antecedent $P$ is alw
 
 :::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+The inclusion $\emptyset \subseteq A$ means "every element of $\emptyset$ lies in $A$." Because $\emptyset$ has no elements, this implication cannot have a counterexample, so it holds vacuously.
+:::
+
 ::::proof[Direct Vacuous-Implication Proof and Contradiction Check]
 
 :::step[Step 1: Unpack the Goal for an Arbitrary Set]{cites="subset-and-set-equality,strategy-proving-universal-goals"}
@@ -86,7 +90,7 @@ Equivalently, assume for the sake of contradiction that $\emptyset \not\subseteq
 :::::
 
 :::pitfall[Common Pitfalls & Edge Cases]
-1. **Confusing $\emptyset \subseteq A$ with $\emptyset \in A$:** The subset relation $\emptyset \subseteq A$ holds for **every** set $A$ (including $A = \emptyset$), whereas elementhood $\emptyset \in A$ holds only when $\emptyset$ is explicitly a member of $A$. For example, $\emptyset \subseteq \{1, 2\}$ is true, while $\emptyset \in \{1, 2\}$ is false; by contrast, $\emptyset \in \{\emptyset\}$ and $\emptyset \subseteq \{\emptyset\}$ are both true.
+1. **Confusing $\emptyset \subseteq A$ with $\emptyset \in A$:** Subset inclusion $\emptyset \subseteq A$ holds for **every** set $A$ (including $A = \emptyset$). Elementhood $\emptyset \in A$ holds only when $\emptyset$ is explicitly a member of $A$. For example, $\emptyset \subseteq \{1, 2\}$ is true, while $\emptyset \in \{1, 2\}$ is false; by contrast, $\emptyset \in \{\emptyset\}$ and $\emptyset \subseteq \{\emptyset\}$ are both true.
 2. **Thinking $\emptyset \subseteq \emptyset$ fails:** Setting $A = \emptyset$ gives $\emptyset \subseteq \emptyset$, which is true both because every set is a subset of itself and by the vacuous implication above.
 3. **Confusing $\emptyset$ with $\{\emptyset\}$:** The set $\emptyset$ has $0$ elements, whereas $\{\emptyset\}$ has $1$ element (namely $\emptyset$). Thus $\{\emptyset\} \subseteq \{1, 2\}$ is false because $\emptyset \notin \{1, 2\}$.
 :::

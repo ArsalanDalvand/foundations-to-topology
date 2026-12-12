@@ -62,6 +62,10 @@ Take an expanding sequence of open segments inside $(0, 1)$ whose left endpoints
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Because the endpoint $0$ is missing from $(0, 1)$, an open cover can expand monotonically toward $0$ without ever containing it. Any finite subcollection stops at some positive left endpoint $1/M$, leaving every point in $(0, 1/M]$ uncovered.
+:::
+
 :::::proof[Construction and Verification of the Open Cover]{proves="G1"}
 
 ::::step[Step 1: Define the Collection and Verify Openness]{cites="neighborhoods-limit-points-and-open-closed-sets,neighborhoods-open-and-infinite-limit-points"}
@@ -74,7 +78,7 @@ G_n &= \left(\frac{1}{n},\, 1\right) \\
 $$
 and let $\mathcal{U} = \{\, G_n \mid n \in \mathbb{Z}^+,\ n \ge 2 \,\}$.
 
-Each $G_n$ is open in $\mathbb{R}^1$: indeed, for any $x \in G_n$, we have $\frac{1}{n} < x < 1$, so $r = \min\bigl(x - \frac{1}{n},\, 1 - x\bigr) > 0$, and every $y \in N_r(x) = (x - r, x + r)$ satisfies
+Each $G_n$ is open in $\mathbb{R}^1$. Indeed, for any $x \in G_n$, we have $\frac{1}{n} < x < 1$, so $r = \min\bigl(x - \frac{1}{n},\, 1 - x\bigr) > 0$, and every $y \in N_r(x) = (x - r, x + r)$ satisfies
 $$
 \frac{1}{n} \le x - r < y < x + r \le 1,
 $$
@@ -118,11 +122,13 @@ One may equally well take $H_n = (\frac{1}{n}, 1 - \frac{1}{n})$ for $n = 3, 4, 
 ::::::
 
 :::pitfall[Common Pitfalls & Edge Cases]
-1. **Using closed sets instead of open sets:** Taking $F_n = [1/n, 1 - 1/n]$ fails Definition 2.31 because $F_n$ is *closed*, not *open* in $\mathbb{R}^1$ (even though $F_n$ is neither open nor closed in $(0, 1)$? Wait: $[1/n, 1 - 1/n]$ is closed in $(0, 1)$ too, and not open in $(0, 1)$ either!). An open cover must consist of *open* sets.
+1. **Using closed sets instead of open sets:** Taking $F_n = [1/n, 1 - 1/n]$ fails Definition 2.31 because $F_n$ is *closed*, not *open* in $\mathbb{R}^1$ (and likewise closed, not open, in $(0, 1)$). An open cover must consist of *open* sets.
 2. **Choosing a collection that does not cover $(0, 1)$:** For instance, $\{(1/n, 1/2) \mid n \ge 3\}$ has no finite subcover of $(0, 1)$, not because of non-compactness, but because it fails to cover $[1/2, 1)$ in the first place. Always verify the full covering inclusion $(0, 1) \subseteq \bigcup_n G_n$.
 3. **Starting at $n = 1$ with $G_1 = (1, 1)$:** While $(1, 1) = \varnothing$ is technically open, starting at $n \ge 2$ ensures every set in the cover is a genuine nonempty segment.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-This exercise gives the canonical direct proof that the bounded non-closed set $(0, 1) \subseteq \mathbb{R}^1$ is not compact—showing why the *closedness* hypothesis in the Heine–Borel theorem ([[theorem-heine-borel]]) cannot be dropped (see also [[pitfall-closed-bounded-not-compact]]). Notice the exact mechanism: an open cover fails to admit a finite subcover precisely because it can "escape" toward the missing limit point $0 \notin (0, 1)$. By contrast, adding both endpoints to form $[0, 1]$ forces some $G_{\alpha_0}$ to contain $0$ and swallow an entire neighborhood $(-r, r)$, restoring compactness exactly as in [[rudin-ch2-ex-12]].
+This exercise gives the canonical direct proof that the bounded non-closed set $(0, 1) \subseteq \mathbb{R}^1$ is not compact, showing why the *closedness* hypothesis in the Heine–Borel theorem ([[theorem-heine-borel]]) cannot be dropped (see also [[pitfall-closed-bounded-not-compact]]).
+
+Notice the exact mechanism: an open cover fails to admit a finite subcover precisely because it can "escape" toward the missing limit point $0 \notin (0, 1)$. By contrast, adding both endpoints to form $[0, 1]$ forces some $G_{\alpha_0}$ to contain $0$ and swallow an entire neighborhood $(-r, r)$, restoring compactness exactly as in [[rudin-ch2-ex-12]].
 :::

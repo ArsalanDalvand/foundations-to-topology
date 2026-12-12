@@ -9,7 +9,7 @@ lang: "fa"
 translation_role: "translation"
 translation_status: "synced"
 source_lang: "en"
-source_hash: "sha256:bb73e77ae23a"
+source_hash: "sha256:afa99678a7c7"
 translators:
   - "process:ai-translator/2.0"
 title_fa: تمرین ۱.۱۸ رودین — وجود بردار متعامد ناصفر در R^k و بررسی k = 1
@@ -59,7 +59,7 @@ tags:
 :::
 
 :::hint[راهنمایی ۲: ایدهٔ کلیدی و ابزارها]{#tier-2 tier=2 foldable}
-برای تضمین $\mathbf{y} \ne \mathbf{0}$ حالت‌بندی کنید: حالت $\mathbf{x} = \mathbf{0}$ (و هر $\mathbf{x}$ با $x_1 = x_2 = 0$) را با $\mathbf{y} = (1, 0, \dots, 0)$، و حالت $(x_1, x_2) \ne (0, 0)$ را با $\mathbf{y} = (-x_2, x_1, 0, \dots, 0)$ پوشش دهید. برای $k = 1$ از قضیهٔ ۱.۱۶(b) (نبود مقسوم‌علیه صفر در $\mathbb{R}$) بهره بگیرید.
+برای تضمین $\mathbf{y} \ne \mathbf{0}$ حالت‌بندی کنید: حالت $\mathbf{x} = \mathbf{0}$ (و هر $\mathbf{x}$ با $x_1 = x_2 = 0$) را با $\mathbf{y} = (1, 0, \dots, 0)$، و حالت $(x_1, x_2) \ne (0, 0)$ را با $\mathbf{y} = (-x_2, x_1, 0, \dots, 0)$ پوشش دهید. برای $k = 1$ از گزارهٔ ۱.۱۶(ب) (نبود مقسوم‌علیه صفر در $\mathbb{R}$) بهره بگیرید.
 :::
 
 :::hint[راهنمایی ۳: اسکلت برهان]{#tier-3 tier=3 foldable}
@@ -69,6 +69,10 @@ tags:
 :::
 
 ::::::solution[راه‌حل کامل و استوار]{#solution foldable}
+
+:::tip[جرقهٔ کلیدی]
+جابه‌جایی دو مؤلفهٔ نخست همراه با قرینه کردن یکی از آن‌ها بردار متعامد $(-x_2, x_1, 0, \dots, 0)$ را می‌سازد، و در حالت $x_1 = x_2 = 0$ انتخاب $\mathbf{e}_1 = (1, 0, \dots, 0)$ ناصفر بودن $\mathbf{y}$ را تضمین می‌کند.
+:::
 
 :::::proof[ساخت بردار برای k >= 2 و تحلیل مثال نقض در k = 1]{#proof-ortho}
 
@@ -114,7 +118,7 @@ $$
 **خیر**، این گزاره هنگامی که $k = 1$ باشد **نادرست** است (و برای هر $x \ne 0$ نقض می‌شود). در $\mathbb{R}^1 = \mathbb{R}$، ضرب داخلی همان ضرب عادی اعداد حقیقی است: $\mathbf{x} \cdot \mathbf{y} = x y$.
 
 * اگر $x = 0$ باشد، انتخاب $y = 1 \ne 0$ می‌دهد $x \cdot y = 0 \cdot 1 = 0$، پس در $x = 0$ بردار متعامد ناصفر وجود دارد.
-* اگر $x \ne 0$ باشد (برای نمونه $x = 1$)، آنگاه برای هر $y \in \mathbb{R}^1$ با $y \ne 0$، [[field-axioms-and-arithmetic-props|قضیهٔ ۱.۱۶(b)]] (نبود مقسوم‌علیه‌های صفر در میدان) نتیجه می‌دهد $x y \ne 0$. پس **هیچ** $y \in \mathbb{R}^1$ ناصفری در $x \cdot y = 0$ صدق نمی‌کند.
+* اگر $x \ne 0$ باشد (برای نمونه $x = 1$)، آنگاه برای هر $y \in \mathbb{R}^1$ با $y \ne 0$، [[field-axioms-and-arithmetic-props|گزارهٔ ۱.۱۶(ب)]] (نبود مقسوم‌علیه‌های صفر در میدان) نتیجه می‌دهد $x y \ne 0$. پس **هیچ** $y \in \mathbb{R}^1$ ناصفری در $x \cdot y = 0$ صدق نمی‌کند.
 ::::
 
 :::::
@@ -127,5 +131,7 @@ $$
 :::
 
 :::remark[نگرش کلان و پیوندها]
-به زبان جبر خطی، متمم متعامد $\mathbf{x}^\perp = \{\mathbf{y} \in \mathbb{R}^k : \mathbf{x} \cdot \mathbf{y} = 0\}$ هستهٔ تابعک خطی $\mathbf{y} \mapsto \mathbf{x} \cdot \mathbf{y}$ است. بنا بر قضیهٔ رتبه–پوچی، اگر $\mathbf{x} = \mathbf{0}$ باشد $\dim(\mathbf{x}^\perp) = k$ و اگر $\mathbf{x} \ne \mathbf{0}$ باشد $\dim(\mathbf{x}^\perp) = k - 1$ است. بنابراین برای هر $k \ge 2$ داریم $\dim(\mathbf{x}^\perp) \ge k - 1 \ge 1$ که وجود بردارهای ناصفر در $\mathbf{x}^\perp$ را تضمین می‌کند؛ در حالی که برای $k = 1$ و $x \ne 0$ داریم $\dim(\mathbf{x}^\perp) = 0$ و $\mathbf{x}^\perp = \{0\}$. دقیقاً همین واقعیت امکان ساخت بی‌شمار جواب در [[rudin-ch1-ex-16|تمرین ۱.۱۶]] را برای $k \ge 3$ ($\dim(\mathbf{u}^\perp) = k - 1 \ge 2$) فراهم می‌آورد.
+به زبان جبر خطی، متمم متعامد $\mathbf{x}^\perp = \{\mathbf{y} \in \mathbb{R}^k : \mathbf{x} \cdot \mathbf{y} = 0\}$ هستهٔ تابعک خطی $\mathbf{y} \mapsto \mathbf{x} \cdot \mathbf{y}$ است. بنا بر قضیهٔ رتبه–پوچی، اگر $\mathbf{x} = \mathbf{0}$ باشد $\dim(\mathbf{x}^\perp) = k$ و اگر $\mathbf{x} \ne \mathbf{0}$ باشد $\dim(\mathbf{x}^\perp) = k - 1$ است.
+
+بنابراین برای هر $k \ge 2$ داریم $\dim(\mathbf{x}^\perp) \ge k - 1 \ge 1$ که وجود بردارهای ناصفر در $\mathbf{x}^\perp$ را تضمین می‌کند؛ در حالی که برای $k = 1$ و $x \ne 0$ داریم $\dim(\mathbf{x}^\perp) = 0$ و $\mathbf{x}^\perp = \{0\}$. دقیقاً همین واقعیت امکان ساخت بی‌شمار جواب در [[rudin-ch1-ex-16|تمرین ۱.۱۶]] را برای $k \ge 3$ ($\dim(\mathbf{u}^\perp) = k - 1 \ge 2$) فراهم می‌آورد.
 :::

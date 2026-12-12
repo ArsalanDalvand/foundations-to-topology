@@ -1,0 +1,798 @@
+# Source Anchors & Verified Crosswalk for Chapters 6–8 (foundations-to-topology)
+# Covers: ch06-order-choice-and-countability, ch07-real-and-euclidean-spaces, ch08-rudin-basic-topology
+# All PDF page offsets, section numbers, theorems, and Steen-Seebach chart entries verified directly from local sources.
+
+schema_version: "1.0.0"
+generated: "2026-12-06"
+scope:
+  chapters:
+    - ch06-order-choice-and-countability
+    - ch07-real-and-euclidean-spaces
+    - ch08-rudin-basic-topology
+
+sources:
+  tao-analysis1-2023:
+    title: "Analysis I (4th ed., Texts and Readings in Mathematics 37)"
+    author: "Terence Tao"
+    year: 2023
+    file: "math-course-resources/books/Texts_and_Readings_in_Mathematics,_37_Terence_Tao_Analysis_I_2023.pdf"
+    pdf_pages: 311
+    pagination_note: "PDF page = book page + 16 in Ch 1 (e.g., book p.1 = PDF p.17); +15 from Ch 5 onward (book p.82 = PDF p.97, p.115 = PDF p.129+1?, App B p.287 = PDF p.298)."
+    anchors:
+      ch1_paradoxes:
+        ref: "tao-analysis1-2023#Sec1.1-1.2:p1-10"
+        pdf_pages: "17-26"
+        topics:
+          - "What is analysis? Fundamental questions on R, limits, functions (Sec 1.1, p.1-2)"
+          - "13 calculus pitfalls/paradoxes (Examples 1.2.1-1.2.13, p.2-10): division by zero, cancelling divergent series, series rearrangement, interchange of limits/sums/integrals, L'Hopital traps, staircase hypotenuse length = 2 != sqrt(2)"
+      ch5_real_numbers:
+        ref: "tao-analysis1-2023#Ch5:p81-108"
+        pdf_pages: "96-123"
+        subsections:
+          - id: "Sec5.1"
+            title: "Cauchy Sequences"
+            book_pages: "82-86"
+            items: ["Def 5.1.1-5.1.8 (epsilon-steady, eventual epsilon-steadiness, Cauchy)", "Lemma 5.1.15 (Cauchy => bounded)"]
+          - id: "Sec5.2"
+            title: "Equivalent Cauchy Sequences"
+            book_pages: "86-88"
+            items: ["Def 5.2.1-5.2.6", "Prop 5.2.8 & Remark 5.2.9 (1.0000... = 0.9999...)"]
+          - id: "Sec5.3"
+            title: "The Construction of the Real Numbers"
+            book_pages: "88-95"
+            items: ["Def 5.3.1 (R as formal limits LIM_{n->inf} a_n of Cauchy sequences of Q)", "Prop 5.3.3, 5.3.10, 5.3.11 (field operations)"]
+          - id: "Sec5.4"
+            title: "Ordering the Reals"
+            book_pages: "95-100"
+            items: ["Def 5.4.1-5.4.6", "Prop 5.4.12 (bounding reals by rationals)", "Cor 5.4.13 (Archimedean property)", "Prop 5.4.14 (density of Q in R)"]
+          - id: "Sec5.5"
+            title: "The Least Upper Bound Property"
+            book_pages: "100-104"
+            items: ["Def 5.5.1, 5.5.5", "Prop 5.5.8 (uniqueness of sup)", "Thm 5.5.9 (existence of sup / LUB property)"]
+          - id: "Sec5.6"
+            title: "Real Exponentiation, Part I"
+            book_pages: "104-108"
+            items: ["Existence of n-th roots via LUB property (Prop 5.6.1 / Lemma 5.6.5)"]
+      sec6_2_extended_reals:
+        ref: "tao-analysis1-2023#Sec6.2:p115-118"
+        pdf_pages: "129-132"
+        items:
+          - "Extended real line R* = R union {+inf, -inf}"
+          - "Example 6.2.10 (sup(empty) = -inf, inf(empty) = +inf) & piston metaphor"
+          - "Theorem 6.2.11 (LUB/GLB properties in R*)"
+      ch8_infinite_sets:
+        ref: "tao-analysis1-2023#Ch8:p159-182"
+        pdf_pages: "172-195"
+        subsections:
+          - id: "Sec8.1"
+            title: "Countability"
+            book_pages: "159-165"
+            items: ["Def 8.1.1", "Prop 8.1.4 (well-ordering of N)", "Cor 8.1.6-8.1.15 (subsets of N, Z, N x N, Q countable)"]
+          - id: "Sec8.3"
+            title: "Uncountable Sets"
+            book_pages: "171-173"
+            items: ["Thm 8.3.1 (Cantor's theorem |X| < |2^X|)", "Cor 8.3.3 (2^N uncountable)", "Cor 8.3.4 (R uncountable)"]
+          - id: "Sec8.4"
+            title: "The Axiom of Choice"
+            book_pages: "173-176"
+            items: ["Def 8.4.1 (infinite Cartesian products)", "Axiom 8.1 (Choice)", "Rem 8.4.4 (countable choice)"]
+          - id: "Sec8.5"
+            title: "Ordered Sets"
+            book_pages: "176-182"
+            items: ["Def 8.5.1-8.5.8 (posets, total orders, well-ordered sets)", "Prop 8.5.10 (strong induction)", "Lemma 8.5.15 (Zorn's lemma)"]
+      sec9_1_topology_of_r:
+        ref: "tao-analysis1-2023#Sec9.1:p183-189"
+        pdf_pages: "196-202"
+        items:
+          - "Def 9.1.5-9.1.10 (epsilon-adherent points, adherent points, closure)"
+          - "Lemma 9.1.13 (closure of N, Z, Q)"
+          - "Def 9.1.15 (closed sets) & Def 9.1.18 (limit points)"
+          - "Thm 9.1.24 (Heine-Borel theorem for R)"
+      app_b_decimals:
+        ref: "tao-analysis1-2023#AppB:p287-293"
+        pdf_pages: "298-304"
+        items:
+          - "Sec B.1 (p.288-290): Decimal representation of natural numbers (Thm B.1.4)"
+          - "Sec B.2 (p.290-293): Decimal representation of real numbers (Thm B.2.2)"
+          - "Prop B.2.3 (p.293): Failure of uniqueness of decimal representations: 1.000... = 0.999..."
+          - "Exercises B.2.2-B.2.3 (p.293): Terminating decimals have exactly 2 representations; non-terminating have 1"
+
+  alcock-think-analysis:
+    title: "How to Think About Analysis"
+    author: "Lara Alcock"
+    year: 2014
+    file: "math-course-resources/books/vdoc.pub_how-to-think-about-analysis.pdf"
+    pdf_pages: 265
+    pagination_note: "PDF page = book page + 19 across main text (e.g., Symbol Table p.xiii-xiv = PDF p.14-15; p.24 = PDF p.43; p.202 = PDF p.221)."
+    anchors:
+      symbol_table:
+        ref: "alcock-think-analysis#Symbols:pxiii-xiv"
+        pdf_pages: "14-15"
+        items: ["Notation table: N, forall, exists, s.t., R, Q, Z, C, [a,b], (a,b), =>, <=>, subseteq, sup, inf"]
+      part1_diagrams_and_converses:
+        ref: "alcock-think-analysis#Sec2.9-2.10:p24-30"
+        pdf_pages: "43-49"
+        items:
+          - "Sec 2.9 Diagrams and generality (p.24-27): finite specific diagrams vs universal quantifier, zooming traps (x^2 vs x^3 vs 2^x)"
+          - "Sec 2.10 Theorems and converses (p.27-30): => vs <=>, false converses, canonical counterexamples (|x| continuous not differentiable)"
+      part1_self_explanation:
+        ref: "alcock-think-analysis#Sec3.5:p39-44"
+        pdf_pages: "58-63"
+        items:
+          - "Self-explanation training (CC BY-SA 4.0, Hodds, Alcock & Inglis 2014): 30% comprehension gain"
+          - "Distinguishing genuine self-explanation (linking justifications & prior theorems) from monitoring and paraphrasing (p.41-42)"
+          - "Practice Proof 1: No smallest positive real number (p.42)"
+          - "Practice Proof 2: Product of two distinct primes is not abundant (p.42-43)"
+      ch10_real_numbers:
+        ref: "alcock-think-analysis#Ch10:p202-216"
+        pdf_pages: "221-235"
+        subsections:
+          - id: "Sec10.1-10.2"
+            title: "Things you don't know about numbers & Decimal expansions and rationals"
+            book_pages: "202-207"
+            items: ["Repeating decimals <=> Q (p.203-205)", "0.99999999... = 1 intuition vs infinite sequence limit (p.206-207)"]
+          - id: "Sec10.3"
+            title: "Rational and irrational numbers"
+            book_pages: "207-209"
+            items: ["Irrationality of sqrt(2) proof walkthrough"]
+          - id: "Sec10.4"
+            title: "Axioms for the real numbers"
+            book_pages: "209-211"
+            items: ["15 field & order axioms shared by Q and R"]
+          - id: "Sec10.5"
+            title: "Completeness"
+            book_pages: "212-215"
+            items: ["Supremum vs maximum pitfall ((1,5) vs [1,5], p.212)", "Completeness Axiom (p.213)", "Q gap at {x in Q : x^2 < 2} / sqrt(2) (p.213)", "Bounded monotone sequences & IVT via completeness (p.213-215)"]
+          - id: "Sec10.6"
+            title: "Looking ahead"
+            book_pages: "215-216"
+            items: ["Algebraic vs transcendental numbers, C fails order axioms, constructions of R"]
+
+  se-training-guide:
+    title: "Self-Explanation Training: A Guide for Mathematics Lecturers"
+    authors: ["Mark Hodds", "Lara Alcock", "Matthew Inglis"]
+    year: 2014
+    file: "math-course-resources/books/SE-booklet-guide.pdf"
+    pdf_pages: 1
+    anchors:
+      evidence_summary:
+        ref: "se-training-guide#p1"
+        pdf_pages: "1"
+        items:
+          - "Inglis & Alcock (2012) eye-tracking: undergraduates focus disproportionately on formulas over surrounding logical text and make fewer cross-line inference eye movements than mathematicians"
+          - "Hodds, Alcock & Inglis (2014) intervention (~20 min self-study booklet): longer fixation durations, more backward/forward attention shifts checking logical links, nearly +1 SD immediate proof comprehension gain, persistent effect ~3 weeks later"
+
+  cummings-real-analysis:
+    title: "Real Analysis: A Long-Form Mathematics Textbook"
+    author: "Jay Cummings"
+    year: 2019
+    file: "math-course-resources/books/_OceanofPDF.com_Real_Analysis_-_Jay_Cummings.pdf"
+    pdf_pages: 380
+    pagination_note: "PDF page = book page + 16 across chapters and appendices (e.g., p.1 = PDF p.17, p.39 = PDF p.55, p.137 = PDF p.153, p.317 = PDF p.333, p.325 = PDF p.341)."
+    anchors:
+      ch1_reals:
+        ref: "cummings-real-analysis#Ch1:p1-38"
+        pdf_pages: "17-54"
+        subsections:
+          - id: "Sec1.1-1.2"
+            title: "Historical Questions & Zeno's Paradoxes"
+            book_pages: "1-6"
+            items: ["Achilles & Tortoise paradox, Zeno's arrow/halfway paradox motivating limits & completeness"]
+          - id: "Sec1.3-1.5"
+            title: "Axioms, Field & Order Axioms"
+            book_pages: "7-19"
+            items: ["Def 1.5 field axioms, Axiom 6 order axiom, Prop 1.12, Thm 1.13 triangle inequality, Cor 1.14 reverse triangle inequality"]
+          - id: "Sec1.6"
+            title: "The Completeness Axiom"
+            book_pages: "20-23"
+            items: ["Thm 1.20 existence & uniqueness of R, Axiom 7 Completeness Axiom"]
+          - id: "Sec1.7"
+            title: "Working with sups and infs"
+            book_pages: "24-28"
+            items: ["Prop 1.21 uniqueness of sup, Thm 1.23 square roots exist, Thm 1.24 analytic characterization of sup"]
+          - id: "Sec1.8"
+            title: "The Archimedean Principle"
+            book_pages: "28-33"
+            items: ["Lemma 1.26 Archimedean principle, Thm 1.31 density of Q in R, Principle 1.33 Well-ordering"]
+      ch2_cardinality:
+        ref: "cummings-real-analysis#Ch2:p39-56"
+        pdf_pages: "55-72"
+        subsections:
+          - id: "Sec2.1"
+            title: "Bijections and Cardinality"
+            book_pages: "39-43"
+          - id: "Sec2.2"
+            title: "Countable and Uncountable Sets"
+            book_pages: "44-50"
+            items: ["Thm 2.8 |Z|=|Q|", "Thm 2.9 |R|>|N| (diagonalization)", "Thm 2.11 sizes of infinity"]
+          - id: "Sec2.3"
+            title: "How Many Infinities Are There?"
+            book_pages: "51-53"
+            items: ["Thm 2.13 Cantor's theorem |A| < |P(A)|", "Cor 2.14 infinitely many infinities"]
+      ch5_topology_of_r:
+        ref: "cummings-real-analysis#Ch5:p137-154"
+        pdf_pages: "153-170"
+        subsections:
+          - id: "Sec5.1"
+            title: "Open Sets"
+            book_pages: "137-140"
+            items: ["Def 5.1 open sets via delta-neighborhoods", "Ex 5.2 (vacuous openness of empty set)", "Prop 5.3 arbitrary unions & finite intersections"]
+          - id: "Sec5.2"
+            title: "Closed Sets"
+            book_pages: "140-144"
+            items: ["Closed sets & limit points (Thm 5.10)", "Fact 5.11 De Morgan's laws", "Prop 5.12 finite unions & arbitrary intersections"]
+          - id: "Sec5.3"
+            title: "Open Covers"
+            book_pages: "145"
+            items: ["Def 5.13 open cover & finite subcover", "Ex 5.14-5.15 covers of (0,4) vs [0,4]"]
+          - id: "Sec5.4"
+            title: "The Greatest Definition in Mathematics"
+            book_pages: "146-151"
+            items: ["Def 5.16 compactness ('essentially finite')", "Ex 5.17-5.18", "Thm 5.19 Heine-Borel", "Thm 5.20 Heine-Borel expanded (compact <=> closed & bounded <=> sequentially compact)"]
+      app_a_construction_of_r:
+        ref: "cummings-real-analysis#AppA:p317-324"
+        pdf_pages: "333-340"
+        items:
+          - "Sec A.1 ZFC axioms & Russell's paradox (p.318-319)"
+          - "Sec A.2-A.4 Peano N, equivalence-class Z and Q (p.319-322)"
+          - "Sec A.5 Dedekind cuts construction of R and LUB proof via union of cuts M = union_{C in C} C (p.323-324)"
+      app_b1_cantor_set:
+        ref: "cummings-real-analysis#AppB.1:p325-328"
+        pdf_pages: "341-344"
+        items:
+          - "Middle-thirds geometric construction (p.325-326)"
+          - "Fact B.1 Ternary base-3 characterization (digits 0 and 2 only, p.327)"
+          - "Fact B.2 Uncountability via base-3 to base-2 bijection (p.327)"
+          - "Fact B.3 Big vs small: uncountable yet length lim (2/3)^n = 0 (p.328)"
+          - "Fact B.4 Totally disconnected yet perfect, self-similar (p.328)"
+
+  steen-seebach-topology:
+    title: "Counterexamples in Topology (2nd ed., 1978)"
+    authors: ["Lynn Arthur Steen", "J. Arthur Seebach, Jr."]
+    year: 1978
+    file: "math-course-resources/books/CounterexamplesTopologySteen.pdf"
+    pdf_pages: 248
+    pagination_note: "1st ed. Preface (p.v) cites General Reference Chart as pp.176-179; in this 2nd ed. PDF, Part II Examples are book pp.41-158 (PDF pp.50-167), Special Reference Charts are book pp.185-193 (PDF pp.190-198), and General Reference Chart is book pp.194-203 (PDF pp.199-208), laid out across facing verso (T_0..Paracompact) and recto (Metacompact..Strongly Connected) pages."
+    metric_spaces_zoo:
+      description: "10 canonical metric/topological spaces across 7 key properties for ch08-exam-cheatsheet-and-counterexamples.md, verified visually from General Reference Chart (2nd ed. pp.194-201, PDF pp.199-206) and Part II text."
+      chart_pages_2nd_ed: "pp.194-201 (PDF pp.199-206)"
+      properties:
+        - key: "metrizable"
+          chart_col: "Recto Col 23 (Metrizable)"
+        - key: "topol_complete"
+          chart_col: "Recto Col 25 (Topol. Complete)"
+        - key: "compact"
+          chart_col: "Verso Col 16 (Compact)"
+        - key: "locally_compact"
+          chart_col: "Verso Col 23 (Locally Compact)"
+        - key: "connected"
+          chart_col: "Recto Col 6 (Connected)"
+        - key: "separable"
+          chart_col: "Verso Col 26 (Separable)"
+        - key: "second_countable"
+          chart_col: "Verso Col 27 (Second Countable)"
+      spaces:
+        - id: 2
+          name: "Countable Discrete Topology (e.g. N with discrete metric)"
+          ref: "steen-seebach-topology#Ex2:p41-42,Chart:p194-195"
+          metrizable: true
+          topol_complete: true
+          compact: false
+          locally_compact: true
+          connected: false
+          separable: true
+          second_countable: true
+          extra_verified: {totally_disconnected: true, first_countable: true, lindelof: true, countable: true}
+          pedagogical_role: "Closed, bounded (diam=1), complete, locally compact, separable, yet NOT compact"
+        - id: 3
+          name: "Uncountable Discrete Topology (e.g. R_disc with discrete metric)"
+          ref: "steen-seebach-topology#Ex3:p41-42,Chart:p194-195"
+          metrizable: true
+          topol_complete: true
+          compact: false
+          locally_compact: true
+          connected: false
+          separable: false
+          second_countable: false
+          extra_verified: {totally_disconnected: true, first_countable: true, lindelof: false, paracompact: true}
+          pedagogical_role: "Metric space that is first countable & locally compact yet NOT separable, NOT Lindelof, NOT second countable"
+        - id: 28
+          name: "Euclidean Topology on R (d(x,y) = |x-y|)"
+          ref: "steen-seebach-topology#Ex28:p56-57,Chart:p196-197"
+          metrizable: true
+          topol_complete: true
+          compact: false
+          locally_compact: true
+          connected: true
+          separable: true
+          second_countable: true
+          extra_verified: {totally_disconnected: false, sigma_compact: true, lindelof: true, second_category: true}
+          pedagogical_role: "Canonical complete, connected, locally compact, separable metric space (not compact)"
+        - id: 29
+          name: "The Cantor Set (P subset [0,1])"
+          ref: "steen-seebach-topology#Ex29:p57-58,Chart:p196-197"
+          metrizable: true
+          topol_complete: true
+          compact: true
+          locally_compact: true
+          connected: false
+          separable: true
+          second_countable: true
+          extra_verified: {totally_disconnected: true, totally_separated: true, zero_dimensional: true, scattered: false, card_c: true}
+          pedagogical_role: "Compact, complete, perfect, uncountable (|P|=c), yet totally disconnected & nowhere dense (homeomorphic to {0,2}^N)"
+        - id: 30
+          name: "The Rational Numbers (Q subset R)"
+          ref: "steen-seebach-topology#Ex30:p59-60,Chart:p196-197"
+          metrizable: true
+          topol_complete: false
+          compact: false
+          locally_compact: false
+          connected: false
+          separable: true
+          second_countable: true
+          extra_verified: {totally_disconnected: true, sigma_compact: true, second_category: false, countable: true}
+          pedagogical_role: "Separable second-countable metric space that is NOT topologically complete (first category) and NOT locally compact"
+        - id: 31
+          name: "The Irrational Numbers (R \\ Q subset R)"
+          ref: "steen-seebach-topology#Ex31:p59-60,Chart:p196-197"
+          metrizable: true
+          topol_complete: true
+          compact: false
+          locally_compact: false
+          connected: false
+          separable: true
+          second_countable: true
+          extra_verified: {totally_disconnected: true, sigma_compact: false, second_category: true, card_c: true}
+          pedagogical_role: "Topologically complete (G_delta in R, remetrized complete) despite being incomplete in |x-y|; NOT locally compact, NOT sigma-compact"
+        - id: 36
+          name: "Hilbert Space l^2 (homeomorphic to #37 Frechet Space R^omega)"
+          ref: "steen-seebach-topology#Ex36-37:p64-65,Chart:p196-197"
+          metrizable: true
+          topol_complete: true
+          compact: false
+          locally_compact: false
+          connected: true
+          separable: true
+          second_countable: true
+          extra_verified: {totally_disconnected: false, arc_connected: true, sigma_compact: false, second_category: true}
+          pedagogical_role: "Complete separable connected infinite-dim metric space whose closed balls are NOT compact (not locally compact, not sigma-compact)"
+        - id: 38
+          name: "Hilbert Cube I^omega = [0,1]^omega"
+          ref: "steen-seebach-topology#Ex38:p65,Chart:p196-197"
+          metrizable: true
+          topol_complete: true
+          compact: true
+          locally_compact: true
+          connected: true
+          separable: true
+          second_countable: true
+          extra_verified: {totally_disconnected: false, arc_connected: true, locally_arc_connected: true, card_c: true}
+          pedagogical_role: "Infinite-dimensional compact, connected, separable, complete metric space (universal space for compact metric spaces)"
+        - id: 51
+          name: "Right Half-Open Interval Topology (Sorgenfrey Line R_l)"
+          ref: "steen-seebach-topology#Ex51:p75,Chart:p196-197"
+          metrizable: false
+          topol_complete: false
+          compact: false
+          locally_compact: false
+          connected: false
+          separable: true
+          second_countable: false
+          extra_verified: {totally_disconnected: true, first_countable: true, lindelof: true, paracompact: true}
+          pedagogical_role: "Separable, first-countable, Lindelof, normal space that is NOT second countable and NOT metrizable (contrasts metric equivalence)"
+        - id: 108
+          name: "Continuous Functions C[0,1] (sup norm d_inf)"
+          ref: "steen-seebach-topology#Ex108:p128,Chart:p200-201"
+          metrizable: true
+          topol_complete: true
+          compact: false
+          locally_compact: false
+          connected: true
+          separable: true
+          second_countable: true
+          extra_verified: {totally_disconnected: false, arc_connected: true, locally_arc_connected: true, second_category: true}
+          pedagogical_role: "Rudin 2.16 function space: complete, separable, arc-connected, yet closed unit ball is NOT compact (not locally compact)"
+    additional_counterexamples:
+      - id: 1
+        name: "Finite Discrete Topology (|X| >= 2)"
+        ref: "steen-seebach-topology#Ex1:p41-42,Chart:p194-195"
+        summary: "Compact (1), topologically complete (1), locally compact (1), separable (1), second countable (1), metrizable (1), disconnected (0)"
+      - id: 37
+        name: "Frechet Space (R^omega with product metric)"
+        ref: "steen-seebach-topology#Ex37:p64-65"
+        summary: "Homeomorphic to #36 Hilbert Space l^2; complete separable metric space for countable infinite product R^omega"
+      - id: 109
+        name: "Box Product Topology on R^omega"
+        ref: "steen-seebach-topology#Ex109:p128-129,Chart:p200-201"
+        summary: "Strictly finer than Tychonoff product (#37); T_3.5, NOT metrizable (0), NOT first countable (0), NOT separable (0), NOT connected (0), NOT compact (0); bounded vs unbounded sequences form clopen separation"
+      - id: 116
+        name: "Topologist's Sine Curve"
+        ref: "steen-seebach-topology#Ex116:p137,Chart:p200-201"
+        summary: "Metrizable (1), connected (1), separable (1), second countable (1), NOT path connected (0), NOT locally connected (0), NOT compact (0)"
+      - id: 134
+        name: "Bounded Metrics d/(1+d), min(d,1), and Incomplete Metric on R"
+        ref: "steen-seebach-topology#Ex134:p151-152"
+        summary: "d/(1+d) on R is bounded yet NOT totally bounded; closure of B_1(0) under min(d,1) is [-1,1] != {x : d_bar(0,x)<=1} = R; tau(x,y) = |x/(1+|x|) - y/(1+|y|)| induces Euclidean topology on R yet is NOT complete"
+      - id: 139
+        name: "The Post Office Metric on R^2"
+        ref: "steen-seebach-topology#Ex139:p155,Chart:p202-203"
+        summary: "Metrizable (1), topol. complete (1), NOT separable (0), NOT second countable (0), NOT locally compact (0), totally disconnected (1), scattered (1)"
+      - id: 140
+        name: "The Radial Metric on R^2"
+        ref: "steen-seebach-topology#Ex140:p155-156,Chart:p202-203"
+        summary: "Metrizable (1), topol. complete (1), connected & arc connected (1), yet NOT separable (0), NOT second countable (0), NOT locally compact (0)"
+
+  su-real-analysis-lectures:
+    title: "Real Analysis Lecture Notes (Harvey Mudd College, Lectures 1–14)"
+    author: "Francis Su"
+    dir: "math-course-resources/rudin-companions/francis-su-lectures-01-to-14/"
+    lectures:
+      - num: 1
+        file: "1-construction-of-the-rational-numbers.md"
+        ref: "su-real-analysis-lectures#Lec01"
+        topics: ["Kronecker integers", "Foundations of sets & relations", "Equivalence classes constructing Q"]
+      - num: 2
+        file: "2-properties-of-q.md"
+        ref: "su-real-analysis-lectures#Lec02"
+        topics: ["Arithmetic and order on Q", "Order relations", "Q as an ordered field", "Gaps in Q"]
+      - num: 3
+        file: "3-construction-of-r.md"
+        ref: "su-real-analysis-lectures#Lec03"
+        topics: ["Why Q lacks completeness", "Constructing R via Dedekind cuts", "Field axioms A1-A5 and M1-M5 for cuts"]
+      - num: 4
+        file: "4-the-least-upper-bound-property.md"
+        ref: "su-real-analysis-lectures#Lec04"
+        topics: ["LUB property of Dedekind cuts", "Uniqueness of R", "Consequences of sup/inf, Archimedean & density"]
+      - num: 5
+        file: "5-complex-numbers.md"
+        ref: "su-real-analysis-lectures#Lec05"
+        topics: ["Extending R to C", "Geometry of C", "Cauchy-Schwarz inequality"]
+      - num: 6
+        file: "6-the-principle-of-induction.md"
+        ref: "su-real-analysis-lectures#Lec06"
+        topics: ["Induction & proof techniques"]
+      - num: 7
+        file: "7-countable-and-uncountable-sets.md"
+        ref: "su-real-analysis-lectures#Lec07"
+        topics: ["Countability of Z, Q", "Equipotence & number systems"]
+      - num: 8
+        file: "8-cantor-diagonalization-and-metric-spaces.md"
+        ref: "su-real-analysis-lectures#Lec08"
+        topics: ["Cantor diagonalization for R", "Power set theorem", "Metric spaces introduction"]
+      - num: 9
+        file: "9-limit-points.md"
+        ref: "su-real-analysis-lectures#Lec09"
+        topics: ["Neighborhoods & limit points", "Examples of limit points"]
+      - num: 10
+        file: "10-rel-between-open-and-closed-sets.md"
+        ref: "su-real-analysis-lectures#Lec10"
+        topics: ["Closure of a set", "Open/closed complement duality"]
+      - num: 11
+        file: "11-compact-sets.md"
+        ref: "su-real-analysis-lectures#Lec11"
+        topics: ["Open covers & compactness", "Intrinsic nature of compactness"]
+      - num: 12
+        file: "12-rel-between-compact-and-closed-sets.md"
+        ref: "su-real-analysis-lectures#Lec12"
+        topics: ["Closed subsets of compact sets", "Compactness results leading to Heine-Borel"]
+      - num: 13
+        file: "13-compactness-and-heine-borel-theorem.md"
+        ref: "su-real-analysis-lectures#Lec13"
+        topics: ["Heine-Borel theorem & k-cells", "Bolzano-Weierstrass & characterizations of compactness"]
+      - num: 14
+        file: "14-connected-sets-and-cantor-sets.md"
+        ref: "su-real-analysis-lectures#Lec14"
+        topics: ["Cantor set construction & properties", "Separated sets & connectedness"]
+
+  silvia-companion-1999:
+    title: "Companion Notes: A Working Excursion to Accompany Baby Rudin"
+    author: "Evelyn M. Silvia"
+    year: 1999
+    file: "math-course-resources/books/Companion_Notes꞉_A_Working_Excursion_to_Accompany_Baby_Rudin_1999.pdf"
+    crosswalk_ref: "_pipeline/silvia-rudin-crosswalk.yaml"
+    pagination_note: "PDF pages shifted by +8 relative to book pages; verify formulas visually (Cor 1.3.4 misses r=0)."
+    anchors:
+      ch1_reals:
+        ref: "silvia-companion-1999#Ch1:p1-48"
+        pdf_pages: "9-56"
+        items: ["Sec 1.1 F_2 & field axioms (p1-10)", "Sec 1.2 ordered field & LUB (p11-24)", "Sec 1.3.1-1.3.2 Archimedean & n-th roots (p27-32)", "Sec 1.4 complex field & Apollonius circle (p34-42)", "Sec 1.5 Problem Set A (p43-48)"]
+      ch2_countability:
+        ref: "silvia-companion-1999#Ch2:p49-72"
+        pdf_pages: "57-80"
+        items: ["Rudin Ch 2.1-2.14 finite, countable, uncountable sets; Problem Set B (13 items)"]
+      ch3_topology:
+        ref: "silvia-companion-1999#Ch3:p73-122"
+        pdf_pages: "81-130"
+        items: ["Sec 3.2 metric spaces, d_1/d_2/d_inf, S^1 arc metric (p77-81)", "Sec 3.3 topology & quantifier-negation literacy (p82-117)", "Sec 3.3.3 closed subsets of compact (p101-102)", "Sec 3.3.4 bisection & Heine-Borel (p106-111)", "Sec 3.3.5 connectedness (p111-113)", "Sec 3.3.6 perfect sets (p114-115)", "Sec 3.4 Problem Set C (p118-122)"]
+
+  mattuck-analysis:
+    title: "Introduction to Analysis"
+    author: "Arthur Mattuck"
+    year: 1999
+    file: "math-course-resources/books/Introduction to Analysis (Arthur P. Mattuck) (z-library.sk, 1lib.sk, z-lib.sk).djvu"
+    djvu_pages: 481
+    pagination_note: "DjVu page = book page + 14 across main text (e.g. Preface p.xiii = DjVu p.14; Ch 6 p.78 = DjVu p.92; Sec 6.5 p.86 = DjVu p.100; Ch 25 p.364 = DjVu p.378; App A-B p.399-426 = DjVu p.413-440)."
+    anchors:
+      preface:
+        ref: "mattuck-analysis#Preface:pxiii-xiv"
+        djvu_pages: "14-15"
+        items: ["Replacing equalities with inequalities: certainty with uncertainty; point-set topology as pons asinorum of analysis"]
+      ch1_ch2_estimation:
+        ref: "mattuck-analysis#Ch1-2:p1-34"
+        djvu_pages: "15-48"
+        items: ["Sec 1.6 Completeness property via bounded monotone sequences (p10-16)", "Ch 2 Inequalities, estimations & triangle inequality K-epsilon intuition (p17-24)"]
+      ch6_completeness:
+        ref: "mattuck-analysis#Ch6:p78-93"
+        djvu_pages: "92-107"
+        items:
+          - "Sec 6.1 Nested Interval Theorem 6.1 (p78-80)"
+          - "Sec 6.2-6.3 Cluster points & Bolzano-Weierstrass via bisection (p80-83)"
+          - "Sec 6.5 Completeness property for sets (p86-90): sup(0,1) 'like an exiled monarch, it rules from without'; empty set warning ('if a set is non-empty and bounded above'); bisection proof of LUB Thm 6.5A"
+      ch24_ch25_topology:
+        ref: "mattuck-analysis#Ch24-25:p347-374"
+        djvu_pages: "361-388"
+        items:
+          - "Sec 24.1 Equivalence of Euclidean & box/max norms in R^2 (p347-349)"
+          - "Sec 25.1-25.3 Closed sets, sequential compactness in R^k (Thm 25.2), open sets & open-closed duality in R^2 (p364-370)"
+      app_ab_logic:
+        ref: "mattuck-analysis#AppA-B:p399-426"
+        djvu_pages: "413-440"
+        items: ["App A Contraposition, indirect proof & counterexamples (p403-411)", "App B Quantifiers and negation (p418-426)"]
+
+slug_anchor_map:
+  ch06-order-choice-and-countability:
+    ch06-order-choice-and-countability-handout:
+      - "tao-analysis1-2023#Ch8:p159-182"
+      - "cummings-real-analysis#Ch2:p39-56"
+      - "su-real-analysis-lectures#Lec07-08"
+      - "silvia-companion-1999#Ch2:p49-72"
+    partial-and-total-orders:
+      - "tao-analysis1-2023#Sec8.5:p176-178"
+    bounds-supremum-and-well-ordered-sets:
+      - "tao-analysis1-2023#Sec8.5:p178-181"
+      - "cummings-real-analysis#Sec1.8:p32"
+    axiom-of-choice:
+      - "tao-analysis1-2023#Sec8.4:p173-176"
+      - "tao-analysis1-2023#Sec8.5:p180-181"
+    equipotence-and-dominance:
+      - "cummings-real-analysis#Sec2.1:p39-43"
+      - "su-real-analysis-lectures#Lec07"
+      - "silvia-companion-1999#Ch2:p49-72"
+    countable-sets-and-infinite-subsets:
+      - "tao-analysis1-2023#Sec8.1:p159-163"
+      - "cummings-real-analysis#Sec2.2:p44-47"
+      - "su-real-analysis-lectures#Lec07"
+    countable-union-and-countability-of-q:
+      - "tao-analysis1-2023#Sec8.1:p163-165"
+      - "cummings-real-analysis#Sec2.2:p47-49"
+      - "su-real-analysis-lectures#Lec07-08"
+    theorem-cantor-power-set:
+      - "tao-analysis1-2023#Sec8.3:p171-172"
+      - "cummings-real-analysis#Sec2.3:p51-53"
+      - "su-real-analysis-lectures#Lec08"
+    proof-cantor-power-set:
+      - "tao-analysis1-2023#Sec8.3:p171-172"
+      - "cummings-real-analysis#Sec2.3:p52-53"
+      - "su-real-analysis-lectures#Lec08"
+    pitfall-countability-and-choice-misconceptions:
+      - "tao-analysis1-2023#Sec8.3-8.4:p171-176"
+      - "alcock-think-analysis#Sec2.10:p27-30"
+
+  ch07-real-and-euclidean-spaces:
+    ch07-real-and-euclidean-spaces-handout:
+      - "tao-analysis1-2023#Sec1.1-1.2:p1-10"
+      - "tao-analysis1-2023#Ch5:p81-108"
+      - "alcock-think-analysis#Sec3.5:p39-44"
+      - "se-training-guide#p1"
+      - "alcock-think-analysis#Ch10:p202-216"
+      - "cummings-real-analysis#Ch1:p1-38"
+      - "silvia-companion-1999#Ch1:p1-48"
+    theorem-irrationality-of-sqrt2:
+      - "alcock-think-analysis#Sec10.3:p207-209"
+      - "cummings-real-analysis#Sec1.6:p20-21"
+      - "silvia-companion-1999#Sec1.1:p1-10"
+    proof-irrationality-of-sqrt2:
+      - "alcock-think-analysis#Sec10.3:p207-209"
+      - "alcock-think-analysis#Sec3.5:p39-44"
+      - "se-training-guide#p1"
+    field-axioms-and-arithmetic-props:
+      - "alcock-think-analysis#Sec10.4:p209-211"
+      - "cummings-real-analysis#Sec1.4:p10-13"
+      - "su-real-analysis-lectures#Lec01-02"
+      - "silvia-companion-1999#Sec1.1:p1-10"
+    ordered-field-and-order-props:
+      - "tao-analysis1-2023#Sec5.4:p95-98"
+      - "alcock-think-analysis#Sec10.4:p209-211"
+      - "cummings-real-analysis#Sec1.5:p14-19"
+      - "su-real-analysis-lectures#Lec02"
+      - "silvia-companion-1999#Sec1.2:p11-15"
+    ordered-set-and-least-upper-bound-property:
+      - "tao-analysis1-2023#Sec5.5:p100-104"
+      - "alcock-think-analysis#Sec10.5:p212-215"
+      - "cummings-real-analysis#Sec1.6-1.7:p20-28"
+      - "su-real-analysis-lectures#Lec04"
+      - "silvia-companion-1999#Sec1.2.1-1.2.2:p15-24"
+    theorem-lub-implies-glb:
+      - "tao-analysis1-2023#Sec5.5:p103"
+      - "cummings-real-analysis#Sec1.7:p24-27"
+      - "su-real-analysis-lectures#Lec04"
+    pitfall-supremum-vs-maximum:
+      - "alcock-think-analysis#Sec10.5:p212-213"
+      - "alcock-think-analysis#Sec2.10:p27-30"
+      - "tao-analysis1-2023#Sec5.5:p100-101"
+      - "cummings-real-analysis#Sec1.7:p24-27"
+    real-field-existence-theorem:
+      - "tao-analysis1-2023#Sec5.1-5.5:p82-104"
+      - "cummings-real-analysis#Sec1.6:p22"
+      - "cummings-real-analysis#AppA:p317-324"
+      - "su-real-analysis-lectures#Lec03-04"
+    dedekind-cuts-construction-of-r:
+      - "cummings-real-analysis#AppA.5:p323-324"
+      - "su-real-analysis-lectures#Lec03-04"
+      - "tao-analysis1-2023#Sec5.1-5.3:p82-95"
+    archimedean-property-and-density-of-q:
+      - "tao-analysis1-2023#Sec5.4:p98-99"
+      - "cummings-real-analysis#Sec1.8:p28-33"
+      - "alcock-think-analysis#Sec3.5:p42"
+      - "su-real-analysis-lectures#Lec04"
+      - "silvia-companion-1999#Sec1.3.1:p27-29"
+    theorem-existence-of-nth-roots:
+      - "tao-analysis1-2023#Sec5.6:p104-108"
+      - "cummings-real-analysis#Sec1.7:p25"
+      - "silvia-companion-1999#Sec1.3.2:p29-32"
+    proof-existence-of-nth-roots:
+      - "tao-analysis1-2023#Sec5.6:p104-108"
+      - "silvia-companion-1999#Sec1.3.2:p29-32"
+    decimals-and-extended-real-system:
+      - "tao-analysis1-2023#Sec6.2:p115-118"
+      - "tao-analysis1-2023#Sec5.2:p87-88"
+      - "tao-analysis1-2023#AppB:p287-293"
+      - "alcock-think-analysis#Sec10.2:p203-207"
+      - "cummings-real-analysis#Sec1.2:p1-6"
+    complex-field-and-modulus:
+      - "alcock-think-analysis#Sec10.6:p215-216"
+      - "su-real-analysis-lectures#Lec05"
+      - "silvia-companion-1999#Sec1.4:p34-42"
+    euclidean-space-inner-product-and-norm:
+      - "su-real-analysis-lectures#Lec05"
+      - "silvia-companion-1999#Ch1:p1-48"
+    theorem-cauchy-schwarz-and-triangle-inequality:
+      - "cummings-real-analysis#Sec1.5:p16-18"
+      - "su-real-analysis-lectures#Lec05"
+    proof-cauchy-schwarz-and-triangle-inequality:
+      - "su-real-analysis-lectures#Lec05"
+    theorem-complex-schwarz-inequality:
+      - "su-real-analysis-lectures#Lec05"
+      - "silvia-companion-1999#Sec1.4:p34-42"
+    proof-complex-schwarz-inequality:
+      - "su-real-analysis-lectures#Lec05"
+    ch07-rudin-ch1-exercises-hub:
+      - "silvia-companion-1999#Sec1.5:p43-48"
+      - "alcock-think-analysis#Symbols:pxiii-xiv"
+
+  ch08-rudin-basic-topology:
+    ch08-rudin-basic-topology-handout:
+      - "cummings-real-analysis#Ch5:p137-154"
+      - "tao-analysis1-2023#Sec9.1:p183-189"
+      - "alcock-think-analysis#Sec2.9-2.10:p24-30"
+      - "alcock-think-analysis#Sec3.5:p39-44"
+      - "se-training-guide#p1"
+      - "su-real-analysis-lectures#Lec08-14"
+      - "silvia-companion-1999#Ch3:p73-122"
+    rudin-countability-bridge:
+      - "tao-analysis1-2023#Sec8.1,8.3:p159-173"
+      - "cummings-real-analysis#Ch2:p39-56"
+      - "su-real-analysis-lectures#Lec07-08"
+      - "silvia-companion-1999#Ch2:p49-72"
+    metric-spaces-and-standard-examples:
+      - "steen-seebach-topology#Ex1-3,28-31,36-38,108,134,139-140"
+      - "su-real-analysis-lectures#Lec08"
+      - "silvia-companion-1999#Sec3.2:p77-81"
+    lp-unit-balls-visual-lab:
+      - "alcock-think-analysis#Sec2.9:p24-27"
+      - "silvia-companion-1999#Remark3.2.3:p78"
+    neighborhoods-limit-points-and-open-closed-sets:
+      - "cummings-real-analysis#Sec5.1-5.2:p137-144"
+      - "tao-analysis1-2023#Sec9.1:p183-188"
+      - "su-real-analysis-lectures#Lec09-10"
+      - "silvia-companion-1999#Sec3.3:p82-87"
+    neighborhoods-open-and-infinite-limit-points:
+      - "su-real-analysis-lectures#Lec09"
+      - "silvia-companion-1999#Sec3.3:p82-87"
+    open-closed-duality-and-arbitrary-unions:
+      - "cummings-real-analysis#Sec5.1-5.2:p139-144"
+      - "su-real-analysis-lectures#Lec10"
+    closure-of-a-set-and-supremum-membership:
+      - "tao-analysis1-2023#Sec9.1:p185-187"
+      - "su-real-analysis-lectures#Lec10"
+    relative-openness-in-subspaces:
+      - "steen-seebach-topology#Ex30:p59-60"
+      - "silvia-companion-1999#Ch3:p88-93"
+    pitfall-open-closed-and-ball-closure:
+      - "steen-seebach-topology#Ex1-3:p41-42"
+      - "steen-seebach-topology#Ex134:p151-152"
+      - "alcock-think-analysis#Sec2.10:p27-30"
+    open-covers-and-compact-sets:
+      - "cummings-real-analysis#Sec5.3-5.4:p145-147"
+      - "su-real-analysis-lectures#Lec11"
+    compactness-mental-model:
+      - "cummings-real-analysis#Sec5.4:p146"
+      - "su-real-analysis-lectures#Lec11"
+    intrinsic-nature-of-compactness:
+      - "su-real-analysis-lectures#Lec11"
+    theorem-compact-sets-are-closed:
+      - "cummings-real-analysis#Sec5.4:p147-148"
+      - "su-real-analysis-lectures#Lec12"
+    proof-compact-sets-are-closed:
+      - "cummings-real-analysis#Sec5.4:p147-148"
+      - "su-real-analysis-lectures#Lec12"
+    closed-subsets-of-compact-sets:
+      - "su-real-analysis-lectures#Lec12"
+      - "silvia-companion-1999#Sec3.3.3:p101-102"
+    cantor-intersection-theorem-compact:
+      - "steen-seebach-topology#Ex135:p152"
+      - "su-real-analysis-lectures#Lec12"
+    infinite-subsets-of-compact-sets:
+      - "steen-seebach-topology#Ex2-3:p41-42"
+      - "su-real-analysis-lectures#Lec12"
+    nested-intervals-and-k-cells:
+      - "su-real-analysis-lectures#Lec13"
+    theorem-k-cells-are-compact:
+      - "su-real-analysis-lectures#Lec13"
+    proof-k-cells-are-compact:
+      - "su-real-analysis-lectures#Lec13"
+      - "silvia-companion-1999#Sec3.3.4:p106-109"
+    open-cover-and-bisection-visual-lab:
+      - "alcock-think-analysis#Sec2.9:p24-27"
+      - "silvia-companion-1999#Thm3.3.50:p106-109"
+    theorem-heine-borel:
+      - "cummings-real-analysis#Sec5.4:p147-150"
+      - "tao-analysis1-2023#Sec9.1:p188-189"
+      - "su-real-analysis-lectures#Lec13"
+      - "silvia-companion-1999#Sec3.3.4:p109-111"
+    proof-heine-borel:
+      - "cummings-real-analysis#Sec5.4:p147-150"
+      - "su-real-analysis-lectures#Lec13"
+      - "silvia-companion-1999#Sec3.3.4:p109-111"
+    theorem-weierstrass-bolzano:
+      - "cummings-real-analysis#Sec5.4:p150"
+      - "su-real-analysis-lectures#Lec13"
+    pitfall-closed-bounded-not-compact:
+      - "steen-seebach-topology#Ex2-3:p41-42"
+      - "steen-seebach-topology#Ex30:p59-60"
+      - "steen-seebach-topology#Ex36-37:p64-65"
+      - "steen-seebach-topology#Ex108:p128"
+      - "steen-seebach-topology#Ex134:p151-152"
+    theorem-uncountability-of-perfect-sets:
+      - "su-real-analysis-lectures#Lec14"
+      - "silvia-companion-1999#Sec3.3.6:p114-115"
+    proof-uncountability-of-perfect-sets:
+      - "su-real-analysis-lectures#Lec14"
+      - "silvia-companion-1999#Sec3.3.6:p114-115"
+    cantor-set-construction-and-properties:
+      - "steen-seebach-topology#Ex29:p57-58"
+      - "cummings-real-analysis#AppB.1:p325-328"
+      - "su-real-analysis-lectures#Lec14"
+    cantor-set-ternary-visual-lab:
+      - "cummings-real-analysis#AppB.1:p327-328"
+      - "steen-seebach-topology#Ex29:p57-58"
+    separated-sets-and-connectedness:
+      - "su-real-analysis-lectures#Lec14"
+      - "steen-seebach-topology#Ex116:p137"
+    theorem-connected-subsets-of-r:
+      - "su-real-analysis-lectures#Lec14"
+      - "silvia-companion-1999#Sec3.3.5:p111-113"
+    proof-connected-subsets-of-r:
+      - "su-real-analysis-lectures#Lec14"
+      - "silvia-companion-1999#Sec3.3.5:p111-113"
+    ch08-exam-cheatsheet-and-counterexamples:
+      - "steen-seebach-topology#Chart:p194-203"
+      - "steen-seebach-topology#Ex2,3,28,29,30,31,36,38,51,108"
+      - "steen-seebach-topology#Ex1,37,109,116,134,139,140"
+      - "alcock-think-analysis#Sec2.10:p27-30"
+      - "silvia-companion-1999#Ch3:p82-117"
+    ch08-mock-midterm-exam:
+      - "alcock-think-analysis#Sec2.10:p27-30"
+      - "silvia-companion-1999#Ch3:p82-117"
+    ch08-rudin-ch2-exercises-hub:
+      - "silvia-companion-1999#Sec3.4:p118-122"

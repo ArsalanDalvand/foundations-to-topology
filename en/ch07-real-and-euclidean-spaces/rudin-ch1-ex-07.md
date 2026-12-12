@@ -76,6 +76,10 @@ This exercise constructs $\log_b(y)$ as the inverse of the real exponential $x \
 
 :::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Because $b^{1/n}$ shrinks arbitrarily close to $1$, strict monotonicity lets you nudge $w$ by $\pm 1/n$ to preserve $b^w < y$ or $b^w > y$, trapping $x = \sup\{w \mid b^w < y\}$ at $b^x = y$.
+:::
+
 ::::proof[Seven-Step Proof of Existence and Uniqueness of log_b(y)]
 
 :::step[Step 1: Part (a) — Lower Bound for b^n - 1]{uses="H1" cites="ordered-field-and-order-props"}
@@ -153,7 +157,7 @@ Suppose $x_1, x_2 \in \mathbb{R}$ satisfy $b^{x_1} = y$ and $b^{x_2} = y$. If $x
 
 :::pitfall[Common Pitfalls & Edge Cases]
 1. **Taking $\sup A$ without proving $A \neq \emptyset$ and $A$ is bounded above:** Both conditions of [[real-field-existence-theorem]] must be verified explicitly. Note that the hypothesis $y > 0$ is precisely what ensures $A \neq \emptyset$: if $y \le 0$, then $b^w > 0 \ge y$ for all $w \in \mathbb{R}$, so $A = \emptyset$ and no logarithm exists.
-2. **Assuming $b^x$ is strictly increasing without proof:** Strict monotonicity of $z \mapsto b^z$ on all of $\mathbb{R}$ (not just on $\mathbb{Q}$) is needed both to show $n_1$ bounds $A$ above, to deduce $w < x - 1/n$ from $b^w < b^{x - 1/n}$ in part (f), and to prove uniqueness in part (g).
+2. **Assuming $b^x$ is strictly increasing without proof:** Strict monotonicity of $z \mapsto b^z$ on all of $\mathbb{R}$ (not only on $\mathbb{Q}$) is essential here. It is used to show $n_1$ bounds $A$ above, to deduce $w < x - 1/n$ in part (f), and to prove uniqueness in part (g).
 3. **Forgetting $n \ge 1$ or $t > 1$ in part (c):** If $t \le 1$, the expression $(b - 1)/(t - 1)$ is either undefined ($t = 1$) or negative ($t < 1$), and $b^{1/n} > 1 \ge t$ fails for every $n \in \mathbb{N}$.
 :::
 

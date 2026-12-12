@@ -68,10 +68,14 @@ Expand $|\mathbf{w} + \mathbf{u}|^2 = r^2$ and $|\mathbf{w} - \mathbf{u}|^2 = r^
 :::hint[Hint 3: Proof Skeleton]{#tier-3 tier=3 foldable}
 1. Establish the equivalence $|\mathbf{z}-\mathbf{x}| = |\mathbf{z}-\mathbf{y}| = r \iff \mathbf{w}\cdot\mathbf{u} = 0$ and $|\mathbf{w}|^2 = r^2 - d^2/4$ for every $k \ge 1$.
 2. Resolve (c) ($r^2 - d^2/4 < 0$) and (b) ($r^2 - d^2/4 = 0 \implies \mathbf{w} = \mathbf{0}$) uniformly for all $k \ge 1$.
-3. For (a) ($2r > d$), build a $1$-parameter family of distinct solutions when $k \ge 3$ using two linearly independent vectors orthogonal to $\mathbf{u}$; then solve $\mathbf{w}\cdot\mathbf{u} = 0$ explicitly in $k = 2$ (two points) and $k = 1$ (zero points).
+3. For (a) ($2r > d$) when $k \ge 3$, build a $1$-parameter family of distinct solutions from two linearly independent vectors orthogonal to $\mathbf{u}$. Then solve $\mathbf{w}\cdot\mathbf{u} = 0$ explicitly for $k = 2$ (two points) and $k = 1$ (zero points).
 :::
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
+
+:::tip[Key Insight]
+Center coordinates at the midpoint $\mathbf{m} = \frac{1}{2}(\mathbf{x} + \mathbf{y})$; adding and subtracting $|\mathbf{w} \pm \mathbf{u}|^2 = r^2$ turns the two sphere equations into $\mathbf{w} \cdot \mathbf{u} = 0$ and $|\mathbf{w}|^2 = r^2 - d^2/4$.
+:::
 
 :::::proof[Complete Analysis Across Dimensions k >= 3, k = 2, and k = 1]{#proof-equidistant}
 
@@ -133,13 +137,16 @@ $$
 \mathbf{z}_t = \mathbf{m} + \mathbf{w}_t.
 $$
 
-Then $\mathbf{w}_t \cdot \mathbf{u} = 0$ and $|\mathbf{w}_t| = \rho$, so $|\mathbf{z}_t - \mathbf{x}| = |\mathbf{z}_t - \mathbf{y}| = r$ by Step 1. Finally, the $p$-th and $q$-th coordinates of $\mathbf{w}_t$ are $w_{t,p} = \rho u_m / |\mathbf{v}_t| \ne 0$ and $w_{t,q} = \rho t u_m / |\mathbf{v}_t|$, so $w_{t,q} / w_{t,p} = t$. Hence $\mathbf{z}_t = \mathbf{z}_s \implies \mathbf{w}_t = \mathbf{w}_s \implies t = s$. Because $\mathbb{R}$ is infinite, there are infinitely many distinct solutions $\mathbf{z}_t \in \mathbb{R}^k$.
+Then $\mathbf{w}_t \cdot \mathbf{u} = 0$ and $|\mathbf{w}_t| = \rho$, so $|\mathbf{z}_t - \mathbf{x}| = |\mathbf{z}_t - \mathbf{y}| = r$ by Step 1.
+
+Finally, the $p$-th and $q$-th coordinates of $\mathbf{w}_t$ are $w_{t,p} = \rho u_m / |\mathbf{v}_t| \ne 0$ and $w_{t,q} = \rho t u_m / |\mathbf{v}_t|$, so $w_{t,q} / w_{t,p} = t$. Hence $\mathbf{z}_t = \mathbf{z}_s \implies \mathbf{w}_t = \mathbf{w}_s \implies t = s$. Because $\mathbb{R}$ is infinite, there are infinitely many distinct solutions $\mathbf{z}_t \in \mathbb{R}^k$.
 ::::
 
 ::::step[Step 4: Modifications for k = 2 and k = 1]{#step-4 uses="step-1,step-2" cites="field-axioms-and-arithmetic-props,theorem-existence-of-nth-roots"}
 Parts (b) and (c) require **no modification** for $k = 2$ or $k = 1$ (by Step 2). Only part (a) ($2r > d$, where $\rho = \sqrt{r^2 - d^2/4} > 0$) changes:
 
-* **Case $k = 2$ (Exactly two solutions):** Write $\mathbf{u} = (u_1, u_2) \ne (0,0)$ and $\mathbf{w} = (w_1, w_2)$. Every solution to $u_1 w_1 + u_2 w_2 = 0$ has the form $\mathbf{w} = s(-u_2, u_1)$ for a unique $s \in \mathbb{R}$ (explicitly, $s = w_2/u_1$ if $u_1 \ne 0$, or $s = -w_1/u_2$ if $u_1 = 0$ and $u_2 \ne 0$). Since $|(-u_2, u_1)| = |\mathbf{u}| = d/2$, the condition $|\mathbf{w}|^2 = \rho^2$ becomes $s^2 (d^2/4) = \rho^2$, yielding $s = \pm \frac{2\rho}{d} = \pm \frac{\sqrt{4r^2 - d^2}}{d}$. Since $\rho > 0$, these two values of $s$ are distinct, giving **exactly two** points $\mathbf{z}_\pm = \mathbf{m} \pm \frac{\sqrt{4r^2 - d^2}}{d}(-u_2, u_1)$.
+* **Case $k = 2$ (Exactly two solutions):** Write $\mathbf{u} = (u_1, u_2) \ne (0,0)$ and $\mathbf{w} = (w_1, w_2)$. Every solution to $u_1 w_1 + u_2 w_2 = 0$ has the form $\mathbf{w} = s(-u_2, u_1)$ for a unique $s \in \mathbb{R}$ (explicitly, $s = w_2/u_1$ if $u_1 \ne 0$, or $s = -w_1/u_2$ if $u_1 = 0$ and $u_2 \ne 0$).
+  Since $|(-u_2, u_1)| = |\mathbf{u}| = d/2$, the condition $|\mathbf{w}|^2 = \rho^2$ becomes $s^2 (d^2/4) = \rho^2$, yielding $s = \pm \frac{2\rho}{d} = \pm \frac{\sqrt{4r^2 - d^2}}{d}$. Because $\rho > 0$, these two values of $s$ are distinct, giving **exactly two** points $\mathbf{z}_\pm = \mathbf{m} \pm \frac{\sqrt{4r^2 - d^2}}{d}(-u_2, u_1)$.
 * **Case $k = 1$ (No solution):** Here $\mathbf{u} = u_1 \in \mathbb{R}$ with $u_1 \ne 0$, and $\mathbf{w} = w_1 \in \mathbb{R}$. The condition $w_1 u_1 = 0$ forces $w_1 = 0$ (by Proposition 1.16(b)), which gives $|w_1|^2 = 0 \ne \rho^2 > 0$. Thus there is **no** such $z \in \mathbb{R}^1$ when $2r > d$.
 ::::
 
@@ -149,9 +156,11 @@ Parts (b) and (c) require **no modification** for $k = 2$ or $k = 1$ (by Step 2)
 
 :::pitfall[Common Pitfalls & Edge Cases]
 1. **Assuming $u_1 \ne 0$ in Step 3 without checking:** Writing $\mathbf{v}^{(1)} = (-u_2, u_1, 0, \dots, 0)$ fails if $u_1 = u_2 = 0$ (for example, $\mathbf{u} = (0, 0, 1)$ in $\mathbb{R}^3$). Choosing an index $m$ with $u_m \ne 0$ first avoids division by zero or degenerate zero vectors.
-2. **Omitting the $k = 1$ case $2r > d$:** In $\mathbb{R}^1$, two circles of radius $r$ around $x$ and $y$ degenerate to the two-point sets $\{x - r, x + r\}$ and $\{y - r, y + r\}$; these two-point sets intersect only when $x + r = y - r$ (or $y + r = x - r$), which forces $2r = |x - y| = d$! When $2r > d$, the two-point sets are disjoint.
+2. **Omitting the $k = 1$ case $2r > d$:** In $\mathbb{R}^1$, two circles of radius $r$ around $x$ and $y$ degenerate to $\{x - r, x + r\}$ and $\{y - r, y + r\}$. They intersect only when $x + r = y - r$ or $y + r = x - r$, forcing $2r = |x - y| = d$; when $2r > d$, they are disjoint.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-Geometrically, the locus $\{ \mathbf{z} \in \mathbb{R}^k : |\mathbf{z} - \mathbf{x}| = |\mathbf{z} - \mathbf{y}| = r \}$ is the intersection of the $(k-1)$-sphere of radius $\rho = \sqrt{r^2 - d^2/4}$ centered at $\mathbf{m}$ inside the bisecting hyperplane $\mathbf{w} \cdot \mathbf{u} = 0$, which is a $(k-2)$-dimensional sphere $S^{k-2}$ of radius $\rho$! When $k \ge 3$, $k - 2 \ge 1$, so $S^{k-2}$ is an infinite circle or higher sphere; when $k = 2$, $S^0$ consists of $2$ points; and when $k = 1$, the bisecting hyperplane $\mathbf{w} \cdot \mathbf{u} = 0$ is the single point $\{\mathbf{m}\}$, which lies at distance $d/2 \ne r$ from $\mathbf{x}$ and $\mathbf{y}$ whenever $2r > d$.
+Geometrically, the locus $\{ \mathbf{z} \in \mathbb{R}^k : |\mathbf{z} - \mathbf{x}| = |\mathbf{z} - \mathbf{y}| = r \}$ is the $(k-1)$-sphere of radius $\rho = \sqrt{r^2 - d^2/4}$ centered at $\mathbf{m}$ intersected with the bisecting hyperplane $\mathbf{w} \cdot \mathbf{u} = 0$. This intersection is a $(k-2)$-dimensional sphere $S^{k-2}$ of radius $\rho$.
+
+When $k \ge 3$, $k - 2 \ge 1$, so $S^{k-2}$ is an infinite circle or higher sphere. When $k = 2$, $S^0$ consists of $2$ points; when $k = 1$, the hyperplane $\mathbf{w} \cdot \mathbf{u} = 0$ is the single point $\{\mathbf{m}\}$, at distance $d/2 \ne r$ from $\mathbf{x}$ and $\mathbf{y}$.
 :::

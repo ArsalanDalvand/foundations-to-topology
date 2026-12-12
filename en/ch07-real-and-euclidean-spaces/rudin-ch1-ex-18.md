@@ -65,6 +65,10 @@ Split into cases so $\mathbf{y} \ne \mathbf{0}$ is guaranteed: handle $\mathbf{x
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Swapping the first two coordinates with a sign flip gives $(-x_2, x_1, 0, \dots, 0) \perp \mathbf{x}$, and handling $x_1 = x_2 = 0$ with $\mathbf{e}_1 = (1, 0, \dots, 0)$ guarantees $\mathbf{y} \neq \mathbf{0}$.
+:::
+
 :::::proof[Construction for k >= 2 and Counterexample Analysis for k = 1]{#proof-ortho}
 
 ::::step[Step 1: Case k >= 2 and x = 0]{#step-1 cites="euclidean-space-inner-product-and-norm"}
@@ -122,5 +126,7 @@ In every case for $k \ge 2$, there exists $\mathbf{y} \in \mathbb{R}^k$ with $\m
 :::
 
 :::remark[Big-Picture Insight & Connections]
-In linear algebra terms, the orthogonal complement $\mathbf{x}^\perp = \{\mathbf{y} \in \mathbb{R}^k : \mathbf{x} \cdot \mathbf{y} = 0\}$ is the kernel of the linear functional $\mathbf{y} \mapsto \mathbf{x} \cdot \mathbf{y}$. By rank–nullity, $\dim(\mathbf{x}^\perp) = k$ if $\mathbf{x} = \mathbf{0}$ and $\dim(\mathbf{x}^\perp) = k - 1$ if $\mathbf{x} \ne \mathbf{0}$. Thus $\dim(\mathbf{x}^\perp) \ge k - 1 \ge 1$ whenever $k \ge 2$, guaranteeing nonzero vectors in $\mathbf{x}^\perp$, whereas for $k = 1$ and $x \ne 0$, $\dim(\mathbf{x}^\perp) = 0$ forces $\mathbf{x}^\perp = \{0\}$. This exact fact powers the construction of infinitely many solutions in [[rudin-ch1-ex-16|Exercise 1.16]] when $k \ge 3$ ($\dim(\mathbf{u}^\perp) = k - 1 \ge 2$).
+In linear algebra terms, the orthogonal complement $\mathbf{x}^\perp = \{\mathbf{y} \in \mathbb{R}^k : \mathbf{x} \cdot \mathbf{y} = 0\}$ is the kernel of the linear functional $\mathbf{y} \mapsto \mathbf{x} \cdot \mathbf{y}$. By rank–nullity, $\dim(\mathbf{x}^\perp) = k$ if $\mathbf{x} = \mathbf{0}$ and $\dim(\mathbf{x}^\perp) = k - 1$ if $\mathbf{x} \ne \mathbf{0}$.
+
+Thus $\dim(\mathbf{x}^\perp) \ge k - 1 \ge 1$ whenever $k \ge 2$, guaranteeing nonzero vectors in $\mathbf{x}^\perp$, whereas for $k = 1$ and $x \ne 0$, $\dim(\mathbf{x}^\perp) = 0$ forces $\mathbf{x}^\perp = \{0\}$. This exact fact powers the construction of infinitely many solutions in [[rudin-ch1-ex-16|Exercise 1.16]] when $k \ge 3$ ($\dim(\mathbf{u}^\perp) = k - 1 \ge 2$).
 :::

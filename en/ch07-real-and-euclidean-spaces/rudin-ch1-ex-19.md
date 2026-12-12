@@ -77,6 +77,10 @@ $$
 r = \frac{2}{3}|\mathbf{b} - \mathbf{a}| \quad (3r = 2|\mathbf{b} - \mathbf{a}|).
 $$
 
+:::tip[Key Insight]
+Squaring $|\mathbf{x} - \mathbf{a}| = 2|\mathbf{x} - \mathbf{b}|$ and dividing by $4 - 1 = 3$ reduces the distance-ratio equation to a quadratic form where completing the square directly reveals center $\mathbf{c}$ and radius $r$.
+:::
+
 :::::proof[Derivation by Completing the Square in R^k]{#proof-apollonius}
 
 ::::step[Step 1: Square Both Sides and Collect Terms]{#step-1 cites="euclidean-space-inner-product-and-norm,ordered-field-and-order-props"}
@@ -149,7 +153,8 @@ $$
 
 ::::step[Step 3: Nondegenerate Case (a != b) vs. Degenerate Case (a = b)]{#step-3 uses="step-2" cites="theorem-cauchy-schwarz-and-triangle-inequality"}
 * **Nondegenerate case ($\mathbf{a} \ne \mathbf{b}$):** Then $|\mathbf{b} - \mathbf{a}| > 0$, so $r = \frac{2}{3}|\mathbf{b} - \mathbf{a}| > 0$, fulfilling every requirement of the problem with $3\mathbf{c} = 4\mathbf{b} - \mathbf{a}$ and $3r = 2|\mathbf{b} - \mathbf{a}|$.
-* **Degenerate case ($\mathbf{a} = \mathbf{b}$):** The equation becomes $|\mathbf{x} - \mathbf{a}| = 2|\mathbf{x} - \mathbf{a}|$, which holds if and only if $|\mathbf{x} - \mathbf{a}| = 0$, i.e., $\mathbf{x} = \mathbf{a}$. Here the formula gives $\mathbf{c} = \mathbf{a}$ and $r = 0$. No pair $(\mathbf{c}, r)$ with $r > 0$ can satisfy $|\mathbf{x} - \mathbf{c}| = r \iff \mathbf{x} = \mathbf{a}$ in $\mathbb{R}^k$ ($k \ge 1$), because any sphere of radius $r > 0$ contains at least the two distinct points $\mathbf{c} \pm r\mathbf{e}_1$. Thus $\mathbf{a} \ne \mathbf{b}$ is an implicit hypothesis for $r > 0$.
+* **Degenerate case ($\mathbf{a} = \mathbf{b}$):** The equation becomes $|\mathbf{x} - \mathbf{a}| = 2|\mathbf{x} - \mathbf{a}|$, which holds if and only if $|\mathbf{x} - \mathbf{a}| = 0$, i.e., $\mathbf{x} = \mathbf{a}$. Here the formula gives $\mathbf{c} = \mathbf{a}$ and $r = 0$.
+  No pair $(\mathbf{c}, r)$ with $r > 0$ can satisfy $|\mathbf{x} - \mathbf{c}| = r \iff \mathbf{x} = \mathbf{a}$ in $\mathbb{R}^k$ ($k \ge 1$), because any sphere of radius $r > 0$ contains two distinct points $\mathbf{c} \pm r\mathbf{e}_1$. Thus $\mathbf{a} \ne \mathbf{b}$ is an implicit hypothesis for $r > 0$.
 ::::
 
 :::::
@@ -158,9 +163,12 @@ $$
 
 :::pitfall[Common Pitfalls & Edge Cases]
 1. **Overlooking the implicit hypothesis $\mathbf{a} \ne \mathbf{b}$:** Rudin asks for $r > 0$, which fails when $\mathbf{a} = \mathbf{b}$ because the locus shrinks to the singleton $\{\mathbf{a}\}$ ($r = 0$). Always note $\mathbf{a} \ne \mathbf{b}$ explicitly.
-2. **Sign mistake in $\mathbf{c}$:** Notice $\mathbf{c} = \frac{4\mathbf{b} - \mathbf{a}}{3} = \mathbf{b} + \frac{1}{3}(\mathbf{b} - \mathbf{a})$ lies *beyond* $\mathbf{b}$ on the ray from $\mathbf{a}$ through $\mathbf{b}$—the sphere wraps around $\mathbf{b}$, not $\mathbf{a}$, because points on the locus are twice as far from $\mathbf{a}$ as from $\mathbf{b}$! As a quick sanity check, the two points $\mathbf{x}_1 = \mathbf{b} - \frac{1}{3}(\mathbf{b}-\mathbf{a})$ (between $\mathbf{a}$ and $\mathbf{b}$) and $\mathbf{x}_2 = \mathbf{b} + (\mathbf{b}-\mathbf{a})$ (beyond $\mathbf{b}$) both satisfy $|\mathbf{x}-\mathbf{a}| = 2|\mathbf{x}-\mathbf{b}|$, and their midpoint is $\mathbf{c} = \frac{1}{2}(\mathbf{x}_1 + \mathbf{x}_2) = \frac{4\mathbf{b}-\mathbf{a}}{3}$.
+2. **Sign mistake in $\mathbf{c}$:** Note that $\mathbf{c} = \frac{4\mathbf{b} - \mathbf{a}}{3} = \mathbf{b} + \frac{1}{3}(\mathbf{b} - \mathbf{a})$ lies *beyond* $\mathbf{b}$ on the ray from $\mathbf{a}$ through $\mathbf{b}$. The sphere wraps around $\mathbf{b}$, not $\mathbf{a}$, because points on the locus are twice as far from $\mathbf{a}$ as from $\mathbf{b}$.
+   As a quick check, both $\mathbf{x}_1 = \mathbf{b} - \frac{1}{3}(\mathbf{b}-\mathbf{a})$ and $\mathbf{x}_2 = \mathbf{b} + (\mathbf{b}-\mathbf{a})$ satisfy $|\mathbf{x}-\mathbf{a}| = 2|\mathbf{x}-\mathbf{b}|$, and their midpoint is $\mathbf{c} = \frac{1}{2}(\mathbf{x}_1 + \mathbf{x}_2) = \frac{4\mathbf{b}-\mathbf{a}}{3}$.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-In general, for any ratio $\kappa > 0$ with $\kappa \ne 1$, the Apollonius locus $\{\mathbf{x} \in \mathbb{R}^k : |\mathbf{x} - \mathbf{a}| = \kappa|\mathbf{x} - \mathbf{b}|\}$ ($\mathbf{a} \ne \mathbf{b}$) is a $(k-1)$-sphere with center $\mathbf{c} = \frac{\kappa^2\mathbf{b} - \mathbf{a}}{\kappa^2 - 1}$ and radius $r = \frac{\kappa}{|\kappa^2 - 1|}|\mathbf{b} - \mathbf{a}|$. In the limit $\kappa \to 1$, the sphere flattens into the perpendicular bisector hyperplane $(\mathbf{b} - \mathbf{a})\cdot\mathbf{x} = \frac{1}{2}(|\mathbf{b}|^2 - |\mathbf{a}|^2)$. In complex analysis ($k = 2$), this locus is the level set $|(z - a)/(z - b)| = \kappa$ of a Möbius transformation, illustrating why Möbius maps carry generalized circles to generalized circles.
+In general, for any ratio $\kappa > 0$ with $\kappa \ne 1$, the Apollonius locus $\{\mathbf{x} \in \mathbb{R}^k : |\mathbf{x} - \mathbf{a}| = \kappa|\mathbf{x} - \mathbf{b}|\}$ ($\mathbf{a} \ne \mathbf{b}$) is a $(k-1)$-sphere with center $\mathbf{c} = \frac{\kappa^2\mathbf{b} - \mathbf{a}}{\kappa^2 - 1}$ and radius $r = \frac{\kappa}{|\kappa^2 - 1|}|\mathbf{b} - \mathbf{a}|$. In the limit $\kappa \to 1$, the sphere flattens into the perpendicular bisector hyperplane $(\mathbf{b} - \mathbf{a})\cdot\mathbf{x} = \frac{1}{2}(|\mathbf{b}|^2 - |\mathbf{a}|^2)$.
+
+In complex analysis ($k = 2$), this locus is the level set $|(z - a)/(z - b)| = \kappa$ of a Möbius transformation, illustrating why Möbius maps carry generalized circles to generalized circles.
 :::

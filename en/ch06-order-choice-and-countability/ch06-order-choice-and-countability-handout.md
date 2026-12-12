@@ -107,6 +107,7 @@ Countability is the smallest level of infinity, closed under subsets, countable 
 
 * [[countable-sets-and-infinite-subsets]] — Halmos §23 & Rudin 2.4–2.8: aligning Rudin's and Halmos's countability terminology, the explicit bijection $\mathbb{N} \sim \mathbb{Z}$, and Rudin Theorem 2.8 (every infinite subset of a countable set is countable).
 * [[countable-union-and-countability-of-q]] — Halmos §23 & Rudin 2.9–2.13: diagonal enumeration showing countable unions of countable sets are countable, induction for $A^n$, and countability of $\mathbb{N} \times \mathbb{N}$ and $\mathbb{Q}$.
+* [[countability-and-hilbert-hotel-visual-lab]] — Interactive GeoGebra 2D lab illustrating Hilbert's Hotel bijections and Cantor's diagonal zigzag over $\mathbb{Q}^+$.
 * [[theorem-cantor-power-set]] — Halmos §23 & Rudin 2.14: Cantor's Theorem $X \prec \mathcal{P}(X)$ and the uncountability of binary sequences $\{0, 1\}^{\mathbb{N}}$.
 * [[proof-cantor-power-set]] — Halmos §23 & Rudin 2.14: Cantor's diagonal contradiction for $A = \{x \in X \mid x \notin f(x)\}$ alongside Rudin's digit-flipping proof for $\{0, 1\}^{\mathbb{N}}$.
 

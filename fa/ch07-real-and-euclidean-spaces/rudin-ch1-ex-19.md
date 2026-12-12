@@ -9,7 +9,7 @@ lang: "fa"
 translation_role: "translation"
 translation_status: "synced"
 source_lang: "en"
-source_hash: "sha256:d297bd5feb17"
+source_hash: "sha256:82a4f91f05ed"
 translators:
   - "process:ai-translator/2.0"
 title_fa: تمرین ۱.۱۹ رودین — کرهٔ آپولونیوس در فضای اقلیدسی R^k
@@ -81,6 +81,10 @@ $$
 \qquad
 r = \frac{2}{3}|\mathbf{b} - \mathbf{a}| \quad (3r = 2|\mathbf{b} - \mathbf{a}|).
 $$
+
+:::tip[جرقهٔ کلیدی]
+به توان دو رساندن $|\mathbf{x} - \mathbf{a}| = 2|\mathbf{x} - \mathbf{b}|$ و تقسیم بر $4 - 1 = 3$ معادلهٔ نسبت فاصله را به یک فرم درجهٔ دوم استاندارد تبدیل می‌کند که با تکمیل مربع، مرکز $\mathbf{c}$ و شعاع $r$ به‌دست می‌آیند.
+:::
 
 :::::proof[استخراج با تکمیل مربع در R^k]{#proof-apollonius}
 
@@ -154,7 +158,8 @@ $$
 
 ::::step[گام ۳: حالت غیرتبهگن (a != b) در برابر حالت تبهگن (a = b)]{#step-3 uses="step-2" cites="theorem-cauchy-schwarz-and-triangle-inequality"}
 * **حالت غیرتبهگن ($\mathbf{a} \ne \mathbf{b}$):** در این صورت $|\mathbf{b} - \mathbf{a}| > 0$ و پس $r = \frac{2}{3}|\mathbf{b} - \mathbf{a}| > 0$ است، که با $3\mathbf{c} = 4\mathbf{b} - \mathbf{a}$ و $3r = 2|\mathbf{b} - \mathbf{a}|$ تمام خواسته‌های تمرین را برآورده می‌سازد.
-* **حالت تبهگن ($\mathbf{a} = \mathbf{b}$):** معادله به $|\mathbf{x} - \mathbf{a}| = 2|\mathbf{x} - \mathbf{a}|$ تبدیل می‌شود که برقرار است اگر و تنها اگر $|\mathbf{x} - \mathbf{a}| = 0$، یعنی $\mathbf{x} = \mathbf{a}$. در اینجا فرمول بالا $\mathbf{c} = \mathbf{a}$ و $r = 0$ را می‌دهد. هیچ زوج $(\mathbf{c}, r)$ با $r > 0$ نمی‌تواند در $\mathbb{R}^k$ ($k \ge 1$) در شرط $|\mathbf{x} - \mathbf{c}| = r \iff \mathbf{x} = \mathbf{a}$ صدق کند، زیرا هر کره به شعاع $r > 0$ دست‌کم دو نقطهٔ متمایز $\mathbf{c} \pm r\mathbf{e}_1$ را در بر دارد. پس $\mathbf{a} \ne \mathbf{b}$ یک فرض ضمنی برای $r > 0$ است.
+* **حالت تبهگن ($\mathbf{a} = \mathbf{b}$):** معادله به $|\mathbf{x} - \mathbf{a}| = 2|\mathbf{x} - \mathbf{a}|$ تبدیل می‌شود که برقرار است اگر و تنها اگر $|\mathbf{x} - \mathbf{a}| = 0$، یعنی $\mathbf{x} = \mathbf{a}$. در اینجا فرمول بالا $\mathbf{c} = \mathbf{a}$ و $r = 0$ را می‌دهد.
+  هیچ زوج $(\mathbf{c}, r)$ با $r > 0$ نمی‌تواند در $\mathbb{R}^k$ ($k \ge 1$) شرط $|\mathbf{x} - \mathbf{c}| = r \iff \mathbf{x} = \mathbf{a}$ را برقرار کند، زیرا هر کره به شعاع $r > 0$ دو نقطهٔ متمایز $\mathbf{c} \pm r\mathbf{e}_1$ را در بر دارد. پس $\mathbf{a} \ne \mathbf{b}$ یک فرض ضمنی برای $r > 0$ است.
 ::::
 
 :::::
@@ -163,9 +168,12 @@ $$
 
 :::pitfall[خطاهای رایج و حالت‌های مرزی]
 1. **نادیده گرفتن فرض ضمنی $\mathbf{a} \ne \mathbf{b}$:** رودین شرط $r > 0$ را خواسته است، اما اگر $\mathbf{a} = \mathbf{b}$ باشد مکان هندسی به تک‌نقطهٔ $\{\mathbf{a}\}$ ($r = 0$) فروکاسته می‌شود. همواره شرط $\mathbf{a} \ne \mathbf{b}$ را صریحاً ذکر کنید.
-2. **اشتباه علامت در $\mathbf{c}$:** توجه کنید $\mathbf{c} = \frac{4\mathbf{b} - \mathbf{a}}{3} = \mathbf{b} + \frac{1}{3}(\mathbf{b} - \mathbf{a})$ روی نیم‌خط از $\mathbf{a}$ به سوی $\mathbf{b}$ *پس از* $\mathbf{b}$ قرار می‌گیرد؛ کره پیرامون $\mathbf{b}$ و نه $\mathbf{a}$ می‌چرخد، زیرا نقاط مکان هندسی دو برابر از $\mathbf{a}$ دورترند تا از $\mathbf{b}$. برای وارسی سریع، دو نقطهٔ $\mathbf{x}_1 = \mathbf{b} - \frac{1}{3}(\mathbf{b}-\mathbf{a})$ (بین $\mathbf{a}$ و $\mathbf{b}$) و $\mathbf{x}_2 = \mathbf{b} + (\mathbf{b}-\mathbf{a})$ (آن‌سوی $\mathbf{b}$) هر دو در $|\mathbf{x}-\mathbf{a}| = 2|\mathbf{x}-\mathbf{b}|$ صدق می‌کنند و نقطهٔ میانی‌شان همان $\mathbf{c} = \frac{1}{2}(\mathbf{x}_1 + \mathbf{x}_2) = \frac{4\mathbf{b}-\mathbf{a}}{3}$ است.
+2. **اشتباه علامت در $\mathbf{c}$:** توجه کنید $\mathbf{c} = \frac{4\mathbf{b} - \mathbf{a}}{3} = \mathbf{b} + \frac{1}{3}(\mathbf{b} - \mathbf{a})$ روی نیم‌خط از $\mathbf{a}$ به سوی $\mathbf{b}$ *پس از* $\mathbf{b}$ قرار می‌گیرد. کره پیرامون $\mathbf{b}$ و نه $\mathbf{a}$ می‌چرخد، زیرا نقاط مکان هندسی دو برابر از $\mathbf{a}$ دورترند تا از $\mathbf{b}$.
+   برای وارسی سریع، دو نقطهٔ $\mathbf{x}_1 = \mathbf{b} - \frac{1}{3}(\mathbf{b}-\mathbf{a})$ و $\mathbf{x}_2 = \mathbf{b} + (\mathbf{b}-\mathbf{a})$ هر دو در $|\mathbf{x}-\mathbf{a}| = 2|\mathbf{x}-\mathbf{b}|$ صدق می‌کنند و نقطهٔ میانی‌شان همان $\mathbf{c} = \frac{1}{2}(\mathbf{x}_1 + \mathbf{x}_2) = \frac{4\mathbf{b}-\mathbf{a}}{3}$ است.
 :::
 
 :::remark[نگرش کلان و پیوندها]
-در حالت کلی، برای هر نسبت $\kappa > 0$ با $\kappa \ne 1$، مکان هندسی آپولونیوس $\{\mathbf{x} \in \mathbb{R}^k : |\mathbf{x} - \mathbf{a}| = \kappa|\mathbf{x} - \mathbf{b}|\}$ ($\mathbf{a} \ne \mathbf{b}$) یک کرهٔ $(k-1)$-بعدی با مرکز $\mathbf{c} = \frac{\kappa^2\mathbf{b} - \mathbf{a}}{\kappa^2 - 1}$ و شعاع $r = \frac{\kappa}{|\kappa^2 - 1|}|\mathbf{b} - \mathbf{a}|$ است. در حد $\kappa \to 1$، این کره به ابرصفحهٔ عمودمنصف $(\mathbf{b} - \mathbf{a})\cdot\mathbf{x} = \frac{1}{2}(|\mathbf{b}|^2 - |\mathbf{a}|^2)$ پهن می‌شود. در آنالیز مختلط ($k = 2$)، این مکان هندسی مجموعهٔ تراز $|(z - a)/(z - b)| = \kappa$ برای یک تبدیل موبیوس است که نشان می‌دهد نگاشت‌های موبیوس دایره‌های تعمیم‌یافته را به دایره‌های تعمیم‌یافته می‌برند.
+در حالت کلی، برای هر نسبت $\kappa > 0$ با $\kappa \ne 1$، مکان هندسی آپولونیوس $\{\mathbf{x} \in \mathbb{R}^k : |\mathbf{x} - \mathbf{a}| = \kappa|\mathbf{x} - \mathbf{b}|\}$ ($\mathbf{a} \ne \mathbf{b}$) یک کرهٔ $(k-1)$-بعدی با مرکز $\mathbf{c} = \frac{\kappa^2\mathbf{b} - \mathbf{a}}{\kappa^2 - 1}$ و شعاع $r = \frac{\kappa}{|\kappa^2 - 1|}|\mathbf{b} - \mathbf{a}|$ است. در حد $\kappa \to 1$، این کره به ابرصفحهٔ عمودمنصف $(\mathbf{b} - \mathbf{a})\cdot\mathbf{x} = \frac{1}{2}(|\mathbf{b}|^2 - |\mathbf{a}|^2)$ پهن می‌شود.
+
+در آنالیز مختلط ($k = 2$)، این مکان هندسی مجموعهٔ تراز $|(z - a)/(z - b)| = \kappa$ برای یک تبدیل موبیوس است که نشان می‌دهد نگاشت‌های موبیوس دایره‌های تعمیم‌یافته را به دایره‌های تعمیم‌یافته می‌برند.
 :::

@@ -63,6 +63,10 @@ By Rudin Theorem 1.31(a) ([[complex-field-and-modulus]]), $\overline{1 + z} = 1 
 
 **Answer:** $|1 + z|^2 + |1 - z|^2 = 4$.
 
+:::tip[Key Insight]
+Use $|w|^2 = w\overline{w}$ instead of $w^2$; adding $(1 + z)(1 + \overline{z})$ and $(1 - z)(1 - \overline{z})$ cancels the cross terms $\pm(z + \overline{z})$ immediately.
+:::
+
 :::::proof[Direct Conjugate Expansion and Geometric Explanation]
 
 ::::step[Step 1: Expand Each Squared Modulus via Conjugates]{uses="H1" cites="complex-field-and-modulus"}
@@ -89,11 +93,24 @@ $$
 $$
 
 :::warrant[Why is this identity equal to 4 geometrically?]
-For arbitrary $u, v \in \mathbb{C}$, the exact same conjugate calculation proves the parallelogram law $|u + v|^2 + |u - v|^2 = 2|u|^2 + 2|v|^2$. Here $u = 1$ and $v = z$ have $|u| = |v| = 1$, so the parallelogram spanned by $1$ and $z$ is a rhombus of side length $1$ whose diagonals $1 + z$ and $1 - z$ satisfy $|1 + z|^2 + |1 - z|^2 = 4 \cdot 1^2 = 4$. Equivalently, for $z \neq \pm 1$, the triangle with vertices $-1, z, 1$ is inscribed in the unit circle over the diameter $[-1, 1]$ of length $2$; by Thales's theorem the angle at $z$ is a right angle, so the Pythagorean theorem gives $|z - (-1)|^2 + |1 - z|^2 = |1 - (-1)|^2 = 2^2 = 4$.
+For arbitrary $u, v \in \mathbb{C}$, the same conjugate calculation proves the parallelogram law $|u + v|^2 + |u - v|^2 = 2|u|^2 + 2|v|^2$. Here $u = 1$ and $v = z$ have $|u| = |v| = 1$, so the parallelogram spanned by $1$ and $z$ is a rhombus of side length $1$ whose diagonals satisfy $|1 + z|^2 + |1 - z|^2 = 4 \cdot 1^2 = 4$.
+
+Equivalently, for $z \neq \pm 1$, the triangle with vertices $-1, z, 1$ is inscribed in the unit circle over the diameter $[-1, 1]$ of length $2$. By Thales's theorem, the angle at $z$ is a right angle, so the Pythagorean theorem gives $|z - (-1)|^2 + |1 - z|^2 = |1 - (-1)|^2 = 2^2 = 4$.
 :::
 ::::
 
 :::::
+
+:::example[Concrete Numerical Check]
+Test the non-axis unit-circle point $z = \frac{3}{5} + \frac{4}{5}i$, which satisfies $|z|^2 = \left(\frac{3}{5}\right)^2 + \left(\frac{4}{5}\right)^2 = \frac{9 + 16}{25} = 1$:
+$$
+\begin{aligned}
+|1 + z|^2 &= \left|\frac{8}{5} + \frac{4}{5}i\right|^2 = \left(\frac{8}{5}\right)^2 + \left(\frac{4}{5}\right)^2 = \frac{64 + 16}{25} = \frac{80}{25}, \\
+|1 - z|^2 &= \left|\frac{2}{5} - \frac{4}{5}i\right|^2 = \left(\frac{2}{5}\right)^2 + \left(-\frac{4}{5}\right)^2 = \frac{4 + 16}{25} = \frac{20}{25}.
+\end{aligned}
+$$
+Summing the two terms gives $|1 + z|^2 + |1 - z|^2 = \frac{80}{25} + \frac{20}{25} = \frac{100}{25} = 4$, confirming the general result.
+:::
 
 ::::::
 

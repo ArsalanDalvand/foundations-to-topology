@@ -71,6 +71,10 @@ Whenever a candidate has the form $f(|x - y|)$ for a function $f : [0, \infty) \
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Any function $f(|x - y|)$ with $f(0) = 0$ and $f(t) > 0$ for $t > 0$ automatically satisfies positivity and symmetry. The triangle inequality holds when $f$ is increasing and subadditive ($\sqrt{t}$ and $\frac{t}{1+t}$), and fails for convex $t^2$.
+:::
+
 :::::proof[Case-by-Case Verification of the Five Candidate Metrics]
 
 ::::step[1. d_1(x, y) = (x - y)^2 Is Not a Metric]{uses="H1" cites="metric-spaces-and-standard-examples"}
@@ -175,11 +179,11 @@ Thus $d_5$ satisfies all three axioms and is a metric on $\mathbb{R}^1$. $\black
 ::::::
 
 :::pitfall[Common Pitfalls & Edge Cases]
-1. **Confusing $d_1(x, y) = (x - y)^2$ with Euclidean distance in $\mathbb{R}^2$:** Taking the square root $\sqrt{(x - y)^2} = |x - y|$ is a metric, whereas omitting the square root makes $d_1$ grow too fast ($f(t) = t^2$ is convex, not concave), destroying the triangle inequality.
-2. **Assuming $d_3(x, y) = |x^2 - y^2|$ fails the triangle inequality:** In fact $d_3$ satisfies symmetry and the triangle inequality ($|x^2 - y^2| \le |x^2 - z^2| + |z^2 - y^2|$) because $x \mapsto x^2$ pulls back the metric on $\mathbb{R}$; it fails *only* positivity, because $x \mapsto x^2$ is not injective on $\mathbb{R}^1$. (On $[0, \infty)$, $d_3$ *is* a metric.)
+1. **Confusing $d_1(x, y) = (x - y)^2$ with Euclidean distance in $\mathbb{R}^2$:** Taking the square root $\sqrt{(x - y)^2} = |x - y|$ yields a metric, whereas omitting the square root makes $d_1$ grow too fast ($f(t) = t^2$ is convex, not concave), destroying the triangle inequality.
+2. **Assuming $d_3(x, y) = |x^2 - y^2|$ fails the triangle inequality:** In fact $d_3$ satisfies symmetry and the triangle inequality ($|x^2 - y^2| \le |x^2 - z^2| + |z^2 - y^2|$) because $x \mapsto x^2$ pulls back the metric on $\mathbb{R}$. It fails *only* positivity, because $x \mapsto x^2$ is not injective on $\mathbb{R}^1$ (on $[0, \infty)$, $d_3$ *is* a metric).
 3. **Algebraic slip when proving $f(a + b) \le f(a) + f(b)$ for $d_5$:** Do not forget the hypothesis $a \ge 0$ and $b \ge 0$; without nonnegativity, $1 + a + b \ge 1 + a$ would fail.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-The metric $d_5(x, y) = \frac{|x - y|}{1 + |x - y|}$ is one of the most useful constructions in metric topology: replacing $|x - y|$ by any metric $d(p, q)$ produces a *bounded* metric $d'(p, q) = \frac{d(p, q)}{1 + d(p, q)} < 1$ on the same set $X$ that induces the exact same open sets as $d$. Likewise, $d_2$ is the prototype of the *snowflake metric* $d(p, q)^\alpha$ ($0 < \alpha \le 1$), which preserves the topology while altering metric completeness or rectifiability.
+The metric $d_5(x, y) = \frac{|x - y|}{1 + |x - y|}$ is one of the most useful constructions in metric topology. Replacing $|x - y|$ by any metric $d(p, q)$ produces a *bounded* metric $d'(p, q) = \frac{d(p, q)}{1 + d(p, q)} < 1$ on the same set $X$ that induces the exact same open sets as $d$. Likewise, $d_2$ is the prototype of the *snowflake metric* $d(p, q)^\alpha$ ($0 < \alpha \le 1$), which preserves the topology while altering metric completeness or rectifiability.
 :::

@@ -66,6 +66,10 @@ Compute the open ball $N_{1/2}(p)$ for an arbitrary $p \in X$. What points $q \i
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Because $d$ takes only values $0$ and $1$, the open ball $N_{1/2}(p)$ collapses to the singleton $\{p\}$. Thus singletons are open, making every subset clopen and reducing compactness to finiteness.
+:::
+
 :::::proof[Verification of Metric Axioms and Classification of Subsets]
 
 ::::step[Step 1: Verify That d Is a Metric on X]{uses="H1,H2" cites="metric-spaces-and-standard-examples,strategy-disjunction-and-proof-by-cases"}
@@ -110,7 +114,7 @@ Let $E \subseteq X$ be arbitrary. By Step 2, its complement $E^c = X \setminus E
 ::::step[Step 4: Classify All Compact Subsets]{uses="H1,H2" cites="open-covers-and-compact-sets,strategy-conjunction-and-biconditional-proofs"}
 **Claim:** A subset $K \subseteq X$ is compact if and only if $K$ is **finite**.
 
-1. **($\Longleftarrow$) Finite subsets are compact:** If $K = \varnothing$, the empty subcollection of any open cover covers $K$. If $K = \{p_1, \dots, p_n\}$ is nonempty and finite, and $\{G_\alpha\}$ is any open cover of $K$, then for each $i \in \{1, \dots, n\}$ we can choose an index $\alpha_i$ with $p_i \in G_{\alpha_i}$; then $K \subseteq G_{\alpha_1} \cup \dots \cup G_{\alpha_n}$, so $\{G_{\alpha_1}, \dots, G_{\alpha_n}\}$ is a finite subcover ([[open-covers-and-compact-sets]]).
+1. **($\Longleftarrow$) Finite subsets are compact:** If $K = \varnothing$, the empty subcollection of any open cover covers $K$. Suppose $K = \{p_1, \dots, p_n\}$ is nonempty and $\{G_\alpha\}$ is any open cover of $K$. For each $i \in \{1, \dots, n\}$, choose $\alpha_i$ with $p_i \in G_{\alpha_i}$; then $\{G_{\alpha_1}, \dots, G_{\alpha_n}\}$ is a finite subcover ([[open-covers-and-compact-sets]]).
 2. **($\implies$) Compact subsets are finite:** Suppose $K \subseteq X$ is compact. For each $p \in K$, the singleton $\{p\} = N_{1/2}(p)$ is open in $X$ by Step 2, and $K = \bigcup_{p \in K} \{p\}$. Thus
    $$
    \mathcal{U} = \bigl\{\, \{p\} \;\big|\; p \in K \,\bigr\}
@@ -131,9 +135,9 @@ In particular, because $X$ is infinite, $X$ itself is closed and bounded (since 
 :::pitfall[Common Pitfalls & Edge Cases]
 1. **Concluding $X$ is compact because it is closed and bounded:** Every subset of $(X, d)$ is closed and bounded (lying inside $N_2(p_0)$ for any fixed $p_0 \in X$). Yet any infinite subset fails to be compact. The Heine–Borel equivalence "closed + bounded $\iff$ compact" belongs to $\mathbb{R}^k$, **not** to general metric spaces (see [[pitfall-closed-bounded-not-compact]]).
 2. **Assuming "open" and "closed" are opposites:** Here, every subset—including $\varnothing$, singletons, and $X$—is simultaneously open and closed (*clopen*).
-3. **Why Rudin assumes $X$ is infinite:** The metric axioms and the fact that every subset is clopen hold for finite $X$ too, but when $X$ is finite *every* subset is compact; making $X$ infinite ensures that non-compact closed bounded subsets actually exist.
+3. **Why Rudin assumes $X$ is infinite:** The metric axioms and clopenness of every subset hold for finite $X$ too. However, when $X$ is finite *every* subset is compact; making $X$ infinite ensures that non-compact closed bounded subsets actually exist.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-The discrete metric realizes the finest possible topology on a set $X$: singletons are open, so every set is open and closed, no sequence converges unless it is eventually constant, and compactness collapses to mere finiteness. It serves as the standard universal counterexample distinguishing topological properties that coincide in $\mathbb{R}^k$ (such as closed-and-boundedness versus compactness, or connectedness versus having clopen proper subsets).
+The discrete metric realizes the finest possible topology on a set $X$: singletons are open, so every set is open and closed. No sequence converges unless it is eventually constant, and compactness collapses to mere finiteness. It serves as the standard universal counterexample distinguishing topological properties that coincide in $\mathbb{R}^k$ (such as closed-and-boundedness versus compactness, or connectedness versus having clopen proper subsets).
 :::

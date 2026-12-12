@@ -74,10 +74,16 @@ Group all nonzero-leading integer polynomials by their complexity weight $N = n 
 
 :::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Grade integer polynomials by the finite complexity weight $N = n + |a_0| + \cdots + |a_n|$. Only finitely many polynomials have weight $N$ and each contributes at most $n$ roots, so the algebraic numbers form a countable union of finite sets.
+:::
+
 ::::proof[Countable Union of Finite Root Sets]
 
 :::step[Step 1: Reduce to Nonzero Leading Coefficient and Degree n >= 1]{uses="H1" cites="complex-field-and-modulus"}
-Let $\mathcal{A} \subseteq \mathbb{C}$ denote the set of all algebraic numbers, and let $z \in \mathcal{A}$. By ($H1$), there exist $n \ge 0$ and integers $a_0, \dots, a_n$, not all zero, such that $a_0 z^n + a_1 z^{n-1} + \cdots + a_n = 0$. Let $k \in \{0, \dots, n\}$ be the smallest index with $a_k \neq 0$. If $k = n$, the equation reads $a_n = 0$ with $a_n \neq 0$, which is impossible. Hence $k < n$, and setting $m = n - k \ge 1$ and $b_j = a_{k+j}$ ($0 \le j \le m$) gives
+Let $\mathcal{A} \subseteq \mathbb{C}$ denote the set of all algebraic numbers, and let $z \in \mathcal{A}$. By ($H1$), there exist $n \ge 0$ and integers $a_0, \dots, a_n$, not all zero, such that $a_0 z^n + a_1 z^{n-1} + \cdots + a_n = 0$.
+
+Let $k \in \{0, \dots, n\}$ be the smallest index with $a_k \neq 0$. If $k = n$, the equation reads $a_n = 0$ with $a_n \neq 0$, which is impossible. Hence $k < n$, and setting $m = n - k \ge 1$ and $b_j = a_{k+j}$ ($0 \le j \le m$) gives
 $$
 b_0 z^m + b_1 z^{m-1} + \cdots + b_m = 0, \qquad b_0 \neq 0,\; m \ge 1.
 $$
@@ -85,15 +91,16 @@ Thus every algebraic number $z \in \mathcal{A}$ is a root of a polynomial $P(z) 
 :::
 
 :::step[Step 2: Finitely Many Polynomials of Fixed Weight N]{}
-For each integer $N \ge 1$, define $E_N$ to be the set of all $(n + 2)$-tuples $(n, a_0, a_1, \dots, a_n)$ such that $n \in \mathbb{Z}^+$, $a_0, \dots, a_n \in \mathbb{Z}$, $a_0 \neq 0$, and
+For each integer $N \ge 1$, define $E_N$ to be the set of all $(n + 2)$-tuples $(n, a_0, a_1, \dots, a_n)$ with $n \in \mathbb{Z}^+$, $a_0, \dots, a_n \in \mathbb{Z}$, $a_0 \neq 0$, and
 $$
 n + |a_0| + |a_1| + \cdots + |a_n| = N.
 $$
+
 Since $n \ge 1$ and $|a_i| \ge 0$ for every $i$, any tuple in $E_N$ satisfies
 $$
 1 \le n \le N \qquad \text{and} \qquad |a_i| \le N - 1 < N \quad (0 \le i \le n).
 $$
-For each fixed $n \in \{1, \dots, N\}$, every coefficient $a_i$ lies in the finite set $\{-N, -N+1, \dots, N\}$ of $2N + 1$ integers. Consequently, there are at most $(2N + 1)^{n+1}$ tuples in $E_N$ with first entry $n$, and therefore
+For each fixed $n \in \{1, \dots, N\}$, every coefficient $a_i$ lies in $\{-N, -N+1, \dots, N\}$, which has $2N + 1$ integers. Consequently, at most $(2N + 1)^{n+1}$ tuples in $E_N$ have first entry $n$, so
 $$
 |E_N| \le \sum_{n=1}^{N} (2N + 1)^{n+1} < \infty.
 $$
@@ -104,11 +111,13 @@ Hence $E_N$ is finite for every $N \in \mathbb{Z}^+$. (In fact, $E_1 = \emptyset
 We prove by induction on $n \ge 1$ that every polynomial $P(z) = c_0 z^n + c_1 z^{n-1} + \cdots + c_n$ with $c_j \in \mathbb{C}$ and $c_0 \neq 0$ has at most $n$ distinct roots in $\mathbb{C}$:
 
 1. **Base case ($n = 1$):** The equation $c_0 z + c_1 = 0$ with $c_0 \neq 0$ has the unique solution $z = -c_1 / c_0 \in \mathbb{C}$, so it has at most $1$ root.
-2. **Induction step:** Fix $n \ge 2$ and assume every degree-$(n-1)$ polynomial over $\mathbb{C}$ has at most $n - 1$ distinct roots. Let $P(z)$ have degree $n$. If $P$ has no roots in $\mathbb{C}$, it has $0 \le n$ roots. Otherwise, pick a root $z_0 \in \mathbb{C}$, so $P(z_0) = 0$. Using the algebraic identity $z^k - z_0^k = (z - z_0)\sum_{j=0}^{k-1} z^{k-1-j} z_0^j$ for each $k \ge 1$, we obtain
+2. **Induction step:** Fix $n \ge 2$ and assume every degree-$(n-1)$ polynomial over $\mathbb{C}$ has at most $n - 1$ distinct roots. Let $P(z)$ have degree $n$. If $P$ has no roots in $\mathbb{C}$, it has $0 \le n$ roots.
+
+   Otherwise, pick a root $z_0 \in \mathbb{C}$, so $P(z_0) = 0$. Using $z^k - z_0^k = (z - z_0)\sum_{j=0}^{k-1} z^{k-1-j} z_0^j$ for $k \ge 1$ gives
    $$
    P(z) = P(z) - P(z_0) = \sum_{k=1}^{n} c_{n-k}(z^k - z_0^k) = (z - z_0) Q(z),
    $$
-   where $Q(z)$ is a polynomial of degree $n - 1$ with leading coefficient $c_0 \neq 0$. Because $\mathbb{C}$ is a field ([[complex-field-and-modulus]]), $P(z) = 0$ holds if and only if $z - z_0 = 0$ or $Q(z) = 0$. By the induction hypothesis, $Q$ has at most $n - 1$ distinct roots, so $P$ has at most $1 + (n - 1) = n$ distinct roots.
+   where $Q(z)$ has degree $n - 1$ and leading coefficient $c_0 \neq 0$. Because $\mathbb{C}$ is a field ([[complex-field-and-modulus]]), $P(z) = 0$ if and only if $z = z_0$ or $Q(z) = 0$. By the induction hypothesis, $Q$ has at most $n - 1$ roots, so $P$ has at most $n$ distinct roots.
 :::
 
 :::step[Step 4: Countable Union of Finite Sets and Infinite Cardinality]{proves="G" cites="countable-union-and-countability-of-q,countable-sets-and-infinite-subsets,rudin-countability-bridge"}
@@ -118,7 +127,9 @@ By Step 1, every algebraic number belongs to at least one $A_N$, while every ele
 $$
 \mathcal{A} = \bigcup_{N=1}^{\infty} A_N.
 $$
-By the Corollary to Rudin Theorem 2.12 ([[countable-union-and-countability-of-q]], [[rudin-countability-bridge]]), a countable union of at most countable sets is at most countable, so $\mathcal{A}$ is at most countable. Finally, every integer $k \in \mathbb{Z}$ satisfies the equation $1 \cdot z - k = 0$, so $\mathbb{Z} \subseteq \mathcal{A}$, meaning $\mathcal{A}$ is infinite. Since an infinite subset of an at most countable set is countable (Rudin Theorem 2.8, [[countable-sets-and-infinite-subsets]]), $\mathcal{A}$ is countable, establishing ($G$). $\blacksquare$
+By the Corollary to Rudin Theorem 2.12 ([[countable-union-and-countability-of-q]], [[rudin-countability-bridge]]), $\mathcal{A}$ is at most countable.
+
+Finally, every integer $k \in \mathbb{Z}$ satisfies $1 \cdot z - k = 0$, so $\mathbb{Z} \subseteq \mathcal{A}$ and $\mathcal{A}$ is infinite. Since an infinite subset of an at most countable set is countable (Rudin Theorem 2.8, [[countable-sets-and-infinite-subsets]]), $\mathcal{A}$ is countable, establishing ($G$). $\blacksquare$
 :::
 
 ::::
@@ -128,9 +139,9 @@ By the Corollary to Rudin Theorem 2.12 ([[countable-union-and-countability-of-q]
 :::pitfall[Common Pitfalls & Edge Cases]
 1. **Forgetting the $a_0 \neq 0$ reduction:** If $a_0 = 0$ were permitted without shifting to the first nonzero coefficient, then $0 \cdot z + 0 = 0$ (though excluded by "not all zero") or $0 \cdot z^n + 1 \cdot z - 1 = 0$ would need care when applying the degree-$n$ root bound. Shifting to the first nonzero coefficient $b_0 = a_k \neq 0$ ensures $m \ge 1$ and $b_0 \neq 0$.
 2. **Omitting the proof that $\mathcal{A}$ is infinite:** In Rudin's convention (Definition 2.4, [[rudin-countability-bridge]]), "countable" means *countably infinite* ($A \sim \mathbb{Z}^+$), whereas finite sets are only *at most countable*. Noting $\mathbb{Z} \subseteq \mathcal{A}$ (or $\mathbb{Q} \subseteq \mathcal{A}$) rules out finiteness.
-3. **Confusing "at most $n$ roots" with the Fundamental Theorem of Algebra:** Proving that $\mathcal{A}$ is countable only requires an *upper bound* of at most $n$ roots per degree-$n$ polynomial, which follows from elementary polynomial division and field properties without needing existence of roots (the Fundamental Theorem of Algebra).
+3. **Confusing "at most $n$ roots" with the Fundamental Theorem of Algebra:** Proving $\mathcal{A}$ is countable only needs an *upper bound* of at most $n$ roots per degree-$n$ polynomial. That bound follows from elementary polynomial division and field properties without needing existence of roots.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-This exercise generalizes the countability of $\mathbb{Q}$ (Rudin Corollary to 2.13, [[countable-union-and-countability-of-q]]): rational numbers are precisely the algebraic numbers of degree $1$, whereas $\mathcal{A}$ includes all algebraic numbers of arbitrary finite degree (such as $\sqrt{2}$, $i$, and the golden ratio $(1+\sqrt{5})/2$). Cantor used this exact weight-grading argument in 1874—combined with the uncountability of $\mathbb{R}$—to give a non-constructive proof of the existence of transcendental numbers ([[rudin-ch2-ex-03]]).
+This exercise generalizes the countability of $\mathbb{Q}$ (Rudin Corollary to 2.13, [[countable-union-and-countability-of-q]]). Rational numbers are precisely the algebraic numbers of degree $1$, whereas $\mathcal{A}$ includes algebraic numbers of all finite degrees (such as $\sqrt{2}$, $i$, and $(1+\sqrt{5})/2$). Cantor used this exact weight-grading argument in 1874—combined with the uncountability of $\mathbb{R}$—to give a non-constructive proof of the existence of transcendental numbers ([[rudin-ch2-ex-03]]).
 :::

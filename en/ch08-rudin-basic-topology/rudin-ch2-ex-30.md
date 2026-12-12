@@ -60,7 +60,7 @@ If $\mathbb{R}^k = \bigcup_{n=1}^\infty F_n$, where each $F_n$ is a closed subse
 :::
 
 :::hint[Hint 1: Framing & Setup]{#tier-1 tier=1 foldable}
-Start by establishing the equivalence between the closed-union statement and the dense-open statement via complements $G_n = F_n^c$: a closed set $F$ has empty interior if and only if its complement $G = F^c$ is dense and open. Then prove the dense-open statement (including density of $\bigcap_{n=1}^\infty G_n$) by taking an *arbitrary* nonempty open ball $V_0 \subseteq \mathbb{R}^k$ and finding a point of $\bigcap_{n=1}^\infty G_n$ inside $V_0$.
+First show the equivalence between the closed-union and dense-open statements via complements $G_n = F_n^c$: a closed set $F$ has empty interior iff $G = F^c$ is dense and open. Then prove the dense-open statement by finding a point of $\bigcap_{n=1}^\infty G_n$ inside an *arbitrary* nonempty open ball $V_0 \subseteq \mathbb{R}^k$.
 :::
 
 :::hint[Hint 2: Key Idea & Tools]{#tier-2 tier=2 foldable}
@@ -68,13 +68,20 @@ Imitate [[proof-uncountability-of-perfect-sets|Theorem 2.43]]: because each $G_n
 :::
 
 :::hint[Hint 3: Proof Skeleton]{#tier-3 tier=3 foldable}
-1. Prove the equivalence of the closed-union formulation and the dense-open formulation (using $G_n = F_n^c$ and, for density from the closed-union statement, covering $\mathbb{R}^k$ by rational translates $\mathbf{q} + V_0$).
-2. Fix an arbitrary nonempty open set (or open ball) $V_0 \subseteq \mathbb{R}^k$, and set $B_0 = V_0$.
+1. Prove the equivalence of the closed-union and dense-open statements (using $G_n = F_n^c$ and covering $\mathbb{R}^k$ by rational translates $\mathbf{q} + V_0$ for density).
+
+2. Fix an arbitrary nonempty open ball $V_0 \subseteq \mathbb{R}^k$, and set $B_0 = V_0$.
+
 3. Recursively construct open balls $B_n = N_{r_n}(x_n)$ ($n \ge 1$) with $r_n > 0$ such that $K_n = \{y \in \mathbb{R}^k : |y - x_n| \le r_n\} \subseteq B_{n-1} \cap G_n$.
-4. Note each $K_n$ is closed, bounded, and nonempty in $\mathbb{R}^k$, hence compact by [[theorem-heine-borel]], with $K_1 \supseteq K_2 \supseteq \dots$. By [[cantor-intersection-theorem-compact]], pick $x \in \bigcap_{n=1}^\infty K_n$, verify $x \in V_0 \cap \bigcap_{n=1}^\infty G_n$, and conclude $\bigcap_{n=1}^\infty G_n$ is nonempty and dense in $\mathbb{R}^k$.
+
+4. Note each $K_n$ is closed, bounded, and nonempty, hence compact by [[theorem-heine-borel]], with $K_1 \supseteq K_2 \supseteq \dots$. By [[cantor-intersection-theorem-compact]], pick $x \in \bigcap_{n=1}^\infty K_n$ to get $x \in V_0 \cap \bigcap_{n=1}^\infty G_n$, proving $\bigcap_{n=1}^\infty G_n$ is nonempty and dense.
 :::
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
+
+:::tip[Key Insight]
+Because every $G_n$ is open and dense, each step traps a smaller closed ball $K_n$ inside the previous open ball $B_{n-1}$ and inside $G_n$. Compactness of closed bounded balls in $\mathbb{R}^k$ then forces $\bigcap_{n=1}^\infty K_n \ne \emptyset$ inside any starting ball $V_0$.
+:::
 
 We first prove the dense-open statement directly (obtaining both nonemptiness and density of $\bigcap_{n=1}^\infty G_n$), and then prove the full equivalence with the closed-union statement.
 
@@ -117,11 +124,16 @@ Since each $K_n$ is closed and bounded in $\mathbb{R}^k$, the Heine–Borel theo
 $$
 \bigcap_{n=1}^\infty K_n \ne \emptyset.
 $$
+
 Pick $x \in \bigcap_{n=1}^\infty K_n$. For every $n \ge 1$, $x \in K_n \subseteq B_{n-1} \cap G_n \subseteq G_n$, and for $n = 1$ in particular, $x \in K_1 \subseteq B_0 = V_0$. Therefore
 $$
 x \in V_0 \cap \bigcap_{n=1}^\infty G_n.
 $$
-Because $V_0 = N_{r_0}(x_0)$ was an arbitrary neighborhood of an arbitrary $x_0 \in \mathbb{R}^k$, every point of $\mathbb{R}^k$ is either in $\bigcap_{n=1}^\infty G_n$ or a limit point of it; hence $\bigcap_{n=1}^\infty G_n$ is nonempty and dense in $\mathbb{R}^k$.
+Because $V_0 = N_{r_0}(x_0)$ was an arbitrary neighborhood of an arbitrary $x_0 \in \mathbb{R}^k$, every point of $\mathbb{R}^k$ is either in $\bigcap_{n=1}^\infty G_n$ or a limit point of it. Hence $\bigcap_{n=1}^\infty G_n$ is nonempty and dense in $\mathbb{R}^k$.
+
+:::example[Concrete Nested Check on $K = [0, 1]$ vs. $(0, 1/n)$]
+Inside the compact set $K = [0, 1] \subseteq \mathbb{R}^1$, nested nonempty closed subsets $F_n = [0, 1/n]$ are compact and satisfy $\bigcap_{n=1}^\infty [0, 1/n] = \{0\} \ne \emptyset$ (similarly, $K_n = [1/2 - 1/2^{n+1},\, 1/2 + 1/2^{n+1}]$ intersect at $\{1/2\}$). By contrast, dropping closedness (and compactness) yields nested nonempty open sets $U_n = (0, 1/n) \subseteq [0, 1]$ whose intersection $\bigcap_{n=1}^\infty (0, 1/n) = \emptyset$ is empty because $0 \notin U_n$. Thus Step 3 genuinely requires each $K_n$ to be closed and bounded.
+:::
 ::::
 
 :::::
@@ -153,15 +165,17 @@ Moreover, $F$ is closed if and only if $G = F^c$ is open ([[open-closed-duality-
 * **Closed-union statement $\implies$ dense-open statement (nonemptiness and density):**
   Suppose $\{G_n\}_{n=1}^\infty$ are dense open subsets of $\mathbb{R}^k$, and put $F_n = G_n^c$. Each $F_n$ is closed and has $F_n^\circ = \emptyset$. By the closed-union statement, $\bigcup_{n=1}^\infty F_n \ne \mathbb{R}^k$, so taking complements yields $\bigcap_{n=1}^\infty G_n = \mathbb{R}^k \setminus \bigcup_{n=1}^\infty F_n \ne \emptyset$.
 
-  To deduce *density* from the closed-union statement as well, suppose for contradiction that $\bigcap_{n=1}^\infty G_n$ is not dense in $\mathbb{R}^k$. Then there exists an open ball $B = N_r(x_0)$ ($r > 0$) disjoint from $\bigcap_{n=1}^\infty G_n$, which means
+  To deduce *density* from the closed-union statement as well, suppose for contradiction that $\bigcap_{n=1}^\infty G_n$ is not dense in $\mathbb{R}^k$. Then there exists an open ball $B = N_r(x_0)$ ($r > 0$) disjoint from $\bigcap_{n=1}^\infty G_n$. Consequently,
   $$
   B \subseteq \mathbb{R}^k \setminus \bigcap_{n=1}^\infty G_n = \bigcup_{n=1}^\infty F_n.
   $$
-  Since $\mathbb{Q}^k$ is countable and dense in $\mathbb{R}^k$ ([[rudin-ch2-ex-22]]), for every $y \in \mathbb{R}^k$ there exists $\mathbf{q} \in \mathbb{Q}^k$ with $|(y - x_0) - (-\mathbf{q})| < r$, i.e., $y \in (x_0 - \mathbf{q}) + (B - x_0) = B - \mathbf{q}$. Setting $\mathbf{v} = -\mathbf{q} \in \mathbb{Q}^k$, we have $\mathbb{R}^k = \bigcup_{\mathbf{v} \in \mathbb{Q}^k} (B + \mathbf{v})$, and hence
+  Since $\mathbb{Q}^k$ is countable and dense in $\mathbb{R}^k$ ([[rudin-ch2-ex-22]]), every $y \in \mathbb{R}^k$ lies within distance $r$ of some $x_0 + \mathbf{v}$ with $\mathbf{v} \in \mathbb{Q}^k$, so $y \in B + \mathbf{v}$.
+
+  Hence $\mathbb{R}^k = \bigcup_{\mathbf{v} \in \mathbb{Q}^k} (B + \mathbf{v})$, and
   $$
   \mathbb{R}^k = \bigcup_{\mathbf{v} \in \mathbb{Q}^k} \bigcup_{n=1}^\infty (F_n + \mathbf{v}).
   $$
-  Because translation $y \mapsto y + \mathbf{v}$ is an isometry of $\mathbb{R}^k$, each translate $F_n + \mathbf{v}$ is closed and has empty interior, and the collection $\{F_n + \mathbf{v} : n \in \mathbb{N}, \mathbf{v} \in \mathbb{Q}^k\}$ is countable. This contradicts the closed-union statement. Hence $\bigcap_{n=1}^\infty G_n$ is dense in $\mathbb{R}^k$.
+  Because translation $y \mapsto y + \mathbf{v}$ is an isometry, each $F_n + \mathbf{v}$ is closed with empty interior, and $\{F_n + \mathbf{v} : n \in \mathbb{N}, \mathbf{v} \in \mathbb{Q}^k\}$ is countable. This contradicts the closed-union statement, so $\bigcap_{n=1}^\infty G_n$ is dense in $\mathbb{R}^k$.
 ::::
 
 :::::
@@ -170,10 +184,14 @@ Moreover, $F$ is closed if and only if $G = F^c$ is open ([[open-closed-duality-
 
 :::pitfall[Common Pitfalls & Edge Cases]
 1. **Dropping "open" from "dense open subsets":** If the sets $G_n$ are dense but *not* open, their countable intersection can be empty! For example, in $\mathbb{R}^1$, $G_1 = \mathbb{Q}$ and $G_2 = \mathbb{R}^1 \setminus \mathbb{Q}$ are both dense, yet $G_1 \cap G_2 = \emptyset$.
-2. **Dropping "closed" from "closed subsets with empty interior":** $\mathbb{R}^1 = \mathbb{Q} \cup (\mathbb{R}^1 \setminus \mathbb{Q})$ writes $\mathbb{R}^1$ as a countable union of sets with empty interior ($\mathbb{Q}$ is even a countable union of closed singletons $\{q\}$), without violating Baire's theorem, because $\mathbb{R}^1 \setminus \mathbb{Q}$ is *not* closed.
-3. **Confusing $K_n = \{y : |y - x_n| \le r_n\}$ with $\overline{N_{r_n}(x_n)}$ in general spaces:** In $\mathbb{R}^k$, $\overline{N_{r_n}(x_n)}$ equals $K_n$, but in an arbitrary metric space $\overline{N_r(x)}$ can be strictly smaller than $\{y : d(x, y) \le r\}$ (see [[pitfall-open-closed-and-ball-closure]]). Defining $r_n = \delta_n / 2$ guarantees $\{y : d(x_n, y) \le r_n\} \subseteq N_{\delta_n}(x_n)$, avoiding any reliance on $\overline{N_r(x)} = \{d(x, y) \le r\}$.
+
+2. **Dropping "closed" from "closed subsets with empty interior":** The identity $\mathbb{R}^1 = \mathbb{Q} \cup (\mathbb{R}^1 \setminus \mathbb{Q})$ writes $\mathbb{R}^1$ as a countable union of sets with empty interior ($\mathbb{Q}$ is a countable union of singletons $\{q\}$). This does not violate Baire's theorem because $\mathbb{R}^1 \setminus \mathbb{Q}$ is *not* closed.
+
+3. **Confusing $K_n = \{y : |y - x_n| \le r_n\}$ with $\overline{N_{r_n}(x_n)}$ in general spaces:** In $\mathbb{R}^k$, $\overline{N_{r_n}(x_n)}$ equals $K_n$, but in general metric spaces $\overline{N_r(x)}$ can be strictly smaller than $\{y : d(x, y) \le r\}$ (see [[pitfall-open-closed-and-ball-closure]]). Defining $r_n = \delta_n / 2$ gives $\{y : d(x_n, y) \le r_n\} \subseteq N_{\delta_n}(x_n)$ directly.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-Exercise 2.30 is the Euclidean case of the **Baire Category Theorem**. Notice that Theorem 2.43 ([[theorem-uncountability-of-perfect-sets]])—the uncountability of $\mathbb{R}^k$ and of every nonempty perfect set—follows immediately from Baire's theorem: if $\mathbb{R}^k = \{x_1, x_2, \dots\}$ were countable, each singleton $F_n = \{x_n\}$ would be closed with empty interior, contradicting the theorem. In Rudin Chapter 3 (Exercise 3.22), the same nested-ball strategy (with $r_n \to 0$ and Cauchy completeness replacing compactness via Heine–Borel) proves the Baire Category Theorem for **every complete metric space**, forming a cornerstone of functional analysis (the Uniform Boundedness Principle and Open Mapping Theorem).
+Exercise 2.30 is the Euclidean case of the **Baire Category Theorem**. Notice that Theorem 2.43 ([[theorem-uncountability-of-perfect-sets]])—the uncountability of $\mathbb{R}^k$ and of every nonempty perfect set—follows immediately from Baire's theorem: if $\mathbb{R}^k = \{x_1, x_2, \dots\}$ were countable, each singleton $\{x_n\}$ would be closed with empty interior.
+
+In Rudin Chapter 3 (Exercise 3.22), the same nested-ball strategy—with $r_n \to 0$ and Cauchy completeness replacing Heine–Borel—proves Baire's theorem for **every complete metric space**. This forms a cornerstone of functional analysis, powering the Uniform Boundedness Principle and Open Mapping Theorem.
 :::

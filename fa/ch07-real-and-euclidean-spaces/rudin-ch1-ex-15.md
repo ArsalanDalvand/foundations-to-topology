@@ -9,7 +9,7 @@ lang: "fa"
 translation_role: "translation"
 translation_status: "synced"
 source_lang: "en"
-source_hash: "sha256:dade3d9c7185"
+source_hash: "sha256:2e35bec95c77"
 translators:
   - "process:ai-translator/2.0"
 title_fa: تمرین ۱.۱۵ رودین — شرط تساوی در نامساوی کوشی–شوارتز
@@ -84,6 +84,10 @@ $$
 
 (به‌طور هم‌ارز: یا همهٔ $a_j = 0$ هستند، یا همهٔ $b_j = 0$ هستند، یا $\mathbf{a} = \lambda \mathbf{b}$ برای عدد ناصفری چون $\lambda \in \mathbb{C}$ برقرار است.)
 
+:::tip[جرقهٔ کلیدی]
+اتحاد $\sum_{j=1}^n |Ba_j - Cb_j|^2 = B(AB - |C|^2)$ رودین تمام شکاف کوشی–شوارتز را در یک مجموع مربعات جای می‌دهد؛ به همین دلیل برای $B > 0$ برقراری تساوی صفر شدن تک‌تک جمله‌های $Ba_j - Cb_j$ را نتیجه می‌دهد.
+:::
+
 :::::proof[اثبات شرایط لازم و کافی]{#proof-schwarz-eq}
 
 ::::step[گام ۱: یادآوری اتحاد مجموع مربعات در قضیهٔ ۱.۳۵ رودین]{#step-1 cites="theorem-complex-schwarz-inequality,proof-complex-schwarz-inequality,complex-field-and-modulus"}
@@ -106,14 +110,14 @@ $$
 که در آن از $\sum_{j=1}^n \overline{a_j} b_j = \overline{\sum_{j=1}^n a_j \overline{b_j}} = \overline{C}$ استفاده کردیم.
 ::::
 
-::::step[گام ۲: شرط لازم — تساوی ایجاب می‌کند همهٔ b_j = 0 یا a_j = lambda b_j]{#step-2 uses="step-1" cites="field-axioms-and-arithmetic-props"}
+::::step[گام ۲: شرط لازم — تساوی نتیجه می‌دهد همهٔ b_j = 0 یا a_j = lambda b_j]{#step-2 uses="step-1" cites="field-axioms-and-arithmetic-props"}
 فرض کنید $|C|^2 = AB$. از آنجا که $B = \sum_{j=1}^n |b_j|^2 \ge 0$ است، دو حالت جامع زیر را داریم:
 
 * **حالت ۱ ($B = 0$):** هر جملهٔ $|b_j|^2$ نامنفی است. اگر برای اندیسی چون $j_0$ داشتیم $|b_{j_0}|^2 > 0$، آنگاه $\sum_{j=1}^n |b_j|^2 \ge |b_{j_0}|^2 > 0$ می‌شد که با $B = 0$ تناقض دارد. پس $|b_j|^2 = 0$ و در نتیجه $b_j = 0$ برای همهٔ $j \in \{1, \dots, n\}$.
 * **حالت ۲ ($B > 0$):** چون $AB - |C|^2 = 0$ است، گام ۱ می‌دهد $\sum_{j=1}^n |B a_j - C b_j|^2 = 0$.
 
 :::warrant[صفر شدن مجموع جملات نامنفی]{#warrant-zero-sum}
-برای اعداد حقیقی نامنفی $u_1, \dots, u_n \ge 0$، تساوی $\sum_{j=1}^n u_j = 0$ ایجاب می‌کند $u_j = 0$ برای هر $j$. اعمال این نتیجه بر $u_j = |B a_j - C b_j|^2$ می‌دهد $B a_j - C b_j = 0$ برای همهٔ $j \in \{1, \dots, n\}$.
+برای اعداد حقیقی نامنفی $u_1, \dots, u_n \ge 0$، تساوی $\sum_{j=1}^n u_j = 0$ نتیجه می‌دهد $u_j = 0$ برای هر $j$. اعمال این نتیجه بر $u_j = |B a_j - C b_j|^2$ می‌دهد $B a_j - C b_j = 0$ برای همهٔ $j \in \{1, \dots, n\}$.
 :::
 
 زیرا $B \ne 0$ است، تقسیم بر $B$ و انتخاب $\lambda = C/B \in \mathbb{C}$ نتیجه می‌دهد $a_j = \lambda b_j$ برای همهٔ $j \in \{1, \dots, n\}$.
@@ -149,9 +153,11 @@ $$
 
 :::pitfall[خطاهای رایج و حالت‌های مرزی]
 1. **فراموش کردن بردار صفر ($\mathbf{b} = \mathbf{0}$ یا $\mathbf{a} = \mathbf{0}$):** گفتن اینکه «تساوی برقرار است اگر و تنها اگر $a_j = \lambda b_j$» حالت $\mathbf{b} = \mathbf{0}$ همراه با $\mathbf{a} \ne \mathbf{0}$ را از قلم می‌اندازد! توجه کنید که $\mathbf{a} = \mathbf{0}$ خود زیرمجموعهٔ $a_j = \lambda b_j$ با $\lambda = 0$ است، اما $\mathbf{b} = \mathbf{0}$ وقتی $\mathbf{a} \ne \mathbf{0}$ باشد به شکل $\mathbf{a} = \lambda \mathbf{b}$ نوشته نمی‌شود.
-2. **ضرب داخلی حقیقی بدون قدر مطلق:** در [[theorem-cauchy-schwarz-and-triangle-inequality|قضیهٔ ۱.۳۷(d)]] برای $\mathbf{x}, \mathbf{y} \in \mathbb{R}^k$، تساوی $|\mathbf{x}\cdot\mathbf{y}| = |\mathbf{x}||\mathbf{y}|$ برقرار است اگر و تنها اگر $\mathbf{x}$ و $\mathbf{y}$ روی $\mathbb{R}$ وابستهٔ خطی باشند؛ در حالی که تساوی $\mathbf{x}\cdot\mathbf{y} = |\mathbf{x}||\mathbf{y}|$ (بدون قدر مطلق) شرط قوی‌ترِ هم‌جهت بودن را می‌طلبد، یعنی $\mathbf{x}=\mathbf{0}$ یا $\mathbf{y}=\mathbf{0}$ یا $\mathbf{x} = \lambda \mathbf{y}$ با $\lambda > 0$.
+2. **ضرب داخلی حقیقی بدون قدر مطلق:** در [[theorem-cauchy-schwarz-and-triangle-inequality|قضیهٔ ۱.۳۷(ت)]] برای $\mathbf{x}, \mathbf{y} \in \mathbb{R}^k$، تساوی $|\mathbf{x}\cdot\mathbf{y}| = |\mathbf{x}||\mathbf{y}|$ برقرار است اگر و تنها اگر $\mathbf{x}$ و $\mathbf{y}$ روی $\mathbb{R}$ وابستهٔ خطی باشند. اما تساوی $\mathbf{x}\cdot\mathbf{y} = |\mathbf{x}||\mathbf{y}|$ (بدون قدر مطلق) شرط قوی‌تر هم‌جهت بودن را می‌طلبد: یعنی $\mathbf{x}=\mathbf{0}$ یا $\mathbf{y}=\mathbf{0}$ یا $\mathbf{x} = \lambda \mathbf{y}$ با $\lambda > 0$.
 :::
 
 :::remark[نگرش کلان و پیوندها]
-از دیدگاه هندسی در $\mathbb{C}^n$ (یا $\mathbb{R}^k$)، هرگاه $B > 0$ باشد بردار $\mathbf{v} = \mathbf{a} - \frac{C}{B}\mathbf{b}$ خطای تصویر متعامد $\mathbf{a}$ بر زیرفضای تولیدشده به‌وسیلهٔ $\mathbf{b}$ است. اتحاد رودین $\sum |B a_j - C b_j|^2 = B(AB - |C|^2)$ بیان می‌کند که $B^2 |\mathbf{v}|^2 = B(AB - |C|^2)$، پس تساوی دقیقاً هنگامی رخ می‌دهد که مؤلفهٔ متعامد $\mathbf{v}$ صفر شود. این شرط همچنین تساوی در نامساوی‌های مثلثی مختلط و اقلیدسی (تمرین ۱.۱۲ و قضیهٔ ۱.۳۳(e)) را توصیف می‌کند، که در آن‌ها $|z_1 + z_2| = |z_1| + |z_2|$ است اگر و تنها اگر $z_1 \overline{z_2} \ge 0$ باشد.
+از دیدگاه هندسی در $\mathbb{C}^n$ (یا $\mathbb{R}^k$)، هرگاه $B > 0$ باشد بردار $\mathbf{v} = \mathbf{a} - \frac{C}{B}\mathbf{b}$ خطای تصویر متعامد $\mathbf{a}$ بر زیرفضای تولیدشده با $\mathbf{b}$ است. اتحاد رودین بیان می‌کند که $B^2 |\mathbf{v}|^2 = B(AB - |C|^2)$، پس تساوی دقیقاً هنگامی رخ می‌دهد که مؤلفهٔ متعامد $\mathbf{v}$ صفر شود.
+
+این شرط همچنین تساوی در نامساوی‌های مثلثی مختلط و اقلیدسی (تمرین ۱.۱۲ و قضیهٔ ۱.۳۳(ث)) را توصیف می‌کند، که در آن‌ها $|z_1 + z_2| = |z_1| + |z_2|$ است اگر و تنها اگر $z_1 \overline{z_2} \ge 0$ باشد.
 :::

@@ -71,6 +71,10 @@ To prove closedness and openness directly inside $\mathbb{Q}$, bound $|p^2 - q^2
 
 **Summary of Answers:** $E$ is **closed**, **bounded**, and **open** in $\mathbb{Q}$ (hence clopen in $\mathbb{Q}$), yet $E$ is **not compact**. Notice first that $E$ is nonempty because $\frac{3}{2} \in \mathbb{Q}$ satisfies $\left(\frac{3}{2}\right)^2 = \frac{9}{4} \in (2, 3)$.
 
+:::tip[Key Insight]
+Because $\pm\sqrt{2}$ and $\pm\sqrt{3}$ do not lie in $\mathbb{Q}$, the strict bounds $2 < p^2 < 3$ and weak bounds $2 \le p^2 \le 3$ cut out the exact same subset of $\mathbb{Q}$, making $E$ both open and closed in $\mathbb{Q}$. Yet $E$ fails compactness because rational points inside $E$ can approach the missing irrational endpoint $\sqrt{2} \notin \mathbb{Q}$.
+:::
+
 :::::proof[Complete Verification of All Four Properties]{#proof-ex-16}
 
 ::::step[Step 1: Irrationality of sqrt(2) and sqrt(3) and Boundedness of E]{#step-1 cites="proof-irrationality-of-sqrt2"}
@@ -123,7 +127,7 @@ $$
 G_n = \left\{p \in \mathbb{Q} : 2 + \frac{1}{n} < p^2 < 3\right\}.
 $$
 
-Each $G_n$ is open in $\mathbb{Q}$: in $\mathbb{R}$, the set $U_n = \left(-\sqrt{3}, -\sqrt{2 + 1/n}\right) \cup \left(\sqrt{2 + 1/n}, \sqrt{3}\right)$ is open, and $G_n = \mathbb{Q} \cap U_n$, so $G_n$ is open relative to $\mathbb{Q}$ by [[relative-openness-in-subspaces|Theorem 2.30]] (or by the exact neighborhood estimate of Step 3 with $\varepsilon = \min(p^2 - (2 + 1/n),\, 3 - p^2)$).
+Each $G_n$ is open in $\mathbb{Q}$. Indeed, $U_n = \left(-\sqrt{3}, -\sqrt{2 + 1/n}\right) \cup \left(\sqrt{2 + 1/n}, \sqrt{3}\right)$ is open in $\mathbb{R}$ and $G_n = \mathbb{Q} \cap U_n$, so $G_n$ is open relative to $\mathbb{Q}$ by [[relative-openness-in-subspaces|Theorem 2.30]] (or by Step 3 with $\varepsilon = \min(p^2 - (2 + 1/n),\, 3 - p^2)$).
 
 Next, $\{G_n\}_{n=2}^\infty$ covers $E$: if $p \in E$, then $p^2 - 2 > 0$, so by the Archimedean property ([[archimedean-property-and-density-of-q|Theorem 1.20(a)]]) there exists an integer $n \ge 2$ with $\frac{1}{n} < p^2 - 2$, giving $2 + \frac{1}{n} < p^2 < 3$ and hence $p \in G_n$.
 
@@ -144,6 +148,18 @@ Squaring positive numbers gives $2 < p^2 < 2 + \frac{1}{N} < 3$ (since $N \ge 2$
 
 :::::
 
+:::example[Concrete Numerical Trace: Rational Cutoff Near sqrt(2)]
+Because $\sqrt{2} \approx 1.41421\dots$ and $\sqrt{3} \approx 1.73205\dots$ are irrational, the positive part $E^+ = E \cap (0, \infty)$ satisfies
+$$
+E^+ = [\sqrt{2}, \sqrt{3}] \cap \mathbb{Q} = (\sqrt{2}, \sqrt{3}) \cap \mathbb{Q},
+$$
+and $E = E^+ \cup (-E^+)$ is clopen and bounded ($|p| < 2$) in $\mathbb{Q}$. Check explicit rationals near the irrational cutoff $c = \sqrt{2} \approx 1.41421\dots$:
+* $p_2 = 1.5 = \frac{3}{2} \in \mathbb{Q}$ has $p_2^2 = 2.25 \in (2, 3)$, and $p_1 = 1.42 = \frac{71}{50} \in \mathbb{Q}$ has $p_1^2 = 2.0164 \in (2, 3)$.
+* Truncating $\sqrt{2}$ upward produces a rational sequence $p_2 = 1.5,\ p_1 = 1.42,\ 1.415,\ 1.4143, \dots$ in $E^+$ converging to $c = \sqrt{2} \notin \mathbb{Q}$.
+
+Cover $-E^+$ by $G_- = (-\sqrt{3}, -\sqrt{2}) \cap \mathbb{Q}$ and cover $E^+$ by the $\mathbb{Q}$-open sets $U_n = (\sqrt{2} + 1/n, \sqrt{3}) \cap \mathbb{Q}$ ($n \ge 4$). Any finite subcollection $\{G_-, U_{n_1}, \dots, U_{n_k}\}$ with $N = \max\{n_1, \dots, n_k\}$ covers only $(\sqrt{2} + 1/N, \sqrt{3}) \cap \mathbb{Q}$ on $(0, \infty)$. For instance, at $N = 100$ we have $\sqrt{2} + 0.01 \approx 1.42421\dots > 1.42$, so $p_1 = 1.42 \in E^+$ remains uncovered.
+:::
+
 ::::::
 
 :::pitfall[Common Pitfalls & Edge Cases]
@@ -153,7 +169,7 @@ Squaring positive numbers gives $2 < p^2 < 2 + \frac{1}{N} < 3$ (since $N \ge 2$
 :::
 
 :::remark[Big-Picture Insight & Connections]
-Why does $E$ fail to be compact in $\mathbb{Q}$? By Theorem 2.33 and Theorem 2.34 ([[theorem-compact-sets-are-closed]]), compactness is an **intrinsic** property: $E$ is compact in $\mathbb{Q}$ if and only if $E$ is compact in $\mathbb{R}$, which would force $E$ to be closed in $\mathbb{R}$. Because $\sqrt{2}$ is a limit point of $E$ in $\mathbb{R}$ not belonging to $E$, $E$ cannot be compact in any metric space containing it (see [[pitfall-closed-bounded-not-compact]]).
+Why does $E$ fail to be compact in $\mathbb{Q}$? By Theorem 2.33 and Theorem 2.34 ([[theorem-compact-sets-are-closed]]), compactness is an **intrinsic** property. Thus $E$ is compact in $\mathbb{Q}$ if and only if $E$ is compact in $\mathbb{R}$, which would force $E$ to be closed in $\mathbb{R}$. Because $\sqrt{2}$ is a limit point of $E$ in $\mathbb{R}$ outside $E$, $E$ cannot be compact in any metric space containing it (see [[pitfall-closed-bounded-not-compact]]).
 
 Notice also that this very set $E$ exhibits the total disconnectedness of $\mathbb{Q}$: $E$ is a nontrivial clopen subset of $\mathbb{Q}$, decomposing $\mathbb{Q} = E \cup (\mathbb{Q} \setminus E)$ into two nonempty separated sets.
 :::

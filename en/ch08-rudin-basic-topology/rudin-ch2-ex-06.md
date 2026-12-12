@@ -71,6 +71,10 @@ When $q \in N_r(p)$ and $q \neq p$, shrink the radius around $q$ to $\delta = \m
 
 :::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+To show $(E')^c$ is open and $(\overline{E})' \subseteq E'$, shrink any neighborhood around a nearby point $q \neq p$ to radius $\delta = \min(r - d(p,q),\, d(p,q))$ so it avoids $p$. Passing to $E'$ can still lose limit points by discarding isolated points of $E$.
+:::
+
 ::::proof[Closedness of E', Equality (closure(E))' = E', and Counterexample for E'']
 
 :::step[Step 1: Prove That E' Is Closed]{uses="H1" proves="G1" cites="open-closed-duality-and-arbitrary-unions,neighborhoods-limit-points-and-open-closed-sets"}
@@ -145,7 +149,7 @@ Since $E' = \{0\} \neq \varnothing = (E')'$, $E$ and $E'$ do not have the same l
 
 :::pitfall[Common Pitfalls & Edge Cases]
 1. **Assuming $N_r(p) \cap E = \emptyset$ when $p \notin E'$:** If $p \in E$ is an *isolated point* of $E$, then $p \notin E'$ even though $p \in N_r(p) \cap E$ for every $r > 0$! One only gets $N_r(p) \cap (E \setminus \{p\}) = \emptyset$. That is precisely why Step 1 excludes $p$ from $N_\delta(q)$ by taking $\delta = \min(r - d(p, q),\, d(p, q))$.
-2. **Assuming $E'' = E'$ holds in general because $(\overline{E})' = E'$:** Adding $E'$ to $E$ does not create new limit points ($(\overline{E})' = E'$), which makes $\overline{E}$ closed. By contrast, *discarding* $E \setminus E'$ and passing to $E'$ can destroy limit points: for $E = \{1/n : n \in \mathbb{Z}^+\}$, $0$ was a limit point of $E$ only because of the points $1/n \in E$; once those points are discarded, $0$ stands isolated in $E'$.
+2. **Assuming $E'' = E'$ holds in general because $(\overline{E})' = E'$:** Adding $E'$ to $E$ does not create new limit points ($(\overline{E})' = E'$), which makes $\overline{E}$ closed. By contrast, *discarding* $E \setminus E'$ and passing to $E'$ can destroy limit points. For $E = \{1/n : n \in \mathbb{Z}^+\}$, $0$ was a limit point of $E$ only because of the points $1/n \in E$; once discarded, $0$ stands isolated in $E'$.
 3. **Note on general $T_0$ vs. metric spaces:** Step 1 uses the Hausdorff/metric separation property ($d(p, q) > 0$ for $q \neq p$) to dodge $p$ inside $N_\delta(q)$. In a non-$T_1$ topological space, derived sets need not be closed, whereas in every metric space $E'$ is always closed.
 :::
 

@@ -26,6 +26,10 @@ dok: 3
 verification_tier: L0_schema
 sources:
   - rudin-pma-3e#Ch1-Appendix:p17-21
+  - bergman-m104-qa#bqa-23,24,25,26:p17-21
+  - cummings-real-analysis#AppA.5:p323-324
+  - su-real-analysis-lectures#Lec03-04
+  - tao-analysis1-2023#Sec5.1-5.3:p82-95
 authors:
   - human:arsalan-dalvand
 created: '2026-12-04T15:10:00Z'
@@ -45,151 +49,149 @@ tags:
 ---
 
 :::abstract[Motivation and Core Intuition]
-Theorem 1.19 ([[real-field-existence-theorem]]) asserts that there exists an ordered field $\mathbb{R}$ with the least-upper-bound property containing $\mathbb{Q}$ as a subfield. Rather than taking $\mathbb{R}$ as an unexplained axiom, Rudin's Chapter 1 Appendix (pp. 17–21) constructs $\mathbb{R}$ directly from $\mathbb{Q}$ in nine steps: each real number is defined as a downward-closed subset of $\mathbb{Q}$ without a largest element—a **Dedekind cut**—so that suprema reduce simply to set unions.
+Theorem 1.19 ([[real-field-existence-theorem]]) asserts that there exists a complete ordered field $\mathbb{R}$ containing $\mathbb{Q}$. Rather than assuming $\mathbb{R}$ by fiat, Rudin's Chapter 1 Appendix (pp. 17–21) builds $\mathbb{R}$ explicitly from $\mathbb{Q}$ in nine steps: each real number is a downward-closed subset of $\mathbb{Q}$ without a largest element—a **Dedekind cut**—turning suprema into simple set unions.
 :::
 
 ---
 
-## 1. Cuts, Order, and Completeness (Steps 1–3)
+## 1. Motivation, Cuts, Order, and Completeness (Steps 1–3)
 
-Throughout the construction, $p, q, r, s, t, \dots$ denote rational numbers in $\mathbb{Q}$, and $\alpha, \beta, \gamma, \delta, \dots$ denote cuts.
+In [[theorem-irrationality-of-sqrt2]], $\mathbb{Q}$ is order-dense (between $p$ and $q$ sits $(p+q)/2$), yet still has gaps. As Bergman (bqa-26) notes, a bounded set $A \subseteq \mathbb{Q}$ can lack a supremum while its upper bounds $B$ lack an infimum; closing $A$ downward creates a single object sitting directly inside that gap.:sidenote[Throughout this construction, p, q, r, s, t denote rational numbers in Q, while alpha, beta, gamma, delta denote cuts in R.]
 
 :::definition[Dedekind Cut (Rudin Appendix, Step 1)]{#def-dedekind-cut}
-A :cloze[cut]{hint="nonempty proper downward-closed subset of Q with no largest element"} (or **Dedekind cut**) is any set $\alpha \subseteq \mathbb{Q}$ satisfying the following three properties:
-* **(I)** $\alpha$ is not empty, and $\alpha \neq \mathbb{Q}$.
+A :cloze[cut]{hint="nonempty proper downward-closed subset of Q with no largest element"} (or **Dedekind cut**) is a subset $\alpha \subseteq \mathbb{Q}$ satisfying three axioms:
+* **(I)** $\alpha$ is nonempty, and $\alpha \neq \mathbb{Q}$.
 * **(II)** If $p \in \alpha$, $q \in \mathbb{Q}$, and $q < p$, then $q \in \alpha$.
-* **(III)** If $p \in \alpha$, then $p < r$ for some $r \in \alpha$ *(that is, $\alpha$ has no largest member)*.
+* **(III)** If $p \in \alpha$, then $p < r$ for some $r \in \alpha$ *(so $\alpha$ has no largest element)*.
 
 Let $\mathbb{R}$ denote the set of all cuts.
 :::
 
-Property **(II)** immediately yields two comparison rules for any cut $\alpha$:
-1. If $p \in \alpha$ and $q \notin \alpha$, then $p < q$ (since $q \le p$ would force $q \in \alpha$ by (II)).
-2. If $r \notin \alpha$ and $r < s$, then $s \notin \alpha$ (since $s \in \alpha$ would force $r \in \alpha$ by (II)).
+**In plain terms:** Identify each real number $x$ with the infinite open left ray $(-\infty, x) \cap \mathbb{Q}$ of all rational numbers strictly below it. By axiom **(II)**, whenever $p \in \alpha$ and $q \notin \alpha$ we must have $p < q$, and if $r \notin \alpha$ with $r < s$ then $s \notin \alpha$.
+
+* **Game Semantics (No Maximum in (III) and Supremum in Step 3):** For axiom (III), if an **Adversary** picks any rational $p \in \alpha$, the **Prover** produces $r \in \alpha$ with $p < r$. For $\gamma = \sup A$ in Step 3, if the Adversary picks $\delta < \gamma$, the Prover finds $s \in \gamma \setminus \delta$, locates $\alpha \in A$ containing $s$, and proves $\delta < \alpha$.
 
 ### Step 2: Order on $\mathbb{R}$
 
-Define $\alpha < \beta$ to mean that $\alpha$ is a **proper subset** of $\beta$ ($\alpha \subsetneq \beta$). We check the two requirements of an ordered set ([[ordered-set-and-least-upper-bound-property]]):
-* **Transitivity:** If $\alpha < \beta$ and $\beta < \gamma$, then $\alpha \subsetneq \beta \subsetneq \gamma$, so $\alpha \subsetneq \gamma$, i.e., $\alpha < \gamma$.
-* **Trichotomy:** Because $\alpha \subsetneq \beta$, $\alpha = \beta$, and $\beta \subsetneq \alpha$ are mutually exclusive, at most one holds. To show that at least one holds, assume $\alpha \not< \beta$ and $\alpha \neq \beta$. Then $\alpha$ is not a subset of $\beta$, so there exists $p \in \alpha$ with $p \notin \beta$. For every $q \in \beta$, since $p \notin \beta$, property (II) for $\beta$ forces $q < p$; because $p \in \alpha$, property (II) for $\alpha$ gives $q \in \alpha$. Thus $\beta \subseteq \alpha$. Since $\beta \neq \alpha$, we conclude $\beta < \alpha$.
+Define $\alpha < \beta$ to mean $\alpha$ is a **proper subset** of $\beta$ ($\alpha \subsetneq \beta$). We verify the axioms of an ordered set ([[ordered-set-and-least-upper-bound-property]]):
 
-Hence $\mathbb{R}$ is an ordered set.
+* **Transitivity:** If $\alpha \subsetneq \beta$ and $\beta \subsetneq \gamma$, then $\alpha \subsetneq \gamma$, so $\alpha < \gamma$.
+* **Trichotomy:** The relations $\alpha \subsetneq \beta$, $\alpha = \beta$, and $\beta \subsetneq \alpha$ are mutually exclusive. If $\alpha \not< \beta$ and $\alpha \neq \beta$, pick $p \in \alpha \setminus \beta$. For any $q \in \beta$, property (II) for $\beta$ forces $q < p$, so property (II) for $\alpha$ gives $q \in \alpha$. Thus $\beta \subsetneq \alpha$, i.e., $\beta < \alpha$.
 
 ### Step 3: Least-Upper-Bound Property of $\mathbb{R}$
 
-Let $A$ be a nonempty subset of $\mathbb{R}$, and suppose $\beta \in \mathbb{R}$ is an upper bound of $A$. Define $\gamma$ to be the union of all cuts in $A$:
+Let $A \subseteq \mathbb{R}$ be nonempty and bounded above by $\beta \in \mathbb{R}$. Define $\gamma$ as the union of all cuts in $A$:
 $$
 \gamma = \bigcup_{\alpha \in A} \alpha = \{p \in \mathbb{Q} : p \in \alpha \text{ for some } \alpha \in A\}.
 $$
-We verify that $\gamma \in \mathbb{R}$ and $\gamma = \sup A$:
-1. **Property (I):** Since $A \neq \emptyset$, there exists $\alpha_0 \in A$. Because $\alpha_0$ is nonempty and $\alpha_0 \subseteq \gamma$, $\gamma$ is nonempty. Since $\alpha \subseteq \beta$ for every $\alpha \in A$, we have $\gamma \subseteq \beta$; because $\beta \neq \mathbb{Q}$, it follows that $\gamma \neq \mathbb{Q}$.
-2. **Property (II):** If $p \in \gamma$, then $p \in \alpha_1$ for some $\alpha_1 \in A$. For any $q \in \mathbb{Q}$ with $q < p$, we have $q \in \alpha_1 \subseteq \gamma$.
-3. **Property (III):** With $p \in \alpha_1$ as above, property (III) for $\alpha_1$ provides $r \in \alpha_1$ with $r > p$; then $r \in \gamma$. Thus $\gamma \in \mathbb{R}$.
-4. **Supremum verification:** For every $\alpha \in A$, $\alpha \subseteq \gamma$, so $\alpha \le \gamma$ and $\gamma$ is an upper bound of $A$. If $\delta \in \mathbb{R}$ satisfies $\delta < \gamma$, then $\delta \subsetneq \gamma$, so there exists $s \in \gamma$ with $s \notin \delta$. Since $s \in \gamma$, $s \in \alpha$ for some $\alpha \in A$; hence $\alpha \not\subseteq \delta$, which by trichotomy means $\delta < \alpha$. Therefore $\delta$ is not an upper bound of $A$, proving $\gamma = \sup A$.
+
+* **Why $\gamma \in \mathbb{R}$:** Pick $\alpha_0 \in A$; since $\emptyset \neq \alpha_0 \subseteq \gamma \subseteq \beta \neq \mathbb{Q}$, (I) holds. If $p \in \gamma$, then $p \in \alpha_1$ for some $\alpha_1 \in A$; any $q < p$ lies in $\alpha_1 \subseteq \gamma$ (giving (II)), and some $r > p$ in $\alpha_1$ lies in $\gamma$ (giving (III)).
+* **Why $\gamma = \sup A$:** Every $\alpha \in A$ satisfies $\alpha \subseteq \gamma$, so $\gamma$ is an upper bound. If $\delta < \gamma$, pick $s \in \gamma \setminus \delta$; then $s \in \alpha$ for some $\alpha \in A$, so $\delta < \alpha$ and $\delta$ is not an upper bound of $A$.:sidenote[Bergman Q&A (bqa-23): each cut is a set of rationals acting as one real number, so sup A is the single cut formed by their union. For inf A, taking the intersection of cuts in A almost works, except one must discard its largest element if one exists.]
 
 ---
 
-## 2. Addition and Multiplication of Cuts (Steps 4–7)
+## 2. Dedekind Cuts vs. Tao Ch. 5 Cauchy Sequences
+
+Rudin (Dedekind cuts) and Terence Tao (Ch. 5, §§5.1–5.3, pp. 82–95; Cantor's Cauchy sequences) published equivalent constructions in **1872**, trading off where the hard work lives:
+
+| Feature | Rudin: Dedekind Cuts (Ch. 1 App.) | Tao / Cantor: Cauchy Sequences (Tao Ch. 5) |
+| :--- | :--- | :--- |
+| **What is a real number?** | A downward-closed subset $\alpha \subsetneq \mathbb{Q}$ with no max | An equivalence class $\operatorname{LIM}_{n\to\infty} a_n$ of rational Cauchy sequences |
+| **Order & Completeness** | Effortless: $\alpha < \beta \iff \alpha \subsetneq \beta$, and $\sup A = \bigcup_{\alpha \in A} \alpha$ | Needs work: define positivity via sequences bounded away from $0$ |
+| **Arithmetic ($+$, $\times$, $-$)** | Casework-heavy: $-\alpha$ and $\alpha\beta$ need care with boundaries | Effortless: termwise $(a_n) + (b_n)$ and $(a_n)(b_n)$ |
+| **Generalization** | Requires a total order; stops at $\mathbb{R}$ | Generalizes to *any* metric space ($\mathbb{C}$, $\mathbb{R}^k$, $C([0,1])$) |
+
+---
+
+## 3. Addition and Multiplication of Cuts (Steps 4–7)
 
 ### Step 4: Addition and Axioms (A1)–(A5)
 
-For $\alpha, \beta \in \mathbb{R}$, define
+For cuts $\alpha, \beta \in \mathbb{R}$, define
 $$
-\begin{aligned}
-\alpha + \beta &= \{r + s : r \in \alpha,\, s \in \beta\}, \\
-0^* &= \{q \in \mathbb{Q} : q < 0\}.
-\end{aligned}
+\alpha + \beta = \{r + s : r \in \alpha,\, s \in \beta\}, \qquad 0^* = \{q \in \mathbb{Q} : q < 0\}.
 $$
-Note that $0^*$ is a cut: $-1 \in 0^*$ and $0 \notin 0^*$ give (I); $q < p < 0 \implies q < 0$ gives (II); and $p < p/2 < 0$ gives (III). We verify the addition axioms of [[field-axioms-and-arithmetic-props]] with $0^*$ as the additive identity:
+Notice $0^* \in \mathbb{R}$ ($-1 \in 0^*$, $0 \notin 0^*$, downward-closed, and $p < p/2 < 0$).
 
-* **(A1) Closure ($\alpha + \beta \in \mathbb{R}$):** Since $\alpha$ and $\beta$ are nonempty, $\alpha + \beta$ is nonempty. Choose $r' \notin \alpha$ and $s' \notin \beta$; for all $r \in \alpha$ and $s \in \beta$, we have $r < r'$ and $s < s'$, so $r + s < r' + s'$. Thus $r' + s' \notin \alpha + \beta$, proving (I). Next, if $p = r + s \in \alpha + \beta$ (with $r \in \alpha, s \in \beta$) and $q < p$, then $q - s < r$, so $q - s \in \alpha$ and $q = (q - s) + s \in \alpha + \beta$, proving (II). Choosing $t \in \alpha$ with $t > r$ gives $p < t + s \in \alpha + \beta$, proving (III).
-* **(A2) Commutativity:** Since $r + s = s + r$ in $\mathbb{Q}$, $\alpha + \beta = \{r + s : r \in \alpha, s \in \beta\} = \{s + r : s \in \beta, r \in \alpha\} = \beta + \alpha$.
-* **(A3) Associativity:** Both $(\alpha + \beta) + \gamma$ and $\alpha + (\beta + \gamma)$ equal $\{r + s + t : r \in \alpha, s \in \beta, t \in \gamma\}$ by associativity in $\mathbb{Q}$.
-* **(A4) Additive identity ($\alpha + 0^* = \alpha$):** If $r \in \alpha$ and $s \in 0^*$, then $s < 0$, so $r + s < r$ and hence $r + s \in \alpha$; thus $\alpha + 0^* \subseteq \alpha$. Conversely, given $p \in \alpha$, choose $r \in \alpha$ with $r > p$; then $p - r < 0$, so $p - r \in 0^*$ and $p = r + (p - r) \in \alpha + 0^*$. Hence $\alpha + 0^* = \alpha$.
+* **(A1) Closure:** Pick $r' \notin \alpha$ and $s' \notin \beta$; every $r \in \alpha, s \in \beta$ satisfies $r + s < r' + s'$, so $r' + s' \notin \alpha + \beta$ (giving (I)). If $q < r + s$, then $q - s < r$ lies in $\alpha$, so $q = (q - s) + s \in \alpha + \beta$ (giving (II)). Picking $t \in \alpha$ with $t > r$ gives $r + s < t + s \in \alpha + \beta$ (giving (III)).
+* **(A2)–(A3) Commutativity & Associativity:** Inherited directly from $+$ in $\mathbb{Q}$.
+* **(A4) Additive identity ($\alpha + 0^* = \alpha$):** If $r \in \alpha$ and $s < 0$, then $r + s < r$ lies in $\alpha$. Conversely, for $p \in \alpha$, pick $r \in \alpha$ with $r > p$; then $p - r \in 0^*$ and $p = r + (p - r) \in \alpha + 0^*$.
 * **(A5) Additive inverse:** Fix $\alpha \in \mathbb{R}$ and define
   $$
-  \begin{aligned}
-  \beta = \{p \in \mathbb{Q} :\; &\text{there exists } r \in \mathbb{Q},\, r > 0, \\
-  &\text{such that } -p - r \notin \alpha\}.
-  \end{aligned}
+  \beta = \{p \in \mathbb{Q} : \exists r \in \mathbb{Q},\, r > 0 \text{ with } -p - r \notin \alpha\}.
   $$
-  *To see $\beta \in \mathbb{R}$:* Pick $s \notin \alpha$ and set $p = -s - 1$; then $-p - 1 = s \notin \alpha$, so $p \in \beta$ ($\beta \neq \emptyset$). If $q \in \alpha$, then $-(-q) - r = q - r < q$ gives $q - r \in \alpha$ for every $r > 0$, so $-q \notin \beta$ ($\beta \neq \mathbb{Q}$). If $p \in \beta$ with $-p - r \notin \alpha$ ($r > 0$) and $q < p$, then $-q - r > -p - r \notin \alpha$, so $-q - r \notin \alpha$ and $q \in \beta$ (giving (II)). Putting $t = p + r/2 > p$ yields $-t - r/2 = -p - r \notin \alpha$, so $t \in \beta$ (giving (III)).
-  
-  *To see $\alpha + \beta = 0^*$:* If $r \in \alpha$ and $s \in \beta$, there exists $\delta > 0$ with $-s - \delta \notin \alpha$, so $-s \notin \alpha$ as well; hence $r < -s$, giving $r + s < 0$ and $\alpha + \beta \subseteq 0^*$. Conversely, pick $v \in 0^*$ and put $w = -v/2 > 0$. By the Archimedean property of $\mathbb{Q}$ (elementary for rationals: if $w = a/b$ with $a, b \in \mathbb{N}$ and $p_0 \in \alpha$, $q_0 \notin \alpha$, integer multiples $nw$ eventually exceed $q_0$ and fall below $p_0$), there exists an integer $n \in \mathbb{Z}$ such that $nw \in \alpha$ and $(n + 1)w \notin \alpha$. Setting $p = -(n + 2)w$, we have $-p - w = (n + 1)w \notin \alpha$, so $p \in \beta$, and $v = nw + p \in \alpha + \beta$. Thus $0^* \subseteq \alpha + \beta$, so $\alpha + \beta = 0^*$. We denote this cut $\beta$ by $-\alpha$.
+  Why the safety margin $r > 0$? As Bergman (bqa-24) explains, if $\mathbb{Q} \setminus \alpha$ happens to have a least element $q_0$ (as happens for rational cuts), plain negation would keep $-q_0$ as a forbidden maximum. Requiring $-p - r \notin \alpha$ strips $-q_0$ uniformly without splitting into cases, and $t = p + r/2 > p$ satisfies $-t - r/2 = -p - r \notin \alpha$ for (III).:sidenote[To prove alpha + beta = 0*, take v in 0*, set w = -v/2 > 0, and use the elementary Archimedean property of Q to find an integer n with nw in alpha and (n+1)w not in alpha; then p = -(n+2)w lies in beta and v = nw + p.]
 
 ### Step 5: Order Compatibility of Addition
 
-Because Axioms (A1)–(A5) hold, Proposition 1.14 (cancellation) of [[field-axioms-and-arithmetic-props]] holds in $\mathbb{R}$. If $\alpha, \beta, \gamma \in \mathbb{R}$ and $\beta < \gamma$, then $\beta \subsetneq \gamma$ implies $\alpha + \beta \subseteq \alpha + \gamma$. Equality $\alpha + \beta = \alpha + \gamma$ would force $\beta = \gamma$ by cancellation; hence $\alpha + \beta \subsetneq \alpha + \gamma$, i.e., $\alpha + \beta < \alpha + \gamma$. This establishes Axiom (i) of [[ordered-field-and-order-props]]. In particular, $\alpha > 0^*$ if and only if $-\alpha < 0^*$.
+By (A1)–(A5), cancellation ([[field-axioms-and-arithmetic-props]]) holds in $\mathbb{R}$. If $\beta < \gamma$, then $\beta \subsetneq \gamma$ implies $\alpha + \beta \subseteq \alpha + \gamma$; equality is ruled out by cancellation, so $\alpha + \beta < \alpha + \gamma$. In particular, $\alpha > 0^* \iff -\alpha < 0^*$.
 
 ### Step 6: Multiplication on $\mathbb{R}^+$
 
 Let $\mathbb{R}^+ = \{\alpha \in \mathbb{R} : \alpha > 0^*\}$. For $\alpha, \beta \in \mathbb{R}^+$, define
 $$
 \begin{aligned}
-\alpha\beta = \{p \in \mathbb{Q} :\; &p < rs \text{ for some } r \in \alpha,\, s \in \beta \\
-&\text{with } r > 0,\, s > 0\},
+\alpha\beta &= \{p \in \mathbb{Q} : p < rs \text{ for some } r \in \alpha,\, s \in \beta \text{ with } r > 0,\, s > 0\}, \\
+1^* &= \{q \in \mathbb{Q} : q < 1\}.
 \end{aligned}
 $$
-and define $1^* = \{q \in \mathbb{Q} : q < 1\}$. Note that $\alpha\beta \in \mathbb{R}^+$ (all negative rationals lie in $\alpha\beta$ since $rs > 0$, while $r's' \notin \alpha\beta$ for any $r' \notin \alpha, s' \notin \beta$ since $r, s > 0$ implies $rs < r's'$), so Axiom (ii) of [[ordered-field-and-order-props]] holds on $\mathbb{R}^+$. Checking (M1)–(M5) and (D) on $\mathbb{R}^+$ with $1^*$ in the role of $1$ mirrors Step 4 (for (M5) on $\alpha \in \mathbb{R}^+$, one sets $\alpha^{-1} = \{p \in \mathbb{Q} : p \le 0\} \cup \{p > 0 : \exists r > 0 \text{ with } (p+r)^{-1} \notin \alpha\}$).
+As Bergman (bqa-25) notes, multiplying arbitrary elements of $\alpha$ and $\beta$ fails because large negatives multiply into huge positives, while restricting to nonnegative elements breaks on $0^*$ (which has no positive elements). Defining $p < rs$ for positive $r, s$ automatically sweeps in $0$ and all negative rationals cleanly. Axioms (M1)–(M5) and (D) on $\mathbb{R}^+$ mirror Step 4.:sidenote[For (M5) on alpha in R+, set alpha^{-1} = {p in Q : p <= 0} union {p > 0 : exists r > 0 with (p+r)^{-1} not in alpha}.]
 
 ### Step 7: Multiplication on All of $\mathbb{R}$ and Distributivity
 
-We extend multiplication to all $\alpha, \beta \in \mathbb{R}$ by setting $\alpha 0^* = 0^* \alpha = 0^*$ and
+Extend multiplication to all $\alpha, \beta \in \mathbb{R}$ by $\alpha 0^* = 0^* \alpha = 0^*$ and sign rules:
 $$
 \alpha\beta = \begin{cases}
 (-\alpha)(-\beta) & \text{if } \alpha < 0^*,\, \beta < 0^*, \\
 -[(-\alpha)\beta] & \text{if } \alpha < 0^*,\, \beta > 0^*, \\
--[\alpha(-\beta)] & \text{if } \alpha > 0^*,\, \beta < 0^*,
+-[\alpha(-\beta)] & \text{if } \alpha > 0^*,\, \beta < 0^*.
 \end{cases}
 $$
-where the products on the right are already defined in Step 6. Since $1^* > 0^*$, we have $1^* \neq 0^*$. Axioms (M1)–(M5) follow on all of $\mathbb{R}$ from Step 6 and the identity $-(-\gamma) = \gamma$ (Proposition 1.14(d)). Distributivity $\alpha(\beta + \gamma) = \alpha\beta + \alpha\gamma$ is verified by sign cases: for instance, if $\alpha > 0^*$, $\beta < 0^*$, and $\beta + \gamma > 0^*$, then $\gamma = (\beta + \gamma) + (-\beta)$ has all terms in $\mathbb{R}^+$, so distributivity in $\mathbb{R}^+$ gives $\alpha\gamma = \alpha(\beta + \gamma) + \alpha(-\beta) = \alpha(\beta + \gamma) - \alpha\beta$, whence $\alpha\beta + \alpha\gamma = \alpha(\beta + \gamma)$. The remaining sign combinations are analogous.
-
-This completes the proof that $\mathbb{R}$ is an ordered field with the least-upper-bound property.
+Since $1^* > 0^*$, we have $1^* \neq 0^*$. Axioms (M1)–(M5) follow from Step 6 and $-(-\gamma) = \gamma$. Distributivity $\alpha(\beta + \gamma) = \alpha\beta + \alpha\gamma$ follows by checking sign cases (for example, if $\alpha > 0^*$, $\beta < 0^*$, and $\beta + \gamma > 0^*$, write $\gamma = (\beta + \gamma) + (-\beta)$ so all terms lie in $\mathbb{R}^+$).
 
 ---
 
-## 3. Embedding the Rational Field (Steps 8–9)
+## 4. Embedding the Rational Field (Steps 8–9) and Triad of Examples
 
 ### Step 8: Rational Cuts $r^*$
 
-For each $r \in \mathbb{Q}$, define the **rational cut**
-$$
-r^* = \{p \in \mathbb{Q} : p < r\}.
-$$
-Each $r^*$ satisfies (I)–(III), so $r^* \in \mathbb{R}$. These cuts satisfy three preservation identities:
+For each $r \in \mathbb{Q}$, define $r^* = \{p \in \mathbb{Q} : p < r\}$. Each $r^* \in \mathbb{R}$, and:
 * **(a)** $r^* + s^* = (r + s)^*$;
 * **(b)** $r^* s^* = (rs)^*$;
 * **(c)** $r^* < s^*$ if and only if $r < s$.
 
 :::proof[Proof of Rational Cut Identities (Step 8)]{foldable}
-**(a)** If $p \in r^* + s^*$, then $p = u + v$ with $u < r$ and $v < s$, so $p < r + s$ and $p \in (r + s)^*$. Conversely, if $p \in (r + s)^*$, then $p < r + s$; putting $t = (r + s - p)/2 > 0$, $r' = r - t < r$, and $s' = s - t < s$, we have $r' \in r^*$, $s' \in s^*$, and $r' + s' = r + s - 2t = p \in r^* + s^*$.
+**(a)** If $p \in r^* + s^*$, then $p = u + v < r + s$, so $p \in (r + s)^*$. Conversely, if $p < r + s$, put $t = (r + s - p)/2 > 0$; then $r - t \in r^*$, $s - t \in s^*$, and $(r - t) + (s - t) = p$.
 
-**(b)** For $r, s > 0$, if $p \in r^* s^*$ then $p < uv < rs$ for some $0 < u < r$ and $0 < v < s$, so $p \in (rs)^*$; conversely, if $0 < p < rs$, choosing $u \in \mathbb{Q}$ with $\sqrt{p/s}$ replaced rationally—specifically $u$ between $p/s$ and $r$, and $v$ between $p/u$ and $s$—gives $u \in r^*, v \in s^*$ with $p < uv$, while $p \le 0$ lies in both $r^* s^*$ and $(rs)^*$. Sign cases extend this to all $r, s \in \mathbb{Q}$.
+**(b)** For $r, s > 0$, $p \in r^* s^*$ gives $p < uv < rs$, so $p \in (rs)^*$. Conversely, if $0 < p < rs$, choose $u \in \mathbb{Q}$ between $p/s$ and $r$, then $v \in \mathbb{Q}$ between $p/u$ and $s$; then $u \in r^*$, $v \in s^*$, and $p < uv$, while all $p \le 0$ lie in both sets. Sign cases cover all $r, s \in \mathbb{Q}$.
 
-**(c)** If $r < s$, then $r \in s^*$ while $r \notin r^*$, so $r^* \subsetneq s^*$ (and $r^* \subseteq s^*$ since $p < r \implies p < s$), giving $r^* < s^*$. Conversely, if $r^* < s^*$, there exists $p \in s^*$ with $p \notin r^*$, so $r \le p < s$, whence $r < s$. $\blacksquare$
+**(c)** If $r < s$, then $r \in s^* \setminus r^*$ and $r^* \subseteq s^*$, so $r^* < s^*$. Conversely, if $r^* < s^*$, pick $p \in s^* \setminus r^*$; then $r \le p < s$, so $r < s$. $\blacksquare$
 :::
 
 ### Step 9: Isomorphism with $\mathbb{Q}^*$ and Uniqueness
 
-Step 8 shows that the map $r \mapsto r^*$ preserves sums, products, and order; therefore, the ordered field $\mathbb{Q}$ is isomorphic to the subfield $\mathbb{Q}^* = \{r^* : r \in \mathbb{Q}\} \subseteq \mathbb{R}$. Identifying each rational $r$ with its rational cut $r^*$ realizes $\mathbb{Q}$ as a subfield of $\mathbb{R}$, completing the proof of Theorem 1.19 ([[real-field-existence-theorem]]).
+The map $r \mapsto r^*$ embeds $\mathbb{Q}$ onto $\mathbb{Q}^* = \{r^* : r \in \mathbb{Q}\} \subseteq \mathbb{R}$ as an order-preserving subfield, completing the proof of Theorem 1.19 ([[real-field-existence-theorem]]). Any two complete ordered fields are isomorphic, so $\mathbb{R}$ is unique up to isomorphism.
 
-:::remark[Historical Note: Dedekind vs. Cantor (1872)]
-Richard Dedekind (cuts in $\mathbb{Q}$) and Georg Cantor (equivalence classes of Cauchy sequences of rational numbers, treated via Chapter 3 metric completion) both published their constructions of $\mathbb{R}$ in **1872**. Moreover, any two ordered fields possessing the least-upper-bound property are isomorphic as ordered fields, so $\mathbb{R}$ is uniquely characterized up to isomorphism by Theorem 1.19.
-:::
+### Triad of Examples and Hypothesis Stress-Test
 
----
+| Role | Subset of $\mathbb{Q}$ | Valid Cut? | Meaning / Diagnosis |
+| :--- | :--- | :--- | :--- |
+| **Standard (Irrational)** | $\alpha = \{q \in \mathbb{Q} : q \le 0 \text{ or } (q > 0,\, q^2 < 2)\}$ | Yes | Represents $\sqrt{2} \in \mathbb{R}$ despite $\sqrt{2} \notin \mathbb{Q}$ |
+| **Boundary (Rational)** | $0^* = \{q \in \mathbb{Q} : q < 0\}$ | Yes | Represents $0 \in \mathbb{R}$; $0$ itself is excluded by (III) |
+| **Near-Miss (Fails (III))** | $S = \{q \in \mathbb{Q} : q \le 1\}$ | No | Has largest element $1$, duplicating $1^*$ if allowed |
 
-## 4. Summary Table and Conceptual Check
-
-| Step | Construction Element | Key Mathematical Mechanism |
+| Dropped Cut Axiom | Counterexample | What Breaks? |
 | :--- | :--- | :--- |
-| Step 1 | Cut $\alpha \subseteq \mathbb{Q}$ | Nonempty proper downward-closed set without maximum |
-| Step 2 | Order $\alpha < \beta$ | Proper subset $\alpha \subsetneq \beta$ |
-| Step 3 | Supremum $\sup A$ | Set union $\gamma = \bigcup_{\alpha \in A} \alpha$ |
-| Steps 4–5 | Addition $\alpha + \beta$, identity $0^*$ | Pairwise sums; $(-\alpha)$ uses Archimedean property of $\mathbb{Q}$ |
-| Steps 6–7 | Multiplication $\alpha\beta$, identity $1^*$ | Positive products $p < rs$ on $\mathbb{R}^+$, extended by signs |
-| Steps 8–9 | Rational embedding $r \mapsto r^*$ | Order-preserving field isomorphism $\mathbb{Q} \cong \mathbb{Q}^* \subseteq \mathbb{R}$ |
+| Drop (I) ($\alpha \neq \emptyset, \mathbb{Q}$) | $\alpha = \emptyset$ or $\alpha = \mathbb{Q}$ | Would add $-\infty$ and $+\infty$, breaking field axioms |
+| Drop (II) (downward closed) | $\alpha = (0, 1) \cap \mathbb{Q}$ | Subset inclusion $\subsetneq$ fails trichotomy (order breaks) |
+| Drop (III) (no largest element) | $S = \{q \in \mathbb{Q} : q \le 1\}$ | Both $1^*$ and $S$ would represent $1$, breaking $r \mapsto r^*$ |
+
+* **Is the converse true?** Every Dedekind cut corresponds to a unique real number $x \in \mathbb{R}$, and conversely every real number $x$ corresponds to a unique cut $\alpha_x = \{q \in \mathbb{Q} : q < x\}$.
 
 :::question[Learner-Generated Example Challenge]
 Verify that the set $\alpha = \{q \in \mathbb{Q} : q \le 0 \text{ or } (q > 0 \text{ and } q^2 < 2)\}$ satisfies cut axioms (I), (II), and (III), and explain what real number $\alpha$ represents in $\mathbb{R}$ even though $\sqrt{2} \notin \mathbb{Q}$.
+:::
+
+:::tip[30-Second Takeaway]
+Dedekind cuts model each real number as its downward-closed open left ray of rationals, making order ($\subsetneq$) and suprema ($\bigcup \alpha$) effortless while pushing technical effort into $-\alpha$ and multiplication. Unlike Tao's Ch. 5 Cauchy sequences (which generalize to all metric spaces), Dedekind cuts exploit the linear order of $\mathbb{Q}$ directly to prove Theorem 1.19.
 :::

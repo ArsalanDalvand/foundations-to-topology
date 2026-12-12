@@ -61,6 +61,10 @@ Use the multiplicativity of modulus (Theorem 1.33(c) in [[complex-field-and-modu
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Divide $z$ by its own length $r = |z|$ whenever $z \neq 0$ to project onto the unit circle, and handle $z = 0$ separately—where $r = 0$ stays unique while every unit $w$ works.
+:::
+
 :::::proof[Existence and Case-by-Case Uniqueness of Polar Decomposition]
 
 ::::step[Step 1: Prove Existence When z is Nonzero]{uses="H1" cites="complex-field-and-modulus,strategy-disjunction-and-proof-by-cases"}

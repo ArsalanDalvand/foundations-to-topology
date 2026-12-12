@@ -62,10 +62,14 @@ Because $0 \in K$, some set $G_{\alpha_0}$ in the cover must contain $0$. Becaus
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Because $0 \in K$ is the limit of $1/n$, any open set $G_{\alpha_0}$ covering $0$ contains a whole open interval $(-r, r)$ around $0$. That single open set swallows all infinitely many points $1/n < r$, leaving only finitely many points outside $(-r, r)$ to cover one by one.
+:::
+
 :::::proof[Direct Open-Cover Verification of Compactness]{proves="G1"}
 
 ::::step[Step 1: Unpack an Arbitrary Open Cover and Trap 0 Inside a Neighborhood]{uses="H1" cites="open-covers-and-compact-sets,neighborhoods-limit-points-and-open-closed-sets,strategy-proving-universal-goals"}
-Let $\{G_\alpha\}$ be an arbitrary open cover of $K$ in $\mathbb{R}^1$ (Rudin Definition 2.31 in [[open-covers-and-compact-sets]]); that is, each $G_\alpha$ is an open subset of $\mathbb{R}^1$ and
+Let $\{G_\alpha\}$ be an arbitrary open cover of $K$ in $\mathbb{R}^1$ (Rudin Definition 2.31 in [[open-covers-and-compact-sets]]). By definition, each $G_\alpha$ is an open subset of $\mathbb{R}^1$ and
 $$
 \begin{aligned}
 K &= \{0\} \cup \left\{\, \frac{1}{n} \;\middle|\; n \in \mathbb{Z}^+ \,\right\} \\
@@ -112,14 +116,22 @@ Since $\{G_\alpha\}$ was an arbitrary open cover of $K$, $K$ is compact directly
 
 :::::
 
+:::example[Concrete Numerical Trace: epsilon = 0.05]
+Suppose the cover element $G_{\alpha_0}$ containing $0$ accommodates the ball $B_{0.05}(0) = (-0.05, 0.05)$, so $\varepsilon = 0.05 = \frac{1}{20}$ and the finite threshold is $N = 20$. For every $n \ge 21$, we have
+$$
+0 < \frac{1}{n} \le \frac{1}{21} \approx 0.0476 < 0.05,
+$$
+so the infinite tail $\{0\} \cup \{\, 1/n \mid n \ge 21 \,\}$ is captured by $B_{0.05}(0) \subseteq G_{\alpha_0}$. Outside $B_{0.05}(0)$, at most the $20$ isolated points $\{1, \frac{1}{2}, \dots, \frac{1}{20}\}$ remain, requiring at most $20$ additional cover sets $G_{\alpha_1}, \dots, G_{\alpha_{20}}$.
+:::
+
 ::::::
 
 :::pitfall[Common Pitfalls & Edge Cases]
 1. **Invoking Heine–Borel:** Even though $K$ is indeed closed ($K' = \{0\} \subseteq K$) and bounded ($K \subseteq [0, 1]$), the problem explicitly forbids using the Heine–Borel theorem ([[theorem-heine-borel]]). Using Heine–Borel defeats the purpose of seeing how the open-cover definition works directly.
-2. **Assuming the open sets $G_\alpha$ are open intervals:** An arbitrary open set $G_{\alpha_0}$ in $\mathbb{R}^1$ need not be a single segment $(a, b)$; however, because $0 \in G_{\alpha_0}$ and $G_{\alpha_0}$ is open, it *contains* some symmetric segment $(-r, r)$, which is all the proof needs.
+2. **Assuming the open sets $G_\alpha$ are open intervals:** An arbitrary open set $G_{\alpha_0}$ in $\mathbb{R}^1$ need not be a single segment $(a, b)$. However, because $0 \in G_{\alpha_0}$ and $G_{\alpha_0}$ is open, it *contains* some symmetric segment $(-r, r)$, which is all the proof needs.
 3. **Leaving $N = 1$ unchecked:** If $r > 1$, then $N_0 = 1$ already satisfies $1/N_0 < r$ and the entire set $K$ lies inside $G_{\alpha_0}$ itself. Setting $N = \max(N_0, 2)$ ensures the index range $1 \le k \le N - 1$ is always nonempty and avoids an awkward empty-index notation.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-This exercise isolates the exact mechanism behind compactness of convergent sequences together with their limits: in *any* metric space $X$, if a sequence $\{p_n\}$ converges to $p$, then the set $K = \{p\} \cup \{p_n : n \in \mathbb{Z}^+\}$ is compact by the exact same one-neighborhood-plus-finite-tail argument. Iterating this idea across two levels of limit points gives the construction of [[rudin-ch2-ex-13]], a compact set with countably infinitely many limit points.
+This exercise isolates the exact mechanism behind compactness of convergent sequences together with their limits. In *any* metric space $X$, if a sequence $\{p_n\}$ converges to $p$, then $K = \{p\} \cup \{p_n : n \in \mathbb{Z}^+\}$ is compact by the exact same one-neighborhood-plus-finite-tail argument. Iterating this idea across two levels of limit points gives the construction of [[rudin-ch2-ex-13]], a compact set with countably infinitely many limit points.
 :::

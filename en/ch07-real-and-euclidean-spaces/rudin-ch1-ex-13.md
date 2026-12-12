@@ -60,6 +60,10 @@ To bound $\bigl||x| - |y|\bigr|$, you need *both* $|x| - |y| \le |x - y|$ and $-
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Decompose $x = (x - y) + y$ to bound $|x| - |y|$ from above, then swap $x$ and $y$ to bound $|y| - |x|$ by the exact same quantity $|x - y|$.
+:::
+
 :::::proof[Symmetric Triangle-Inequality Proof]
 
 ::::step[Step 1: Bound |x| - |y| Above]{uses="H1" cites="complex-field-and-modulus,ordered-field-and-order-props"}

@@ -66,6 +66,10 @@ Use bilinearity and symmetry of the Euclidean inner product to expand both $|\ma
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Expanding $|\mathbf{x} \pm \mathbf{y}|^2 = |\mathbf{x}|^2 \pm 2(\mathbf{x} \cdot \mathbf{y}) + |\mathbf{y}|^2$ produces opposite cross terms $\pm 2(\mathbf{x} \cdot \mathbf{y})$ that cancel identically when added.
+:::
+
 :::::proof[Algebraic Proof and Geometric Interpretation]{#proof-parallelogram}
 
 ::::step[Step 1: Inner-Product Expansion]{#step-1 cites="euclidean-space-inner-product-and-norm"}
@@ -105,7 +109,7 @@ $$
 ::::step[Step 3: Geometric Interpretation for Parallelograms]{#step-3 uses="step-2"}
 When $\mathbf{x}, \mathbf{y} \in \mathbb{R}^k$ ($k \ge 2$) are non-collinear, the points $\mathbf{0}, \mathbf{x}, \mathbf{x} + \mathbf{y}, \mathbf{y}$ form the four vertices of a parallelogram in the $2$-dimensional plane spanned by $\mathbf{x}$ and $\mathbf{y}$:
 
-* Its two pairs of opposite sides are represented by $\mathbf{x}$ (from $\mathbf{0}$ to $\mathbf{x}$, and from $\mathbf{y}$ to $\mathbf{x} + \mathbf{y}$) and $\mathbf{y}$ (from $\mathbf{0}$ to $\mathbf{y}$, and from $\mathbf{x}$ to $\mathbf{x} + \mathbf{y}$), having lengths $|\mathbf{x}|$ and $|\mathbf{y}|$.
+* Its two pairs of opposite sides are represented by $\mathbf{x}$ (from $\mathbf{0}$ to $\mathbf{x}$, and from $\mathbf{y}$ to $\mathbf{x} + \mathbf{y}$) and $\mathbf{y}$ (from $\mathbf{0}$ to $\mathbf{y}$, and from $\mathbf{x}$ to $\mathbf{x} + \mathbf{y}$). Their side lengths are $|\mathbf{x}|$ and $|\mathbf{y}|$.
 * Its two diagonals join $\mathbf{0}$ to $\mathbf{x} + \mathbf{y}$ (the vector $\mathbf{x} + \mathbf{y}$, of length $|\mathbf{x} + \mathbf{y}|$) and $\mathbf{y}$ to $\mathbf{x}$ (the vector $\mathbf{x} - \mathbf{y}$, of length $|\mathbf{x} - \mathbf{y}|$).
 
 Therefore, the identity states that **in any parallelogram, the sum of the squares of the lengths of the two diagonals equals the sum of the squares of the lengths of all four sides**:
@@ -116,6 +120,25 @@ $$
 ::::
 
 :::::
+
+:::example[Concrete Numerical Check]
+1. **Orthogonal sides (a $3 \times 4$ rectangle):** Take $\mathbf{x} = (3, 0)$ and $\mathbf{y} = (0, 4)$ in $\mathbb{R}^2$. The diagonals are $\mathbf{x} + \mathbf{y} = (3, 4)$ and $\mathbf{x} - \mathbf{y} = (3, -4)$, both of length $5$:
+   $$
+   \begin{aligned}
+   |\mathbf{x} + \mathbf{y}|^2 + |\mathbf{x} - \mathbf{y}|^2
+   &= 5^2 + 5^2 = 50 \\
+   &= 2(9) + 2(16) = 2|\mathbf{x}|^2 + 2|\mathbf{y}|^2.
+   \end{aligned}
+   $$
+2. **Non-orthogonal sides:** Take $\mathbf{x} = (1, 2)$ and $\mathbf{y} = (2, 1)$ in $\mathbb{R}^2$. Then $\mathbf{x} + \mathbf{y} = (3, 3)$ and $\mathbf{x} - \mathbf{y} = (-1, 1)$, so
+   $$
+   \begin{aligned}
+   |\mathbf{x} + \mathbf{y}|^2 + |\mathbf{x} - \mathbf{y}|^2
+   &= (9 + 9) + (1 + 1) = 20 \\
+   &= 2(5) + 2(5) = 2|\mathbf{x}|^2 + 2|\mathbf{y}|^2.
+   \end{aligned}
+   $$
+:::
 
 ::::::
 

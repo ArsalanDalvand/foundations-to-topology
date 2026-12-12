@@ -68,6 +68,10 @@ Countability of $\mathbb{Q}^k$ follows directly from Rudin Theorem 2.13 and its 
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+By scaling the coordinatewise tolerance to $r/k$ instead of $r$, the $k$ squared errors sum to at most $k \cdot (r/k)^2 = r^2/k \le r^2$. Thus the countable lattice $\mathbb{Q}^k$ approximates every point of $\mathbb{R}^k$ arbitrarily closely in Euclidean distance.
+:::
+
 :::::proof[Countability and Density of $\mathbb{Q}^k$ in $\mathbb{R}^k$]{#proof-ex22}
 
 ::::step[Step 1: $\mathbb{Q}^k$ Is Countable]{#step-1 cites="countable-union-and-countability-of-q,rudin-countability-bridge"}
@@ -108,6 +112,14 @@ d(\mathbf{x}, \mathbf{q}) = |\mathbf{x} - \mathbf{q}| < r.
 $$
 
 Thus every neighborhood $N_r(\mathbf{x})$ contains a point $\mathbf{q} \in \mathbb{Q}^k$ with $\mathbf{q} \neq \mathbf{x}$. Hence every point $\mathbf{x} \in \mathbb{R}^k$ is a limit point of $\mathbb{Q}^k$, so in particular $\mathbb{Q}^k$ is dense in $\mathbb{R}^k$.
+
+:::example[Concrete Numerical Check ($k = 2$, $r = 0.01$)]
+Take $\mathbf{x} = (\pi/10,\, e) = (0.314\dots,\, 2.718\dots) \in \mathbb{R}^2$ and $r = 0.01$. Two-decimal rounding yields $\mathbf{q} = (0.31,\, 2.72) \in \mathbb{Q}^2$, with
+$$
+|\mathbf{x} - \mathbf{q}| \approx \sqrt{(0.00416)^2 + (-0.00172)^2} \approx 0.00450 < 0.01 = r.
+$$
+To satisfy the strict one-sided interval $(x_i, x_i + r/2)$ of Step 2 (with $r/2 = 0.005$), pick $\mathbf{q}' = (0.315,\, 2.72) \in \mathbb{Q}^2$; then $x_1 < 0.315 < x_1 + 0.005$ and $x_2 < 2.72 < x_2 + 0.005$, giving $|\mathbf{x} - \mathbf{q}'| < 0.005\sqrt{2} < 0.01 = r$.
+:::
 ::::
 
 ::::step[Step 3: Conclusion]{#step-3 uses="step-1,step-2"}
@@ -119,11 +131,13 @@ Since $\mathbb{Q}^k \subseteq \mathbb{R}^k$ is both countable and dense in $\mat
 ::::::
 
 :::pitfall[Common Pitfalls & Edge Cases]
-1. **Forgetting the dimension factor $k$ (or $\sqrt{k}$) in the coordinate bound:** Picking $|x_i - q_i| < r$ in each coordinate only guarantees $|\mathbf{x} - \mathbf{q}| < \sqrt{k}\,r$, which exceeds $r$ when $k \ge 2$! Scaling the coordinate tolerance to $r/k$ (or $r/\sqrt{k}$) ensures $|\mathbf{x} - \mathbf{q}| < r$.
-2. **Checking only $q \in N_r(x)$ without addressing limit point vs. membership:** Choosing the one-sided open interval $(x_i, x_i + r/k)$ guarantees $q_i \neq x_i$, so $\mathbf{q} \neq \mathbf{x}$ automatically and every $\mathbf{x} \in \mathbb{R}^k$ is strictly a limit point of $\mathbb{Q}^k$ (not merely a point of $\mathbb{Q}^k$).
-3. **Conflating "dense" with "every point is isolated" or "uncountable":** $\mathbb{Q}^k$ is countable and dense in the uncountable space $\mathbb{R}^k$; separability captures precisely this approximation of a large continuous space by a countable skeleton.
+1. **Forgetting the dimension factor $k$ (or $\sqrt{k}$) in the coordinate bound:** Picking $|x_i - q_i| < r$ in each coordinate only guarantees $|\mathbf{x} - \mathbf{q}| < \sqrt{k}\,r$, which exceeds $r$ when $k \ge 2$. Scaling the tolerance to $r/k$ (or $r/\sqrt{k}$) ensures $|\mathbf{x} - \mathbf{q}| < r$.
+
+2. **Checking only $q \in N_r(x)$ without addressing limit point vs. membership:** Choosing $(x_i, x_i + r/k)$ guarantees $q_i \neq x_i$, so $\mathbf{q} \neq \mathbf{x}$ automatically. Hence every $\mathbf{x} \in \mathbb{R}^k$ is strictly a limit point of $\mathbb{Q}^k$.
+
+3. **Conflating "dense" with "every point is isolated" or "uncountable":** $\mathbb{Q}^k$ is countable yet dense in the uncountable space $\mathbb{R}^k$. Separability captures this approximation of a continuous space by a countable skeleton.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-The separability of $\mathbb{R}^k$ is the engine behind second-countability in Euclidean spaces: combining this exercise with [[rudin-ch2-ex-23]] immediately gives a countable base of rational-radius balls centered at $\mathbb{Q}^k$, which in turn underpins the Lindelöf property, Rudin Exercise 2.27–2.29, and separable approximation arguments throughout analysis.
+The separability of $\mathbb{R}^k$ is the engine behind second-countability in Euclidean spaces. Combining this exercise with [[rudin-ch2-ex-23]] gives a countable base of rational-radius balls centered at $\mathbb{Q}^k$. That base in turn underpins the Lindelöf property, Rudin Exercises 2.27–2.29, and separable approximation arguments throughout analysis.
 :::

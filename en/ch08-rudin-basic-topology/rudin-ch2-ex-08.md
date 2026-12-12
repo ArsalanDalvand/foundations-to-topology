@@ -55,10 +55,14 @@ For the open-set question, take $s = \frac{1}{2}\min(r, \delta)$ and perturb $\m
 
 :::hint[Hint 3: Proof Skeleton]{#tier-3 tier=3 foldable}
 1. **Open sets (Yes):** Fix $\mathbf{x} \in E$. Extract $r > 0$ with $N_r(\mathbf{x}) \subseteq E$. For arbitrary $\delta > 0$, set $s = \frac{1}{2}\min(r, \delta) > 0$ and $\mathbf{y} = \mathbf{x} + (s, 0)$; verify $|\mathbf{y} - \mathbf{x}| = s$, so $\mathbf{y} \neq \mathbf{x}$, $\mathbf{y} \in N_r(\mathbf{x}) \subseteq E$, and $\mathbf{y} \in N_\delta(\mathbf{x})$.
-2. **Closed sets (No):** Exhibit a closed set $E \subseteq \mathbb{R}^2$ with an isolated point—either the singleton $E = \{(0, 0)\}$ or $E = \overline{B_1(\mathbf{0})} \cup \{(5, 0)\}$—and prove directly from Definition 2.18(b) and (d) that $E$ is closed yet contains a point that is not a limit point of $E$.
+2. **Closed sets (No):** Exhibit a closed set $E \subseteq \mathbb{R}^2$ with an isolated point—such as $E = \{(0, 0)\}$ or $E = \overline{B_1(\mathbf{0})} \cup \{(5, 0)\}$. Prove directly from Definition 2.18(b) and (d) that $E$ is closed yet has a non-limit point.
 :::
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
+
+:::tip[Key Insight]
+Every point $\mathbf{x}$ of an open set in $\mathbb{R}^2$ sits inside an open disk $N_r(\mathbf{x})$, so arbitrarily close points $\mathbf{x} + (s, 0)$ lie inside the set. By contrast, a closed set like $\{(0, 0)\}$ can trap an isolated point.
+:::
 
 :::::proof[Analysis of Open Sets and Closed Sets in R^2]
 
@@ -71,6 +75,7 @@ Since $E$ is open in $\mathbb{R}^2$ (Definition 2.18(f) in [[neighborhoods-limit
 $$
 N_r(\mathbf{x}) = \{\, \mathbf{z} \in \mathbb{R}^2 \mid |\mathbf{z} - \mathbf{x}| < r \,\} \subseteq E.
 $$
+
 To prove that $\mathbf{x}$ is a limit point of $E$, let $\delta > 0$ be an arbitrary radius and consider the neighborhood $N_\delta(\mathbf{x})$. Put
 $$
 s = \frac{1}{2}\min(r, \delta) > 0, \qquad \mathbf{y} = \mathbf{x} + (s, 0) = (x_1 + s, x_2) \in \mathbb{R}^2.

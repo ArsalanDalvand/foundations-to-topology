@@ -68,6 +68,10 @@ Use proof by contradiction ([[strategy-reexpressing-negations-and-contradiction]
 
 **Answer:** **No.** The set $I = \mathbb{R} \setminus \mathbb{Q}$ of all irrational real numbers is **uncountable**.
 
+:::tip[Key Insight]
+Since $\mathbb{R} = \mathbb{Q} \cup (\mathbb{R} \setminus \mathbb{Q})$ and $\mathbb{Q}$ is countable, countable irrationals would make $\mathbb{R}$ at most countable. That contradicts the uncountability of $\mathbb{R}$.
+:::
+
 ::::proof[Proof by Contradiction via Countable Union]
 
 :::step[Step 1: Partition R Into Rationals and Irrationals]{}

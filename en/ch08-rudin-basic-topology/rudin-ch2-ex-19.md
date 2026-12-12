@@ -72,6 +72,10 @@ In (c), show that both $A = \{q \in X : d(p, q) < \delta\}$ and $B = \{q \in X :
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Disjoint open sets are separated because no point of one can be a limit point of the other, which separates $d(p, q) < \delta$ from $d(p, q) > \delta$. In a connected space with $p \neq q$, every radius $\delta \in (0, d(p, q))$ must therefore be attained on $X$, forcing $X$ to be uncountable.
+:::
+
 :::::proof[Part (a): Disjoint Closed Sets Are Separated]{#proof-part-a}
 
 ::::step[Step 1: Apply Closure Characterization of Closed Sets]{#step-a-1 cites="closure-of-a-set-and-supremum-membership,separated-sets-and-connectedness"}
@@ -156,11 +160,13 @@ If $X$ were finite or countable, then $g(X) = \{g(x) : x \in X\}$ would be at mo
 ::::::
 
 :::pitfall[Common Pitfalls & Edge Cases]
-1. **Using a single $\delta$ vs. varying $\delta \in (0, D)$:** Part (c) shows $A_\delta$ and $B_\delta$ are separated for one fixed $\delta$; Part (d) requires applying Part (c) to **every** $\delta \in (0, D)$ simultaneously to sweep out the entire uncountable interval $(0, D)$ in the range of $x \mapsto d(p, x)$.
+1. **Using a single $\delta$ vs. varying $\delta \in (0, D)$:** Part (c) shows $A_\delta$ and $B_\delta$ are separated for one fixed $\delta$. Part (d) requires applying Part (c) to **every** $\delta \in (0, D)$ to sweep out the uncountable interval $(0, D)$ in the range of $x \mapsto d(p, x)$.
 2. **Omitting the "at least two points" hypothesis in (d):** A one-point metric space $X = \{p\}$ (and the empty space $\emptyset$) is vacuously connected, yet finite! The hypothesis $p \neq q$ is essential to guarantee $D = d(p, q) > 0$ so that $(0, D)$ is nonempty.
 3. **Forgetting to check $A_\delta \neq \emptyset$ and $B_\delta \neq \emptyset$:** Disconnectedness requires $X = A_\delta \cup B_\delta$ with **nonempty** separated sets. Checking $p \in A_\delta$ and $q \in B_\delta$ is mandatory.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-Part (d) reveals a striking structural contrast between finite/countable metric spaces and connected metric spaces: **no countable metric space with more than one point can ever be connected**. In particular, $\mathbb{Q}$, $\mathbb{Z}$, and every countable subset of $\mathbb{R}^k$ with at least two points is disconnected (in fact, totally disconnected). Notice also that the proof of (d) secretly constructs a continuous real-valued function $g(x) = d(p, x)$ and establishes the Intermediate Value Property for it using only Chapter 2 topology, foreshadowing Theorem 4.22 (connectedness is preserved by continuous maps).
+Part (d) reveals a striking structural contrast between countable metric spaces and connected metric spaces: **no countable metric space with more than one point can ever be connected**. In particular, $\mathbb{Q}$, $\mathbb{Z}$, and every countable subset of $\mathbb{R}^k$ with at least two points is disconnected (in fact, totally disconnected).
+
+Notice also that the proof of (d) secretly constructs a continuous real-valued function $g(x) = d(p, x)$ and establishes its Intermediate Value Property using only Chapter 2 topology, foreshadowing Theorem 4.22.
 :::

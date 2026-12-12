@@ -57,7 +57,7 @@ Do **not** simply take a known perfect set $P$ and delete $\mathbb{Q}$: the set 
 :::
 
 :::hint[Hint 2: Key Idea & Tools]{#tier-2 tier=2 foldable}
-Because $\mathbb{Q}$ is countable ([[countable-union-and-countability-of-q|Theorem 2.13]]), enumerate $\mathbb{Q} = \{r_1, r_2, r_3, \dots\}$. Construct a binary tree of nested closed bounded intervals $I_s$ ($s \in \{0, 1\}^n$): at stage $n$, split each stage-$(n-1)$ interval $I_s$ into two disjoint closed subintervals $I_{s0}$ and $I_{s1}$, both of length $< 3^{-n}$ and both avoiding $r_n$.
+Because $\mathbb{Q}$ is countable ([[countable-union-and-countability-of-q|Theorem 2.13]]), enumerate $\mathbb{Q} = \{r_1, r_2, r_3, \dots\}$. Construct a binary tree of nested closed bounded intervals $I_s$ ($s \in \{0, 1\}^n$). At stage $n$, split each stage-$(n-1)$ interval $I_s$ into two disjoint closed subintervals $I_{s0}$ and $I_{s1}$ of length $< 3^{-n}$ that both avoid $r_n$.
 :::
 
 :::hint[Hint 3: Proof Skeleton]{#tier-3 tier=3 foldable}
@@ -71,6 +71,10 @@ Because $\mathbb{Q}$ is countable ([[countable-union-and-countability-of-q|Theor
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
 **Answer:** **Yes.** There exists a nonempty perfect subset $P \subseteq \mathbb{R}^1$ containing no rational number.
+
+:::tip[Key Insight]
+Subtracting $\mathbb{Q}$ from a perfect set destroys closedness, so instead we exclude an enumerated list $\mathbb{Q} = \{r_1, r_2, \dots\}$ step by step inside a binary tree of shrinking closed intervals. Every branch stays nonempty by Cantor's intersection theorem, avoids every $r_n$, and splits at every level so no point is isolated.
+:::
 
 :::::proof[Inductive Binary-Tree Construction and Verification]{#proof-ex-18}
 
@@ -142,7 +146,7 @@ so $y \in N_\varepsilon(x) \cap P$ with $y \neq x$. Thus every $x \in P$ is a li
 ::::::
 
 :::pitfall[Common Pitfalls & Edge Cases]
-1. **Deleting $\mathbb{Q}$ from the Cantor set ($C \setminus \mathbb{Q}$):** A tempting shortcut is to take the Cantor middle-thirds set $C$ ([[cantor-set-construction-and-properties]]) and subtract $\mathbb{Q}$. This **fails** because $C \setminus \mathbb{Q}$ is not closed: every rational point $q \in C \cap \mathbb{Q}$ (such as $1/3$) is a limit point of $C \setminus \mathbb{Q}$, since every neighborhood of $q$ intersects $C$ in an uncountable set and therefore contains irrational points of $C$.
+1. **Deleting $\mathbb{Q}$ from the Cantor set ($C \setminus \mathbb{Q}$):** A tempting shortcut is to take the Cantor middle-thirds set $C$ ([[cantor-set-construction-and-properties]]) and subtract $\mathbb{Q}$. This **fails** because $C \setminus \mathbb{Q}$ is not closed: every rational point $q \in C \cap \mathbb{Q}$ (such as $1/3$) is a limit point of $C \setminus \mathbb{Q}$. Indeed, every neighborhood of $q$ intersects $C$ in an uncountable set and thus contains irrationals of $C$.
 2. **The false "$C - \mathbb{Q}$ is countable" translation fallacy:** Attempting to pick $t \in \mathbb{R}$ so that $(C + t) \cap \mathbb{Q} = \emptyset$ requires $t \notin \mathbb{Q} - C$. Claiming $\mathbb{Q} - C$ is countable because $\mathbb{Q}$ is countable is false: since $C$ is uncountable, $\mathbb{Q} - C$ is uncountable (of cardinality $\mathfrak{c}$). (Proving that $\mathbb{Q} - C$ still leaves points in $\mathbb{R}$ via Lebesgue measure zero lies far outside Chapter 2, whereas the binary-tree avoidance construction uses only Chapter 2 tools.)
 3. **Leaving $r_n$ as an endpoint of $I_{s0}$ or $I_{s1}$:** At stage $n$, make sure $[a', b']$ strictly avoids $r_n$, including the case where $r_n$ is an endpoint $a$ or $b$ of $I_s$.
 :::

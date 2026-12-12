@@ -9,7 +9,7 @@ lang: "fa"
 translation_role: "translation"
 translation_status: "synced"
 source_lang: "en"
-source_hash: "sha256:cd0bc47308d4"
+source_hash: "sha256:611b82df8a65"
 translators:
   - "process:ai-translator/2.0"
 title_fa: "درسنامهٔ فصل ۶ ترتیب، اصل انتخاب و شمارایی"
@@ -112,6 +112,7 @@ flowchart LR
 
 * [[countable-sets-and-infinite-subsets|مجموعه‌های شمارا و زیرمجموعه‌های نامتناهی]] — هالموس بخش ۲۳ و رودین ۲.۴–۲.۸: هم‌ترازی واژگان شمارایی میان رودین و هالموس، تناظر یک‌به‌یک صریح $\mathbb{N} \sim \mathbb{Z}$ و قضیهٔ ۲.۸ رودین (هر زیرمجموعهٔ نامتناهی از مجموعهٔ شمارا، شماراست).
 * [[countable-union-and-countability-of-q|اجتماع شمارای مجموعه‌های شمارا و شمارایی اعداد گویا]] — هالموس بخش ۲۳ و رودین ۲.۹–۲.۱۳: شمارش قطری برای اثبات شمارایی اجتماع شمارای مجموعه‌های شمارا، استقرا برای $A^n$ و شمارایی $\mathbb{N} \times \mathbb{N}$ و $\mathbb{Q}$.
+* [[countability-and-hilbert-hotel-visual-lab|آزمایشگاه بصری شمارایی، زیگزاگ کانتور و هتل هیلبرت]] — آزمایشگاه تعاملی جئوجبرا برای پیمایش قطری $\mathbb{Q}^+$ و تناظرهای هتل هیلبرت.
 * [[theorem-cantor-power-set|قضیهٔ کانتور دربارهٔ مجموعهٔ توانی]] — هالموس بخش ۲۳ و رودین ۲.۱۴: قضیهٔ کانتور $X \prec \mathcal{P}(X)$ و ناشمارایی دنباله‌های دودویی $\{0, 1\}^{\mathbb{N}}$.
 * [[proof-cantor-power-set|برهان قضیهٔ کانتور دربارهٔ مجموعهٔ توانی]] — هالموس بخش ۲۳ و رودین ۲.۱۴: تناقض قطری کانتور برای $A = \{x \in X \mid x \notin f(x)\}$ در کنار برهان تغییر رقم رودین برای $\{0, 1\}^{\mathbb{N}}$.
 

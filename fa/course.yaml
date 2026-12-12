@@ -123,6 +123,7 @@ chapters:
   - proof-schroder-bernstein
   - countable-sets-and-infinite-subsets
   - countable-union-and-countability-of-q
+  - countability-and-hilbert-hotel-visual-lab
   - theorem-cantor-power-set
   - proof-cantor-power-set
 - id: ch07-real-and-euclidean-spaces
@@ -134,6 +135,12 @@ chapters:
   title_en: Rudin Ch 1 — Real and Complex Number Systems
   handout: ch07-real-and-euclidean-spaces-handout
   groups:
+  - id: sec1-gateway
+    title_fa: "پیش‌درآمد — چرا آنالیز و چگونه رودین بخوانیم؟"
+    title_en: "Gateway — Why Analysis & How to Read Rudin"
+    atoms:
+    - why-do-analysis-paradoxes
+    - how-to-read-rudin-proofs
   - id: sec1-order-fields
     title_fa: "۱.۱ تا ۱.۲۱ — ترتیب، میدان و کامل بودن"
     title_en: "1.1–1.21 — Order, Fields & Completeness"
@@ -149,18 +156,26 @@ chapters:
     - archimedean-property-and-density-of-q
     - theorem-existence-of-nth-roots
     - proof-existence-of-nth-roots
+    - supremum-and-nth-root-visual-lab
   - id: sec1-complex-euclidean
     title_fa: "۱.۲۲ تا ۱.۳۸ و ضمیمه — مختلط، اقلیدسی و بریدگی ددکیند"
     title_en: "1.22–1.38 & Appendix — Complex, Euclidean & Dedekind"
     atoms:
     - decimals-and-extended-real-system
     - complex-field-and-modulus
+    - complex-loci-visual-lab
     - theorem-complex-schwarz-inequality
     - proof-complex-schwarz-inequality
     - euclidean-space-inner-product-and-norm
     - theorem-cauchy-schwarz-and-triangle-inequality
     - proof-cauchy-schwarz-and-triangle-inequality
     - dedekind-cuts-construction-of-r
+  - id: ch07-exam-prep
+    title_fa: "آمادگی امتحان — چکیده‌نامه و آزمون شبیه‌ساز"
+    title_en: "Exam Prep — Cheatsheet & Mock Midterm"
+    atoms:
+    - ch07-exam-cheatsheet-and-counterexamples
+    - ch07-mock-midterm-exam
   - id: ch07-exercises
     title_fa: "تمرین‌های فصل ۱ رودین (۱ تا ۲۰)"
     title_en: "Rudin Ch 1 Exercises (1–20)"

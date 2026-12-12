@@ -60,6 +60,10 @@ Use the hypothesis that $E$ is nonempty to pick a single witness $x \in E$. Comp
 
 :::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Without arithmetic or suprema, nonemptiness alone supplies a single bridge element $x \in E$ linking every lower bound $\alpha$ to every upper bound $\beta$ via $\alpha \le x \le \beta$.
+:::
+
 ::::proof[Direct Witness Proof via Transitivity of Order]
 
 :::step[Step 1: Pick a Witness Element in E]{uses="H1"}

@@ -9,7 +9,7 @@ lang: "fa"
 translation_role: "translation"
 translation_status: "synced"
 source_lang: "en"
-source_hash: "sha256:f057cabdd133"
+source_hash: "sha256:67794ea65a97"
 translators:
   - "process:ai-translator/2.0"
 title_fa: 'تمرین ۲.۷ رودین — بستار اجتماع متناهی و اجتماع شمارای مجموعه‌ها'
@@ -54,8 +54,8 @@ tags:
 
 :::question[تمرین ۲.۷ — بستار اجتماع متناهی و اجتماع شمارای مجموعه‌ها]{#problem}
 فرض کنید :hyp[$A_1, A_2, A_3, \dots$ زیرمجموعه‌هایی از یک فضای متری $X$ باشند]{#H1}.
-* **(a)** اگر $B_n = \bigcup_{i=1}^n A_i$ باشد، ثابت کنید :goal[$\overline{B_n} = \bigcup_{i=1}^n \overline{A_i}$، برای $n = 1, 2, 3, \dots$]{#G1}.
-* **(b)** اگر $B = \bigcup_{i=1}^\infty A_i$ باشد، ثابت کنید :goal[$\overline{B} \supseteq \bigcup_{i=1}^\infty \overline{A_i}$]{#G2}. با یک مثال نشان دهید که :goal[این شمول می‌تواند اکید باشد]{#G3}.
+* **(الف)** اگر $B_n = \bigcup_{i=1}^n A_i$ باشد، ثابت کنید :goal[$\overline{B_n} = \bigcup_{i=1}^n \overline{A_i}$، برای $n = 1, 2, 3, \dots$]{#G1}.
+* **(ب)** اگر $B = \bigcup_{i=1}^\infty A_i$ باشد، ثابت کنید :goal[$\overline{B} \supseteq \bigcup_{i=1}^\infty \overline{A_i}$]{#G2}. با یک مثال نشان دهید که :goal[این شمول می‌تواند اکید باشد]{#G3}.
 :::
 
 :::hint[راهنمایی ۱: صورت‌بندی و چیدمان]{#tier-1 tier=1 foldable}
@@ -63,41 +63,45 @@ tags:
 :::
 
 :::hint[راهنمایی ۲: ایدهٔ کلیدی و ابزارها]{#tier-2 tier=2 foldable}
-چرا بخش (a) برابری می‌دهد ولی بخش (b) تنها شمول را؟ زیرا اجتماع *متناهی* مجموعه‌های بسته $\bigcup_{i=1}^n \overline{A_i}$ بنا بر قضیهٔ ۲.۲۴(d) رودین ([[open-closed-duality-and-arbitrary-unions|دوگانی باز و بسته و اجتماع‌های دلخواه]]) بسته است، حال آنکه اجتماع *نامتناهی* مجموعه‌های بسته لزوماً بسته نیست! برای مثال نقضِ برابری در (b)، شمارش $\mathbb{Q}$ به صورت تک‌عضوی‌های $A_i = \{q_i\}$ یا بازه‌های بستهٔ تودرتوی $A_n = [1/n, 1]$ را در نظر بگیرید.
+چرا بخش (الف) برابری می‌دهد ولی بخش (ب) تنها شمول را؟ زیرا اجتماع *متناهی* مجموعه‌های بسته $\bigcup_{i=1}^n \overline{A_i}$ بنا بر قضیهٔ ۲.۲۴(ت) رودین ([[open-closed-duality-and-arbitrary-unions|دوگانی باز و بسته و اجتماع‌های دلخواه]]) بسته است، حال آنکه اجتماع *نامتناهی* مجموعه‌های بسته لزوماً بسته نیست! برای مثال نقضِ برابری در (ب)، شمارش $\mathbb{Q}$ به صورت تک‌عضوی‌های $A_i = \{q_i\}$ یا بازه‌های بستهٔ تودرتوی $A_n = [1/n, 1]$ را در نظر بگیرید.
 :::
 
 :::hint[راهنمایی ۳: اسکلت برهان]{#tier-3 tier=3 foldable}
 1. لم یکنوایی را ثابت کنید: $A \subseteq C \implies \overline{A} \subseteq \overline{C}$.
-2. برای (a)، از $A_i \subseteq B_n$ نتیجه بگیرید $\bigcup_{i=1}^n \overline{A_i} \subseteq \overline{B_n}$؛ برای شمول معکوس، توجه کنید $F = \bigcup_{i=1}^n \overline{A_i}$ بسته است (قضیهٔ ۲.۲۴(d)) و $B_n$ را در بر دارد، پس $\overline{B_n} \subseteq F$ (قضیهٔ ۲.۲۷(c)).
-3. برای (b)، شمول $A_i \subseteq B$ برای هر $i \ge 1$ نتیجه می‌دهد $\overline{A_i} \subseteq \overline{B}$، پس $\bigcup_{i=1}^\infty \overline{A_i} \subseteq \overline{B}$.
+2. برای (الف)، از $A_i \subseteq B_n$ نتیجه بگیرید $\bigcup_{i=1}^n \overline{A_i} \subseteq \overline{B_n}$؛ برای شمول معکوس، توجه کنید $F = \bigcup_{i=1}^n \overline{A_i}$ بسته است (قضیهٔ ۲.۲۴(ت)) و $B_n$ را در بر دارد، پس $\overline{B_n} \subseteq F$ (قضیهٔ ۲.۲۷(پ)).
+3. برای (ب)، شمول $A_i \subseteq B$ برای هر $i \ge 1$ نتیجه می‌دهد $\overline{A_i} \subseteq \overline{B}$، پس $\bigcup_{i=1}^\infty \overline{A_i} \subseteq \overline{B}$.
 4. مثال‌های صریح شمول اکید را ارائه دهید: $A_i = \{q_i\}$ (شمارش $\mathbb{Q}$ در $\mathbb{R}$) و $A_n = [1/n, 1]$ در $\mathbb{R}$.
 :::
 
 :::::solution[راه‌حل کامل و استوار]{#solution foldable}
 
+:::tip[جرقهٔ کلیدی]
+بستار با اجتماع متناهی جابه‌جا می‌شود، زیرا اجتماع متناهی مجموعه‌های بسته یعنی $\bigcup_{i=1}^n \overline{A_i}$ همچنان بسته می‌ماند. اما در اجتماع شمارا، $\bigcup_{i=1}^\infty \overline{A_i}$ ممکن است بسته نباشد و نقاط حدی تازه‌ای در $\overline{B}$ پدید آید.
+:::
+
 ::::proof[قوانین بستار برای اجتماع متناهی در برابر اجتماع نامتناهی و مثال‌های شمول اکید]
 
 :::step[گام ۱: یکنوایی بستار]{uses="H1" cites="closure-of-a-set-and-supremum-membership"}
-نخست یک ویژگی پایه را ثبت می‌کنیم: اگر $A \subseteq C \subseteq X$ باشد، آنگاه $\overline{A} \subseteq \overline{C}$. به‌راستی، بنا بر قضیهٔ ۲.۲۷(a) رودین ([[closure-of-a-set-and-supremum-membership|بستار مجموعه و عضویت سوپریمم در بستار]])، مجموعهٔ $\overline{C}$ بسته است و $A \subseteq C \subseteq \overline{C}$. بنا بر قضیهٔ ۲.۲۷(c)، $\overline{A}$ در هر مجموعهٔ بستهٔ دربرگیرندهٔ $A$ مشمول است؛ بنابراین $\overline{A} \subseteq \overline{C}$.
+نخست یک ویژگی پایه را ثبت می‌کنیم: اگر $A \subseteq C \subseteq X$ باشد، آنگاه $\overline{A} \subseteq \overline{C}$. به‌راستی، بنا بر قضیهٔ ۲.۲۷(الف) رودین ([[closure-of-a-set-and-supremum-membership|بستار مجموعه و عضویت سوپریمم در بستار]])، مجموعهٔ $\overline{C}$ بسته است و $A \subseteq C \subseteq \overline{C}$. بنا بر قضیهٔ ۲.۲۷(پ)، $\overline{A}$ در هر مجموعهٔ بستهٔ دربرگیرندهٔ $A$ مشمول است؛ بنابراین $\overline{A} \subseteq \overline{C}$.
 :::
 
-:::step[گام ۲: اثبات بخش (a) برای اجتماع‌های متناهی]{uses="H1" proves="G1" cites="closure-of-a-set-and-supremum-membership,open-closed-duality-and-arbitrary-unions"}
+:::step[گام ۲: اثبات بخش (الف) برای اجتماع‌های متناهی]{uses="H1" proves="G1" cites="closure-of-a-set-and-supremum-membership,open-closed-duality-and-arbitrary-unions"}
 عدد $n \in \mathbb{Z}^+$ را ثابت بگیرید و قرار دهید $B_n = \bigcup_{i=1}^n A_i$.
 
 1. **شمول $\bigcup_{i=1}^n \overline{A_i} \subseteq \overline{B_n}$:** برای هر $i \in \{1, \dots, n\}$ داریم $A_i \subseteq B_n$. بنا بر گام ۱، $\overline{A_i} \subseteq \overline{B_n}$ برای هر $i \in \{1, \dots, n\}$ برقرار است، و بنابراین
    $$
    \bigcup_{i=1}^{n} \overline{A_i} \subseteq \overline{B_n}.
    $$
-2. **شمول $\overline{B_n} \subseteq \bigcup_{i=1}^n \overline{A_i}$:** قرار دهید $F = \bigcup_{i=1}^n \overline{A_i}$. بنا بر قضیهٔ ۲.۲۷(a) رودین، هر $\overline{A_i}$ بسته است. از آنجا که $F$ اجتماع *متناهی* مجموعه‌های بسته است، قضیهٔ ۲.۲۴(d) رودین ([[open-closed-duality-and-arbitrary-unions|دوگانی باز و بسته و اجتماع‌های دلخواه]]) تضمین می‌کند که $F$ بسته است. افزون بر این، چون برای هر $i$ داریم $A_i \subseteq \overline{A_i}$،
+2. **شمول $\overline{B_n} \subseteq \bigcup_{i=1}^n \overline{A_i}$:** قرار دهید $F = \bigcup_{i=1}^n \overline{A_i}$. بنا بر قضیهٔ ۲.۲۷(الف) رودین، هر $\overline{A_i}$ بسته است. از آنجا که $F$ اجتماع *متناهی* مجموعه‌های بسته است، قضیهٔ ۲.۲۴(ت) رودین ([[open-closed-duality-and-arbitrary-unions|دوگانی باز و بسته و اجتماع‌های دلخواه]]) تضمین می‌کند که $F$ بسته است. افزون بر این، چون برای هر $i$ داریم $A_i \subseteq \overline{A_i}$،
    $$
    B_n = \bigcup_{i=1}^{n} A_i \subseteq \bigcup_{i=1}^{n} \overline{A_i} = F.
    $$
-   بنا بر قضیهٔ ۲.۲۷(c) رودین، داریم $\overline{B_n} \subseteq F = \bigcup_{i=1}^n \overline{A_i}$.
+   بنا بر قضیهٔ ۲.۲۷(پ) رودین، داریم $\overline{B_n} \subseteq F = \bigcup_{i=1}^n \overline{A_i}$.
 
 ترکیب دو شمول بالا برابری $\overline{B_n} = \bigcup_{i=1}^n \overline{A_i}$ را نتیجه می‌دهد و ($G1$) ثابت می‌شود.
 :::
 
-:::step[گام ۳: اثبات شمول بخش (b) برای اجتماع‌های شمارا]{uses="H1" proves="G2" cites="closure-of-a-set-and-supremum-membership"}
+:::step[گام ۳: اثبات شمول بخش (ب) برای اجتماع‌های شمارا]{uses="H1" proves="G2" cites="closure-of-a-set-and-supremum-membership"}
 فرض کنید $B = \bigcup_{i=1}^\infty A_i$ باشد. برای هر $i \in \mathbb{Z}^+$ داریم $A_i \subseteq B$. با به‌کارگیری گام ۱ نتیجه می‌شود $\overline{A_i} \subseteq \overline{B}$ برای هر $i \ge 1$. از آنجا که تک‌تک جمله‌های اجتماع در $\overline{B}$ قرار دارند، نتیجه می‌شود:
 $$
 \bigcup_{i=1}^{\infty} \overline{A_i} \subseteq \overline{B},
@@ -105,14 +109,15 @@ $$
 که ($G2$) را ثابت می‌کند.
 :::
 
-:::step[گام ۴: مثال‌های صریح برای شمول اکید در بخش (b)]{proves="G3" cites="countable-union-and-countability-of-q,archimedean-property-and-density-of-q,neighborhoods-open-and-infinite-limit-points"}
+:::step[گام ۴: مثال‌های صریح برای شمول اکید در بخش (ب)]{proves="G3" cites="countable-union-and-countability-of-q,archimedean-property-and-density-of-q,neighborhoods-open-and-infinite-limit-points"}
 دو مثال مشخص در فضای $X = \mathbb{R}$ (با متریک اقلیدسی) می‌آوریم که در آن‌ها $\bigcup_{i=1}^\infty \overline{A_i} \subsetneq \overline{B}$ برقرار است:
 
-1. **مثال ۱ (شمارش $\mathbb{Q}$):** از آنجا که $\mathbb{Q}$ شمارا است (نتیجهٔ ۲.۱۳ رودین، [[countable-union-and-countability-of-q|اجتماع شمارا و شمارا بودن گویاها]])، می‌نویسیم $\mathbb{Q} = \{q_1, q_2, q_3, \dots\}$ و برای $i = 1, 2, 3, \dots$ قرار می‌دهیم $A_i = \{q_i\}$. هر مجموعهٔ تک‌عضوی $\{q_i\}$ متناهی است و بنابراین هیچ نقطهٔ حدی ندارد (قضیهٔ ۲.۲۰ رودین، [[neighborhoods-open-and-infinite-limit-points|همسایگی‌های باز و نامتناهی بودن نقاط حدی]])، پس $\overline{A_i} = \{q_i\}$. در نتیجه
+1. **مثال ۱ (شمارش $\mathbb{Q}$):** از آنجا که $\mathbb{Q}$ شمارا است (نتیجهٔ ۲.۱۳ رودین، [[countable-union-and-countability-of-q|اجتماع شمارا و شمارا بودن گویاها]])، می‌نویسیم $\mathbb{Q} = \{q_1, q_2, q_3, \dots\}$ و برای $i \ge 1$ قرار می‌دهیم $A_i = \{q_i\}$. هر تک‌عضوی $\{q_i\}$ متناهی است و نقطهٔ حدی ندارد (قضیهٔ ۲.۲۰ رودین، [[neighborhoods-open-and-infinite-limit-points|همسایگی‌های باز و نامتناهی بودن نقاط حدی]])، پس $\overline{A_i} = \{q_i\}$ و
    $$
    \bigcup_{i=1}^{\infty} \overline{A_i} = \bigcup_{i=1}^{\infty} \{q_i\} = \mathbb{Q}.
    $$
-   از سوی دیگر، $B = \bigcup_{i=1}^\infty A_i = \mathbb{Q}$ است، و چون $\mathbb{Q}$ در $\mathbb{R}$ چگال است ([[archimedean-property-and-density-of-q|خاصیت ارشمیدسی و چگالی گویاها]])، هر عدد حقیقی یا در $\mathbb{Q}$ است یا نقطهٔ حدی $\mathbb{Q}$ است؛ پس $\overline{B} = \overline{\mathbb{Q}} = \mathbb{R}$. بنابراین
+
+   از سوی دیگر، $B = \bigcup_{i=1}^\infty A_i = \mathbb{Q}$ است. چون $\mathbb{Q}$ در $\mathbb{R}$ چگال است ([[archimedean-property-and-density-of-q|خاصیت ارشمیدسی و چگالی گویاها]])، داریم $\overline{B} = \overline{\mathbb{Q}} = \mathbb{R}$. بنابراین
    $$
    \bigcup_{i=1}^{\infty} \overline{A_i} = \mathbb{Q} \subsetneq \mathbb{R} = \overline{B}.
    $$
@@ -134,11 +139,13 @@ $$
 :::::
 
 :::pitfall[خطاهای رایج و حالت‌های مرزی]
-1. **به‌کارگیری قضیهٔ ۲.۲۴(d) برای اجتماع‌های نامتناهی:** قضیهٔ ۲.۲۴(d) رودین بسته بودن را تنها برای اجتماع‌های *متناهی* مجموعه‌های بسته تضمین می‌کند. در بخش (b)، اجتماع $\bigcup_{i=1}^\infty \overline{A_i}$ لزوماً بسته نیست و دقیقاً همین مانع سبب می‌شود شمول $\overline{B} \subseteq \bigcup_{i=1}^\infty \overline{A_i}$ برقرار نباشد.
-2. **اشتباه گرفتن نماد $\supset$ در رودین با شمول اکید $\supsetneq$:** در کتاب رودین، $P \supset Q$ به معنای شمول عام ($P \supseteq Q$، با امکان تساوی $P = Q$) است؛ به همین سبب در بخش (b) هم اثبات $\overline{B} \supseteq \bigcup_{i=1}^\infty \overline{A_i}$ و هم ارائهٔ مثالی برای *اکید بودن* شمول ($\supsetneq$) خواسته شده است.
-3. **انتخاب $A_i$هایی که در بخش (b) برابری می‌دهند:** برای نمونه، اگر $A_i = [0, 1 - 1/i]$ بگیرید، رابطهٔ $\bigcup_{i=1}^\infty \overline{A_i} = [0, 1) \subsetneq [0, 1] = \overline{B}$ مثال درستی است؛ اما اگر $A_i = [i, i + 1]$ بگیرید، داریم $\bigcup_{i=1}^\infty \overline{A_i} = [1, \infty) = \overline{B}$ و شمول اکید نشان داده نمی‌شود، زیرا خانواده به صورت موضعی متناهی است.
+1. **به‌کارگیری قضیهٔ ۲.۲۴(ت) برای اجتماع‌های نامتناهی:** قضیهٔ ۲.۲۴(ت) رودین بسته بودن را تنها برای اجتماع‌های *متناهی* مجموعه‌های بسته تضمین می‌کند. در بخش (ب)، اجتماع $\bigcup_{i=1}^\infty \overline{A_i}$ لزوماً بسته نیست و دقیقاً همین مانع سبب می‌شود شمول $\overline{B} \subseteq \bigcup_{i=1}^\infty \overline{A_i}$ برقرار نباشد.
+2. **اشتباه گرفتن نماد $\supset$ در رودین با شمول اکید $\supsetneq$:** در کتاب رودین، $P \supset Q$ به معنای شمول عام ($P \supseteq Q$، با امکان تساوی $P = Q$) است. به همین سبب در بخش (ب) هم اثبات $\overline{B} \supseteq \bigcup_{i=1}^\infty \overline{A_i}$ و هم ارائهٔ مثالی برای *اکید بودن* شمول ($\supsetneq$) خواسته شده است.
+3. **انتخاب $A_i$هایی که در بخش (ب) برابری می‌دهند:** اگر $A_i = [0, 1 - 1/i]$ بگیرید، رابطهٔ $\bigcup_{i=1}^\infty \overline{A_i} = [0, 1) \subsetneq [0, 1] = \overline{B}$ مثال درستی است. اما اگر $A_i = [i, i + 1]$ بگیرید، داریم $\bigcup_{i=1}^\infty \overline{A_i} = [1, \infty) = \overline{B}$ که به سبب متناهی موضعی بودن خانواده، شمول اکید نمی‌دهد.
 :::
 
 :::remark[نگرش کلان و پیوندها]
-این تمرین عدم تقارن توپولوژیک میان **درون** و **بستار** را (از راه دوگانی دمورگان، [[open-closed-duality-and-arbitrary-unions|دوگانی باز و بسته و اجتماع‌های دلخواه]]) آشکار می‌کند: بستار با اجتماع متناهی جابه‌جا می‌شود ($\overline{\bigcup_{i=1}^n A_i} = \bigcup_{i=1}^n \overline{A_i}$) اما با اجتماع نامتناهی جابه‌جا نمی‌شود، حال آنکه درون با اشتراک متناهی جابه‌جا می‌شود ($(\bigcap_{i=1}^n A_i)^\circ = \bigcap_{i=1}^n A_i^\circ$) اما با اشتراک نامتناهی جابه‌جا نمی‌شود. در توپولوژی عمومی، ویژگی $\overline{A \cup B} = \overline{A} \cup \overline{B}$ (همراه با $\overline{\emptyset} = \emptyset$، $A \subseteq \overline{A}$ و $\overline{\overline{A}} = \overline{A}$) **اصول موضوع بستار کوراتوفسکی** را می‌سازد که توپولوژی را حتی بی‌نیاز از نام بردنِ مجموعه‌های باز به‌طور کامل مشخص می‌کند.
+این تمرین عدم تقارن توپولوژیک میان **درون** و **بستار** را از راه دوگانی دمورگان ([[open-closed-duality-and-arbitrary-unions|دوگانی باز و بسته و اجتماع‌های دلخواه]]) آشکار می‌کند. بستار با اجتماع متناهی جابه‌جا می‌شود ($\overline{\bigcup_{i=1}^n A_i} = \bigcup_{i=1}^n \overline{A_i}$) اما با اجتماع نامتناهی جابه‌جا نمی‌شود، حال آنکه درون با اشتراک متناهی جابه‌جا می‌شود ($(\bigcap_{i=1}^n A_i)^\circ = \bigcap_{i=1}^n A_i^\circ$) اما با اشتراک نامتناهی نه.
+
+در توپولوژی عمومی، ویژگی $\overline{A \cup B} = \overline{A} \cup \overline{B}$ (همراه با $\overline{\emptyset} = \emptyset$، $A \subseteq \overline{A}$ و $\overline{\overline{A}} = \overline{A}$) **اصول موضوع بستار کوراتوفسکی** را می‌سازد که توپولوژی را بی‌نیاز از نام بردنِ مجموعه‌های باز مشخص می‌کند.
 :::

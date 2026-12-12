@@ -9,7 +9,7 @@ lang: "fa"
 translation_role: "translation"
 translation_status: "synced"
 source_lang: "en"
-source_hash: "sha256:00a2a4d09769"
+source_hash: "sha256:f71c56951a0e"
 translators:
   - "process:ai-translator/2.0"
 title_fa: تمرین ۱.۱۷ رودین — قانون متوازی‌الاضلاع در فضای اقلیدسی R^k
@@ -71,6 +71,10 @@ $$
 
 ::::::solution[راه‌حل کامل و استوار]{#solution foldable}
 
+:::tip[جرقهٔ کلیدی]
+بسط $|\mathbf{x} \pm \mathbf{y}|^2 = |\mathbf{x}|^2 \pm 2(\mathbf{x} \cdot \mathbf{y}) + |\mathbf{y}|^2$ دو جملهٔ متقاطع هم‌اندازه و ناهم‌علامت $\pm 2(\mathbf{x} \cdot \mathbf{y})$ می‌سازد که با جمع کردن یکسره حذف می‌شوند.
+:::
+
 :::::proof[برهان جبری و تفسیر هندسی]{#proof-parallelogram}
 
 ::::step[گام ۱: بسط بر حسب ضرب داخلی]{#step-1 cites="euclidean-space-inner-product-and-norm"}
@@ -110,7 +114,7 @@ $$
 ::::step[گام ۳: تفسیر هندسی برای متوازی‌الاضلاع]{#step-3 uses="step-2"}
 هنگامی که $\mathbf{x}, \mathbf{y} \in \mathbb{R}^k$ ($k \ge 2$) هم‌راستا نباشند، نقاط $\mathbf{0}, \mathbf{x}, \mathbf{x} + \mathbf{y}, \mathbf{y}$ چهار رأس یک متوازی‌الاضلاع در صفحهٔ دوبعدی تولیدشده با $\mathbf{x}$ و $\mathbf{y}$ را تشکیل می‌دهند:
 
-* دو جفت ضلع روبه‌روی آن با بردارهای $\mathbf{x}$ (از $\mathbf{0}$ به $\mathbf{x}$ و از $\mathbf{y}$ به $\mathbf{x} + \mathbf{y}$) و $\mathbf{y}$ (از $\mathbf{0}$ به $\mathbf{y}$ و از $\mathbf{x}$ به $\mathbf{x} + \mathbf{y}$) نمایش داده می‌شوند و طول‌های $|\mathbf{x}|$ و $|\mathbf{y}|$ را دارند.
+* دو جفت ضلع روبه‌روی آن با بردارهای $\mathbf{x}$ (از $\mathbf{0}$ به $\mathbf{x}$ و از $\mathbf{y}$ به $\mathbf{x} + \mathbf{y}$) و $\mathbf{y}$ (از $\mathbf{0}$ به $\mathbf{y}$ و از $\mathbf{x}$ به $\mathbf{x} + \mathbf{y}$) نمایش داده می‌شوند. طول این ضلع‌ها برابر $|\mathbf{x}|$ و $|\mathbf{y}|$ است.
 * دو قطر آن $\mathbf{0}$ را به $\mathbf{x} + \mathbf{y}$ وصل می‌کند (بردار $\mathbf{x} + \mathbf{y}$ به طول $|\mathbf{x} + \mathbf{y}|$) و $\mathbf{y}$ را به $\mathbf{x}$ وصل می‌کند (بردار $\mathbf{x} - \mathbf{y}$ به طول $|\mathbf{x} - \mathbf{y}|$).
 
 بنابراین این اتحاد بیان می‌کند که **در هر متوازی‌الاضلاع، مجموع مربع‌های طول دو قطر برابر با مجموع مربع‌های طول هر چهار ضلع آن است**:
@@ -123,6 +127,25 @@ $$
 ::::
 
 :::::
+
+:::example[بررسی عددی عینی]
+1. **ضلع‌های عمود (مستطیل $3 \times 4$):** قرار دهید $\mathbf{x} = (3, 0)$ و $\mathbf{y} = (0, 4)$ در $\mathbb{R}^2$. قطرها برابر $\mathbf{x} + \mathbf{y} = (3, 4)$ و $\mathbf{x} - \mathbf{y} = (3, -4)$ هستند که هر دو طول $5$ دارند:
+   $$
+   \begin{aligned}
+   |\mathbf{x} + \mathbf{y}|^2 + |\mathbf{x} - \mathbf{y}|^2
+   &= 5^2 + 5^2 = 50 \\
+   &= 2(9) + 2(16) = 2|\mathbf{x}|^2 + 2|\mathbf{y}|^2.
+   \end{aligned}
+   $$
+2. **ضلع‌های غیرعمود:** قرار دهید $\mathbf{x} = (1, 2)$ و $\mathbf{y} = (2, 1)$ در $\mathbb{R}^2$. آنگاه $\mathbf{x} + \mathbf{y} = (3, 3)$ و $\mathbf{x} - \mathbf{y} = (-1, 1)$ است، پس
+   $$
+   \begin{aligned}
+   |\mathbf{x} + \mathbf{y}|^2 + |\mathbf{x} - \mathbf{y}|^2
+   &= (9 + 9) + (1 + 1) = 20 \\
+   &= 2(5) + 2(5) = 2|\mathbf{x}|^2 + 2|\mathbf{y}|^2.
+   \end{aligned}
+   $$
+:::
 
 ::::::
 

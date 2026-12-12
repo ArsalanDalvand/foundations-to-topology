@@ -57,10 +57,10 @@ Before toggling the operation modes, sketch two overlapping circles $A$ and $B$ 
 :::pane
 Use the preset controls below to inspect all four operations from Velleman §1.4:
 
-1. Start with :param[Intersection (mode 1)]{lab="venn-lab" set="mode=1"} to see $A \cap B$.
-2. Switch to :param[Union (mode 2)]{lab="venn-lab" set="mode=2"} to see $A \cup B$ (inclusive or).
-3. Inspect :param[Difference (mode 3)]{lab="venn-lab" set="mode=3"} to see $A \setminus B$.
-4. Compare with :param[Symmetric Difference (mode 4)]{lab="venn-lab" set="mode=4"} to see $A \triangle B$.
+1. Start with :param[Intersection ($A \cap B$)]{lab="venn-lab" set="mode=1"} to see $A \cap B$.
+2. Switch to :param[Union ($A \cup B$)]{lab="venn-lab" set="mode=2"} to see $A \cup B$ (inclusive or).
+3. Inspect :param[Difference ($A \setminus B$)]{lab="venn-lab" set="mode=3"} to see $A \setminus B$.
+4. Compare with :param[Symmetric Difference ($A \triangle B$)]{lab="venn-lab" set="mode=4"} to see $A \triangle B$.
 :::
 
 :::pane
@@ -109,12 +109,79 @@ commands:
   - "Text(\"U\", (-4.2, 2.5))"
   - "ZoomIn(-5, -3.5, 5, 3.5)"
 
-caption: 'Interactive Venn diagram for intersection, union, difference, and symmetric difference'
+# --- LAB-ENHANCED-START ---
+bounds: [-5, 5, -3.5, 3.5]
+summary: 'Interactive Venn diagram comparing intersection, union, difference, and symmetric difference'
+watch: ["mode"]
+controls:
+  - name: mode
+    type: segmented
+    label: 'Set Operation'
+    default: 1
+    options:
+      - { value: 1, label: '$A \cap B$' }
+      - { value: 2, label: '$A \cup B$' }
+      - { value: 3, label: '$A \setminus B$' }
+      - { value: 4, label: '$A \triangle B$' }
+readouts:
+  - label: 'Selected region'
+    vars: ["mode"]
+    cases:
+      - { value: 1, text: 'Intersection $A \cap B$' }
+      - { value: 2, text: 'Union $A \cup B$' }
+      - { value: 3, text: 'Difference $A \setminus B$' }
+      - { value: 4, text: 'Symmetric difference $A \triangle B$' }
+  - label: 'Membership rule'
+    vars: ["mode"]
+    cases:
+      - { value: 1, text: '$x \in A \;\land\; x \in B$' }
+      - { value: 2, text: '$x \in A \;\lor\; x \in B$' }
+      - { value: 3, text: '$x \in A \;\land\; x \notin B$' }
+      - { value: 4, text: '$(x \in A) \oplus (x \in B)$' }
+presets:
+  - id: inter
+    label: '$A \cap B$'
+    set: { mode: 1 }
+    note: 'Only points belonging to both $A$ and $B$ are shaded.'
+  - id: union
+    label: '$A \cup B$'
+    set: { mode: 2 }
+    note: 'Full union matching inclusive logical OR.'
+  - id: diff
+    label: '$A \setminus B$'
+    set: { mode: 3 }
+    note: 'Elements inside $A$ after removing $A \cap B$.'
+  - id: sym
+    label: '$A \triangle B$'
+    set: { mode: 4 }
+    note: 'Elements lying in strictly one of $A$ or $B$.'
+# --- LAB-ENHANCED-END ---
+caption: 'Interactive Venn diagram for intersection ($A \cap B$), union ($A \cup B$), difference ($A \setminus B$), and symmetric difference ($A \triangle B$)'
 explain:
-  - 'Mode 1 shades the overlap where both conditions x in A and x in B hold.'
-  - 'Mode 2 shades every point inside A, inside B, or inside both circles.'
-  - 'Mode 3 removes the overlap from circle A, leaving only A \ B.'
-  - 'Mode 4 removes the overlap from A union B, matching (A \ B) union (B \ A).'
+  - text: 'Shades the overlap where both conditions $x \in A$ and $x \in B$ hold simultaneously.'
+    color: '#2563eb'
+    style: square
+    tag: 'Mode 1'
+    when: 'mode == 1'
+    set: { mode: 1 }
+  - text: 'Shades every point inside $A$, inside $B$, or inside both circles.'
+    color: '#0d9488'
+    style: square
+    tag: 'Mode 2'
+    when: 'mode == 2'
+    set: { mode: 2 }
+  - text: 'Removes the overlap from circle $A$, leaving only $A \setminus B$.'
+    color: '#d97706'
+    style: square
+    tag: 'Mode 3'
+    when: 'mode == 3'
+    set: { mode: 3 }
+  - text: 'Removes the overlap from $A \cup B$, matching $(A \setminus B) \cup (B \setminus A)$.'
+    color: '#7c3aed'
+    style: square
+    tag: 'Mode 4'
+    when: 'mode == 4'
+    set: { mode: 4 }
 ```
 :::
 ::::

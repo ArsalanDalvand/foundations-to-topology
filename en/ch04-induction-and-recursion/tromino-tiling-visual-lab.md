@@ -62,9 +62,9 @@ Suppose a $2^n \times 2^n$ grid is cut along its horizontal and vertical midline
 :::pane
 Step through the three grid orders $n = 1, 2, 3$ and watch how the blue midlines and green central tile scale:
 
-1. Start at :param[n = 1 (2x2 base grid)]{lab="tromino-lab" set="n=1"} — notice that the single green tile already covers the entire board around the dark square.
-2. Advance to :param[n = 2 (4x4 grid)]{lab="tromino-lab" set="n=2"} — observe how the green tile straddles the center, covering one corner square in each of the three intact $2 \times 2$ quadrants.
-3. Advance to :param[n = 3 (8x8 grid)]{lab="tromino-lab" set="n=3"} — notice that each of the four $4 \times 4$ quadrants now has exactly one dark or green square, ready for recursive subdivision.
+1. Start at :param[$n = 1$ ($2 \times 2$ base grid)]{lab="tromino-lab" set="n=1"} — notice that the single green tile already covers the entire board around the dark square.
+2. Advance to :param[$n = 2$ ($4 \times 4$ grid)]{lab="tromino-lab" set="n=2"} — observe how the green tile straddles the center, covering one corner square in each of the three intact $2 \times 2$ quadrants.
+3. Advance to :param[$n = 3$ ($8 \times 8$ grid)]{lab="tromino-lab" set="n=3"} — notice that each of the four $4 \times 4$ quadrants now has exactly one dark or green square, ready for recursive subdivision.
 :::
 
 :::pane
@@ -104,11 +104,59 @@ commands:
   - "SetLineThickness(centerTile, 4)"
   - "ZoomIn(-1, -1, 9, 9)"
 
-caption: 'Quadrant subdivision and central L-shaped tromino placement on a 2^n by 2^n grid'
+# --- LAB-ENHANCED-START ---
+bounds: [-0.5, 8.5, -0.5, 8.5]
+summary: 'Inductive quadrant split and central L-tromino placement on a 2^n by 2^n grid'
+watch: ["n"]
+controls:
+  - name: n
+    type: slider
+    label: 'Grid Exponent $n$'
+    min: 1
+    max: 3
+    step: 1
+    default: 2
+    ticks: [1, 2, 3]
+    play: true
+    playIntervalMs: 1100
+readouts:
+  - label: 'Board dimensions'
+    vars: ["n"]
+    formula: '2^{{n:d}} \times 2^{{n:d}} = {2^n:d} \times {2^n:d}'
+    accent: '#2563eb'
+  - label: 'L-tromino count'
+    vars: ["n"]
+    formula: '\frac{4^{{n:d}} - 1}{3} = {(4^n - 1)/3:d}'
+    unit: 'tiles'
+    accent: '#059669'
+presets:
+  - id: base
+    label: 'Base $n=1$ ($2\times 2$)'
+    set: { n: 1 }
+    note: 'Induction base: one L-tromino covers the three remaining squares.'
+  - id: step2
+    label: 'Step $n=2$ ($4\times 4$)'
+    set: { n: 2 }
+    note: 'Midlines create four $2\times 2$ subgrids; the central tromino prepares all three untouched quadrants.'
+  - id: step3
+    label: 'Step $n=3$ ($8\times 8$)'
+    set: { n: 3 }
+    note: 'Each $4\times 4$ quadrant now has a single missing square for the recursive hypothesis.'
+# --- LAB-ENHANCED-END ---
+caption: 'Quadrant subdivision and central L-shaped tromino placement on a $2^n \times 2^n$ grid'
 explain:
-  - 'The dark square marks the removed cell in the upper-right quadrant.'
-  - 'The blue midlines split the 2^n by 2^n board into four 2^(n-1) by 2^(n-1) subgrids.'
-  - 'The green central L-tromino covers one corner square in each of the three remaining quadrants.'
+  - text: 'The dark square marks the removed cell in the upper-right quadrant.'
+    color: '#1e293b'
+    style: square
+    tag: 'Defect'
+  - text: 'The blue midlines split the $2^n \times 2^n$ board into four $2^{n-1} \times 2^{n-1}$ subgrids.'
+    color: '#2563eb'
+    style: line
+    tag: 'Split'
+  - text: 'The green central L-tromino covers one corner square in each of the three remaining quadrants.'
+    color: '#059669'
+    style: square
+    tag: 'Center tile'
 ```
 :::
 ::::

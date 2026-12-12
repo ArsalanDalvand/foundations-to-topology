@@ -1,0 +1,100 @@
+# Crosswalk: Evelyn M. Silvia, Companion Notes (1999) <-> Math Digital Garden (foundations-to-topology)
+# Note: Silvia's PDF has 9 chapters corresponding to Rudin PMA 3e Chapters 1-8 (PDF pages shifted by +8 relative to book pages).
+# IMPORTANT: Legacy DVI/Distiller fonts omit ToUnicode; visually verify formulas & independently proofread (e.g. Silvia Cor 1.3.4 misses r=0!).
+
+source_id: silvia-companion-1999
+file: math-course-resources/books/Companion_Notes:_A_Working_Excursion_to_Accompany_Baby_Rudin_1999.pdf
+pdf_pages: 434
+
+chapters_overview:
+  - silvia_ch: 1
+    title: "The Field of Reals and Beyond"
+    pdf_pages: "9-56"
+    rudin_map: "Ch 1 (1.1-1.35, excluding Dedekind cuts & R^k)"
+    vault_dir: "ch07-real-and-euclidean-spaces"
+    problem_set: "PS-A (26 items)"
+  - silvia_ch: 2
+    title: "From Finite to Uncountable Sets"
+    pdf_pages: "57-80"
+    rudin_map: "Ch 2 (2.1-2.14)"
+    vault_dir: "ch06-order-choice-and-countability + rudin-countability-bridge"
+    problem_set: "PS-B (13 items)"
+  - silvia_ch: 3
+    title: "Metric Spaces and Some Basic Topology"
+    pdf_pages: "81-130"
+    rudin_map: "Ch 1 (1.36-1.37) + Ch 2 (2.15-2.47)"
+    vault_dir: "ch07 (Euclidean) + ch08-rudin-basic-topology"
+    problem_set: "PS-C (27 items)"
+  - silvia_ch: 4
+    title: "Sequences and Series - First View"
+    pdf_pages: "131-190"
+    rudin_map: "Ch 3"
+    vault_dir: null
+    problem_set: "PS-D (16 items)"
+  - silvia_ch: 5
+    title: "Functions on Metric Spaces and Continuity"
+    pdf_pages: "191-236"
+    rudin_map: "Ch 4"
+    vault_dir: null
+    problem_set: "PS-E (19 items)"
+  - silvia_ch: 6
+    title: "Differentiation: Our First View"
+    pdf_pages: "237-282"
+    rudin_map: "Ch 5"
+    vault_dir: null
+    problem_set: "PS-F (29 items)"
+  - silvia_ch: 7
+    title: "Riemann-Stieltjes Integration"
+    pdf_pages: "283-332"
+    rudin_map: "Ch 6"
+    vault_dir: null
+    problem_set: "PS-G (23 items)"
+  - silvia_ch: 8
+    title: "Sequences and Series of Functions"
+    pdf_pages: "333-376"
+    rudin_map: "Ch 7"
+    vault_dir: null
+    problem_set: "PS-H (19 items)"
+  - silvia_ch: 9
+    title: "Some Special Functions"
+    pdf_pages: "377-434"
+    rudin_map: "Ch 8"
+    vault_dir: null
+    problem_set: "PS-I (15 items)"
+
+enriched_slugs:
+  ch07-real-and-euclidean-spaces:
+    - slug: field-axioms-and-arithmetic-props
+      silvia_refs: ["Sec 1.1:p1-10", "Remark 1.1.2 (F_2)", "Excursions 1.1.9, 1.1.14-1.1.16"]
+    - slug: ordered-field-and-order-props
+      silvia_refs: ["Sec 1.2:p11-15", "Remarks 1.2.2, 1.2.4, 1.2.8", "Excursion 1.2.10"]
+    - slug: ordered-set-and-least-upper-bound-property
+      silvia_refs: ["Sec 1.2.1-1.2.2:p15-24", "Examples 1.2.20, 1.2.22, 1.2.27", "Excursions 1.2.21, 1.2.28"]
+    - slug: archimedean-property-and-density-of-q
+      silvia_refs: ["Sec 1.3.1:p27-29", "Cor 1.3.3, Cor 1.3.4 (r=0 pitfall caught)"]
+    - slug: proof-existence-of-nth-roots
+      silvia_refs: ["Sec 1.3.2:p29-32", "Facts 1.3.6-1.3.8", "Excursions 1.3.9-1.3.11"]
+    - slug: complex-field-and-modulus
+      silvia_refs: ["Sec 1.4:p34-42", "Sec 1.4.1 Thinking Complex", "Remark 1.4.18 (Apollonius Circle)"]
+    - slug: ch07-rudin-ch1-exercises-hub
+      silvia_refs: ["Sec 1.5 Problem Set A:p43-48"]
+
+  ch08-rudin-basic-topology:
+    - slug: metric-spaces-and-standard-examples
+      silvia_refs: ["Sec 3.2:p77-81", "Remark 3.2.3 (d1,d2,dinf)", "Excursion 3.2.7 (S^1 arc metric)"]
+    - slug: neighborhoods-open-and-infinite-limit-points
+      silvia_refs: ["Sec 3.3:p82-87", "Excursion 3.3.6"]
+    - slug: closed-subsets-of-compact-sets
+      silvia_refs: ["Sec 3.3.3:p101-102", "Remark 3.3.40", "Excursion 3.3.38"]
+    - slug: proof-k-cells-are-compact
+      silvia_refs: ["Sec 3.3.4:p106-109", "Thm 3.3.50 (Bisection in n=1,2,3)"]
+    - slug: proof-heine-borel
+      silvia_refs: ["Sec 3.3.4:p109-111", "Thm 3.3.51-3.3.52", "Excursion 3.3.53"]
+    - slug: proof-connected-subsets-of-r
+      silvia_refs: ["Sec 3.3.5:p111-113", "Examples 3.3.57-3.3.58", "Excursion 3.3.61"]
+    - slug: proof-uncountability-of-perfect-sets
+      silvia_refs: ["Sec 3.3.6:p114-115", "Thm 3.3.63"]
+    - slug: ch08-exam-cheatsheet-and-counterexamples
+      silvia_refs: ["Ch 3 Definitions & Negations Literacy Check:p82-117"]
+    - slug: ch08-rudin-ch2-exercises-hub
+      silvia_refs: ["Sec 3.4 Problem Set C:p118-122"]

@@ -46,9 +46,10 @@ This volume brings together full chapter narratives, numbered theorems, step-by-
 
 ## 1. How to Study This Book Effectively
 
-1. **Read linearly section by section:** Pick up from **Continue Reading** above or start at Section 1 of any chapter. At the bottom of each note, click **Mark Read & Go to Next Section** (or press `[` / `]` on your keyboard) to flip cleanly to the next theorem without losing your place.
-2. **Switch to Exam Drill before peaking at proofs:** Click **Exam Drill** in any theorem or exercise header to collapse all proofs, hints, and solutions until you try them yourself.
-3. **Prepare fast before exams:** Use the **Exam & Pitfalls** filter chip above—or open the chapter cheatsheets and mock exams—to drill the exact counterexamples and traps commonly tested on midterms and finals.
+1. **Start with the two gateway guides:** Before jumping into axioms, read [[why-do-analysis-paradoxes]] (why rigorous analysis matters) and [[how-to-read-rudin-proofs]] (how to decode symbols and self-explain compressed proofs).
+2. **Read linearly section by section:** Pick up from **Continue Reading** above or start at Section 1 of any chapter. At the bottom of each note, click **Mark Read & Go to Next Section** (or press `[` / `]` on your keyboard) to flip cleanly to the next theorem without losing your place.
+3. **Switch to Exam Drill before peaking at proofs:** Click **Exam Drill** in any theorem or exercise header to collapse all proofs, hints, and solutions until you try them yourself.
+4. **Prepare fast before exams:** Use the **Exam & Pitfalls** filter chip above—or jump directly to [[ch07-exam-cheatsheet-and-counterexamples]], [[ch07-mock-midterm-exam]], [[ch08-exam-cheatsheet-and-counterexamples]], and [[ch08-mock-midterm-exam]]—to drill the exact counterexamples and traps commonly tested on midterms and finals.
 
 > **Need Logic or Set Theory First?** If you want a refresher on quantifier proofs, mathematical induction, or countability before Chapter 1 or 2, open [[overview]]. Global notation conventions are listed in [[theory-foundations-to-topology]].
 
@@ -58,7 +59,7 @@ This volume brings together full chapter narratives, numbered theorems, step-by-
 
 | Chapter | Topic (Rudin PMA 3e) | Status | Prerequisites | Scope & Exercises |
 | --- | --- | --- | --- | --- |
-| 1 | The Real and Complex Number Systems | Complete (100%) | Logic, Proofs & Sets ([[overview]]) | 1.1–1.38, Dedekind cuts appendix, and 20/20 solved exercises |
+| 1 | The Real and Complex Number Systems | Complete (100%) | Logic, Proofs & Sets ([[overview]]) | Gateway guides, 1.1–1.38, Dedekind cuts, 2 GeoGebra labs, cheatsheet, mock midterm, and 20/20 solved exercises |
 | 2 | Basic Topology | Complete (100%) | Chapter 1 & Countability | 2.1–2.47, visual labs, mock midterm, cheatsheet, and 30/30 solved exercises |
 | 3 | Numerical Sequences and Series | Planned | Chapters 1–2 | Cauchy criterion, $\limsup/\liminf$, $e$, root & ratio tests, rearrangements, Ex. 3.1–3.25 |
 | 4 | Continuity | Planned | Chapters 2–3 | Intermediate value property, uniform continuity, compactness, monotone functions, Ex. 4.1–4.26 |

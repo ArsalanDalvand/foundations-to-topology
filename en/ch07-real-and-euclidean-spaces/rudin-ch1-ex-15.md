@@ -79,6 +79,10 @@ When $B > 0$, Rudin's algebraic identity states that $\sum_{j=1}^n |B a_j - C b_
 
 (Equivalently, either $a_j = 0$ for all $j$, or $b_j = 0$ for all $j$, or $\mathbf{a} = \lambda \mathbf{b}$ for some nonzero $\lambda \in \mathbb{C}$.)
 
+:::tip[Key Insight]
+Rudin's identity $\sum_{j=1}^n |Ba_j - Cb_j|^2 = B(AB - |C|^2)$ packs the entire Cauchy–Schwarz gap into a sum of squares, so equality forces every term $Ba_j - Cb_j$ to vanish whenever $B > 0$.
+:::
+
 :::::proof[Proof of Necessary and Sufficient Conditions]{#proof-schwarz-eq}
 
 ::::step[Step 1: Recall Rudin's Theorem 1.35 Sum-of-Squares Identity]{#step-1 cites="theorem-complex-schwarz-inequality,proof-complex-schwarz-inequality,complex-field-and-modulus"}
@@ -144,9 +148,11 @@ Thus equality holds in Theorem 1.35 if and only if $\mathbf{a}$ and $\mathbf{b}$
 
 :::pitfall[Common Pitfalls & Edge Cases]
 1. **Forgetting the zero vector ($\mathbf{b} = \mathbf{0}$ or $\mathbf{a} = \mathbf{0}$):** Saying "equality holds iff $a_j = \lambda b_j$" misses the case $\mathbf{b} = \mathbf{0}$ with $\mathbf{a} \ne \mathbf{0}$! Notice that $\mathbf{a} = \mathbf{0}$ is already covered by $a_j = \lambda b_j$ with $\lambda = 0$, whereas $\mathbf{b} = \mathbf{0}$ with $\mathbf{a} \ne \mathbf{0}$ cannot be written as $\mathbf{a} = \lambda \mathbf{b}$.
-2. **Real inner product without absolute value:** In [[theorem-cauchy-schwarz-and-triangle-inequality|Theorem 1.37(d)]] for $\mathbf{x}, \mathbf{y} \in \mathbb{R}^k$, $|\mathbf{x}\cdot\mathbf{y}| = |\mathbf{x}||\mathbf{y}|$ holds iff $\mathbf{x}, \mathbf{y}$ are $\mathbb{R}$-linearly dependent, whereas $\mathbf{x}\cdot\mathbf{y} = |\mathbf{x}||\mathbf{y}|$ (without absolute value) requires the stronger condition that either $\mathbf{x}=\mathbf{0}$, $\mathbf{y}=\mathbf{0}$, or $\mathbf{x} = \lambda \mathbf{y}$ with $\lambda > 0$.
+2. **Real inner product without absolute value:** In [[theorem-cauchy-schwarz-and-triangle-inequality|Theorem 1.37(d)]] for $\mathbf{x}, \mathbf{y} \in \mathbb{R}^k$, $|\mathbf{x}\cdot\mathbf{y}| = |\mathbf{x}||\mathbf{y}|$ holds iff $\mathbf{x}$ and $\mathbf{y}$ are $\mathbb{R}$-linearly dependent. By contrast, $\mathbf{x}\cdot\mathbf{y} = |\mathbf{x}||\mathbf{y}|$ (without absolute value) requires the stronger condition that $\mathbf{x}=\mathbf{0}$, $\mathbf{y}=\mathbf{0}$, or $\mathbf{x} = \lambda \mathbf{y}$ with $\lambda > 0$.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-From the geometric viewpoint in $\mathbb{C}^n$ (or $\mathbb{R}^k$), $\mathbf{v} = \mathbf{a} - \frac{C}{B}\mathbf{b}$ is the orthogonal projection error of $\mathbf{a}$ onto the subspace spanned by $\mathbf{b}$ whenever $B > 0$. Rudin's identity $\sum |B a_j - C b_j|^2 = B(AB - |C|^2)$ expresses $B^2 |\mathbf{v}|^2 = B(AB - |C|^2)$, so equality holds precisely when the orthogonal residual $\mathbf{v}$ vanishes. This condition also characterizes equality in the complex and Euclidean triangle inequalities (Ex. 1.12 and Theorem 1.33(e)), where $|z_1 + z_2| = |z_1| + |z_2|$ iff $z_1\overline{z_2} \ge 0$ (nonnegative real ratio).
+From the geometric viewpoint in $\mathbb{C}^n$ (or $\mathbb{R}^k$), $\mathbf{v} = \mathbf{a} - \frac{C}{B}\mathbf{b}$ is the orthogonal projection error of $\mathbf{a}$ onto the subspace spanned by $\mathbf{b}$ whenever $B > 0$. Rudin's identity expresses $B^2 |\mathbf{v}|^2 = B(AB - |C|^2)$, so equality holds precisely when the orthogonal residual $\mathbf{v}$ vanishes.
+
+This condition also characterizes equality in the complex and Euclidean triangle inequalities (Ex. 1.12 and Theorem 1.33(e)), where $|z_1 + z_2| = |z_1| + |z_2|$ iff $z_1\overline{z_2} \ge 0$ (a nonnegative real ratio).
 :::

@@ -68,11 +68,15 @@ This exercise builds $b^x$ from the ground up in four stages: integer powers $\t
 :::hint[Hint 3: Proof Skeleton]{#tier-3 tier=3 foldable}
 1. **(a)** Put $u = (b^m)^{1/n}$ and $v = (b^p)^{1/q}$. Use $mq = np$ to show $u^{nq} = v^{nq}$, then apply uniqueness of $(nq)$-th roots.
 2. **(b)** Write $r = a/k$ and $s = c/k$ with common denominator $k \in \mathbb{N}$ and compare $(b^r b^s)^k$ with $(b^{r+s})^k$; deduce monotonicity of $t \mapsto b^t$ on $\mathbb{Q}$.
-3. **(c)** Show $b^r$ bounds $B(r)$ above and belongs to $B(r)$, and also show every $u < b^r$ is exceeded by some $b^t$ with $t \in \mathbb{Q}$ and $t < r$; then verify $B(x)$ is nonempty and bounded above for all $x \in \mathbb{R}$.
+3. **(c)** Show $b^r$ bounds $B(r)$ above and belongs to $B(r)$, and prove every $u < b^r$ is exceeded by some $b^t$ ($t \in \mathbb{Q}$, $t < r$). Then verify $B(x)$ is nonempty and bounded above for all $x \in \mathbb{R}$.
 4. **(d)** Use $B_<(x+y)$ and density of $\mathbb{Q}$ to prove $b^{x+y} \le b^x b^y$, and $r \le x, s \le y \implies b^r b^s \le b^{x+y}$ to prove $b^x b^y \le b^{x+y}$.
 :::
 
 :::::solution[Complete Rigorous Solution]{#solution foldable}
+
+:::tip[Key Insight]
+Build $b^x$ in stages: uniqueness of $k$-th roots pins down rational powers $b^r$, and taking $\sup\{b^t \mid t \in \mathbb{Q},\ t \le x\}$ (matching strict-cut $\sup B_<(x)$) extends $b^{x+y} = b^x b^y$ to all reals.
+:::
 
 Recall for integer exponents ($k \in \mathbb{Z}$): $b^0 = 1$, $b^k = b \cdots b$ ($k$ factors) for $k \in \mathbb{N}$, and $b^{-k} = 1/b^k$ for $k \in \mathbb{N}$. Since $b > 1$, induction on $k \in \mathbb{N}$ shows $b^k > 1 > 0$, hence $b^m > 0$ for all $m \in \mathbb{Z}$, and the integer laws $b^{j+k} = b^j b^k$ and $(b^j)^k = b^{jk}$ hold for all $j, k \in \mathbb{Z}$.
 
@@ -83,14 +87,16 @@ Since $b > 1$ ($H1$), we have $b^m > 0$ and $b^p > 0$. By [[theorem-existence-of
 $$
 u = (b^m)^{1/n} > 0, \qquad v = (b^p)^{1/q} > 0
 $$
-satisfying $u^n = b^m$ and $v^q = b^p$. From $m/n = p/q$ with $n, q > 0$ ($H2$), cross-multiplying gives $mq = np$. Using the integer exponent laws,
+satisfying $u^n = b^m$ and $v^q = b^p$.
+
+From $m/n = p/q$ with $n, q > 0$ ($H2$), cross-multiplying gives $mq = np$. Using the integer exponent laws,
 $$
 \begin{aligned}
 u^{nq} &= (u^n)^q = (b^m)^q = b^{mq} \\
        &= b^{np} = (b^p)^n = (v^q)^n = v^{qn} = v^{nq}.
 \end{aligned}
 $$
-Because $u > 0$, $v > 0$, and $nq \in \mathbb{N}$, the uniqueness of the positive $(nq)$-th root (by strict monotonicity of $z \mapsto z^{nq}$ on $(0, \infty)$) implies $u = v$, i.e., $(b^m)^{1/n} = (b^p)^{1/q}$ ($G1$). Thus $b^r = (b^m)^{1/n} > 0$ depends only on $r \in \mathbb{Q}$.
+Because $u > 0$, $v > 0$, and $nq \in \mathbb{N}$, uniqueness of the positive $(nq)$-th root gives $u = v$. Thus $(b^m)^{1/n} = (b^p)^{1/q}$ ($G1$), so $b^r = (b^m)^{1/n} > 0$ depends only on $r \in \mathbb{Q}$.
 :::
 
 :::step[Step 2: Part (b) — Exponent Law and Order on Q]{uses="H1,H3" proves="G2" cites="theorem-existence-of-nth-roots,ordered-field-and-order-props"}
@@ -112,8 +118,9 @@ Two immediate consequences for rationals follow:
 :::step[Step 3: Part (c) — Supremum Formula for Rational and Real Exponents]{uses="H1" proves="G3" cites="archimedean-property-and-density-of-q,real-field-existence-theorem"}
 Let $r \in \mathbb{Q}$ and $B(r) = \{b^t \mid t \in \mathbb{Q},\ t \le r\}$.
 1. **Upper bound and membership:** For every $t \in \mathbb{Q}$ with $t \le r$, monotonicity on $\mathbb{Q}$ from Step 2 gives $b^t \le b^r$. Thus $b^r$ is an upper bound of $B(r)$. Since $r \in \mathbb{Q}$ and $r \le r$, we have $b^r \in B(r)$, so any upper bound $u$ of $B(r)$ satisfies $u \ge b^r$. Hence $b^r = \sup B(r)$ ($G3$).
-2. **Strict approximation below $r$ (for part (d)):** Define $B_<(x) = \{b^t \mid t \in \mathbb{Q},\ t < x\}$. We prove that for every $u < b^r$ there exists $t \in \mathbb{Q}$ with $t < r$ such that $u < b^t$, so $\sup B_<(r) = b^r$ as well. If $u \le 0$, $t = r - 1 < r$ satisfies $b^t > 0 \ge u$. If $0 < u < b^r$, set $c = b^r/u > 1$ and $h = c - 1 > 0$. By induction on $n \in \mathbb{N}$, Bernoulli's inequality $(1 + h)^n \ge 1 + nh$ holds (base $n = 1$ is equality; $(1 + h)^{n+1} \ge (1 + nh)(1 + h) = 1 + (n+1)h + nh^2 > 1 + (n+1)h$). By [[archimedean-property-and-density-of-q]], pick $n \in \mathbb{N}$ with $nh > b - 1$. Then $c^n = (1 + h)^n \ge 1 + nh > b = (b^{1/n})^n$, forcing $b^{1/n} < c = b^r / u$. Multiplying by $u \cdot b^{-1/n} > 0$ gives $u < b^r b^{-1/n} = b^{r - 1/n}$, with $t = r - 1/n \in \mathbb{Q}$ and $t < r$.
-3. **Existence of $b^x$ for all $x \in \mathbb{R}$:** By [[archimedean-property-and-density-of-q]], there exist $m, M \in \mathbb{Z}$ with $m < x < M$. Then $b^m \in B_<(x) \subseteq B(x)$ (so both sets are nonempty), and for every $t \in \mathbb{Q}$ with $t \le x < M$, Step 2 gives $b^t < b^M$ (so $b^M$ is an upper bound). By [[real-field-existence-theorem]], $b^x = \sup B(x)$ exists in $\mathbb{R}$, with $b^x \ge b^m > 0$. Moreover, if $x \notin \mathbb{Q}$ then $B_<(x) = B(x)$, while if $x = r \in \mathbb{Q}$ we proved $\sup B_<(r) = b^r = \sup B(r)$. Hence $\sup B_<(z) = \sup B(z) = b^z$ for every $z \in \mathbb{R}$.
+2. **Strict approximation below $r$ (for part (d)):** Define $B_<(x) = \{b^t \mid t \in \mathbb{Q},\ t < x\}$. We show that every $u < b^r$ satisfies $u < b^t$ for some $t \in \mathbb{Q}$ with $t < r$, giving $\sup B_<(r) = b^r$. If $u \le 0$, then $t = r - 1 < r$ gives $b^t > 0 \ge u$.
+   If $0 < u < b^r$, set $c = b^r/u > 1$ and $h = c - 1 > 0$. By induction on $n \in \mathbb{N}$, Bernoulli's inequality $(1 + h)^n \ge 1 + nh$ holds. By [[archimedean-property-and-density-of-q]], pick $n \in \mathbb{N}$ with $nh > b - 1$. Then $c^n = (1 + h)^n \ge 1 + nh > b = (b^{1/n})^n$, forcing $b^{1/n} < c = b^r/u$. Multiplying by $u \cdot b^{-1/n} > 0$ gives $u < b^{r - 1/n}$ with $t = r - 1/n < r$.
+3. **Existence of $b^x$ for all $x \in \mathbb{R}$:** By [[archimedean-property-and-density-of-q]], pick $m, M \in \mathbb{Z}$ with $m < x < M$. Then $b^m \in B_<(x) \subseteq B(x)$ (so both sets are nonempty), and every $t \le x < M$ gives $b^t < b^M$. By [[real-field-existence-theorem]], $b^x = \sup B(x)$ exists in $\mathbb{R}$ with $b^x \ge b^m > 0$. Moreover, $B_<(x) = B(x)$ when $x \notin \mathbb{Q}$, while $\sup B_<(r) = b^r = \sup B(r)$ for $r \in \mathbb{Q}$. Thus $\sup B_<(z) = \sup B(z) = b^z$ for every $z \in \mathbb{R}$.
 :::
 
 :::step[Step 4: Part (d) — Law of Exponents for All Real x and y]{uses="H1" proves="G4" cites="archimedean-property-and-density-of-q"}
@@ -131,7 +138,9 @@ $$
 $$
 b^r b^s \le b^{x+y}.
 $$
-Fix $r \in \mathbb{Q}$ with $r \le x$. Since $b^r > 0$, dividing by $b^r$ shows $b^s \le b^{x+y}/b^r$ for every $b^s \in B(y)$. Hence $b^{x+y}/b^r$ is an upper bound of $B(y)$, so $b^y = \sup B(y) \le b^{x+y}/b^r$, which gives $b^r b^y \le b^{x+y}$ for every $b^r \in B(x)$. Since $b^y > 0$, dividing by $b^y$ shows $b^{x+y}/b^y$ is an upper bound of $B(x)$, so $b^x = \sup B(x) \le b^{x+y}/b^y$, i.e.,
+Fix $r \in \mathbb{Q}$ with $r \le x$. Since $b^r > 0$, dividing gives $b^s \le b^{x+y}/b^r$ for every $b^s \in B(y)$. Hence $b^y = \sup B(y) \le b^{x+y}/b^r$, so $b^r b^y \le b^{x+y}$ for all $b^r \in B(x)$.
+
+Dividing by $b^y > 0$ shows $b^{x+y}/b^y$ bounds $B(x)$ above, so $b^x = \sup B(x) \le b^{x+y}/b^y$, i.e.,
 $$
 b^x b^y \le b^{x+y}.
 $$
@@ -140,10 +149,22 @@ Combining both inequalities gives $b^{x+y} = b^x b^y$, establishing ($G4$). $\bl
 
 ::::
 
+:::example[Concrete Numerical Trace: Pinning Down 2^{sqrt(2)}]
+Take $b = 2 > 1$ and $x = \sqrt{2} \approx 1.4142$. Since $(7/5)^2 = 1.96 < 2 < 2.25 = (3/2)^2$, we bracket $\sqrt{2}$ by rationals:
+$$
+\frac{7}{5} < \sqrt{2} < \frac{3}{2}.
+$$
+By part (a) and monotonicity on $\mathbb{Q}$, $2^{7/5} = (2^7)^{1/5} = 128^{1/5} \approx 2.639$ lies in $B(\sqrt{2})$, while $2^{3/2} = 8^{1/2} = 2\sqrt{2} \approx 2.828$ bounds $B(\sqrt{2})$ above. Taking the supremum traps $2^{\sqrt{2}}$ inside
+$$
+2.639 < 2^{7/5} \le 2^{\sqrt{2}} \le 2^{3/2} < 2.829 \qquad (2^{\sqrt{2}} \approx 2.665).
+$$
+For part (d) with $x = \sqrt{2}$ and $y = 2 - \sqrt{2} \approx 0.5858$, any rational $t < x + y = 2$ (say $t = 19/10$) splits as $t = 7/5 + 1/2$ with $7/5 < \sqrt{2}$ and $1/2 < 2 - \sqrt{2}$, giving $2^{19/10} = 2^{7/5} \cdot 2^{1/2} \approx 3.732$.
+:::
+
 :::::
 
 :::pitfall[Common Pitfalls & Edge Cases]
-1. **The $x + y \in \mathbb{Q}$ edge case in part (d):** Suppose $x = \sqrt{2}$ and $y = 2 - \sqrt{2}$, so $x + y = 2 \in \mathbb{Q}$. If one tries to split every $t \le x + y$ into $t = r + s$ with $r \le x$ and $s \le y$, the boundary $t = 2$ cannot be decomposed as a sum of two rationals $r \le \sqrt{2}$ and $s \le 2 - \sqrt{2}$ (since strict inequalities $r < \sqrt{2}$ and $s < 2 - \sqrt{2}$ force $r + s < 2$). Using $B_<(x + y)$ and verifying $\sup B_<(r) = b^r$ resolves this gap completely.
+1. **The $x + y \in \mathbb{Q}$ edge case in part (d):** Suppose $x = \sqrt{2}$ and $y = 2 - \sqrt{2}$, so $x + y = 2 \in \mathbb{Q}$. If one tries to split every $t \le x + y$ into $t = r + s$ with $r \le x$ and $s \le y$, the boundary $t = 2$ fails. Indeed, strict inequalities $r < \sqrt{2}$ and $s < 2 - \sqrt{2}$ force $r + s < 2$. Using $B_<(x + y)$ and verifying $\sup B_<(r) = b^r$ resolves this gap completely.
 2. **Taking suprema of products without fixing one variable:** A student might write $\sup(B(x) \cdot B(y)) = \sup B(x) \cdot \sup B(y)$ without proof. Because both sets consist of strictly positive numbers, fixing $b^r > 0$ first and taking the supremum over $b^s \in B(y)$, then taking the supremum over $b^r \in B(x)$, avoids any unproved supremum-product lemma.
 3. **Omitting $b > 1$:** If $0 < b < 1$, then $t_1 < t_2$ gives $b^{t_1} > b^{t_2}$, so $b^x$ must be defined via $\inf B(x)$ (or as $(1/b)^{-x}$) rather than $\sup B(x)$.
 :::

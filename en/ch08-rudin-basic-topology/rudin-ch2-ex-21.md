@@ -77,6 +77,10 @@ For **(a)**, show directly from the definition of closure and limit points that 
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+The affine map $\mathbf{p}(t) = (1 - t)\mathbf{a} + t\mathbf{b}$ scales distances by the positive constant $d = |\mathbf{b} - \mathbf{a}|$, pulling separated sets in $\mathbb{R}^k$ back to separated sets in $\mathbb{R}^1$. Because $[0, 1]$ is connected, no segment joining $A$ and $B$ can stay inside $A \cup B$.
+:::
+
 :::::proof[Complete Proof of Parts (a), (b), and (c)]{#proof-ex21}
 
 ::::step[Step 1: Distance Scaling Along the Line Map]{#step-1 cites="euclidean-space-inner-product-and-norm,separated-sets-and-connectedness"}
@@ -160,11 +164,15 @@ On the other hand, because $E$ is convex, $\mathbf{a}, \mathbf{b} \in E$, and $0
 ::::::
 
 :::pitfall[Common Pitfalls & Edge Cases]
-1. **Using continuity theorems prematurely:** In Rudin Chapter 2, continuous functions have not yet been defined (that happens in Chapter 4). Using the explicit scaling identity $|\mathbf{p}(s) - \mathbf{p}(t)| = |\mathbf{b} - \mathbf{a}|\,|s - t|$ keeps the proof of (a) strictly inside Chapter 2 metric topology.
-2. **Forgetting $\mathbf{a} \neq \mathbf{b}$ before dividing by $|\mathbf{b} - \mathbf{a}|$:** Choosing $\delta = r / |\mathbf{b} - \mathbf{a}|$ requires $|\mathbf{b} - \mathbf{a}| > 0$. This holds precisely because $A$ and $B$ are separated (hence disjoint), so $\mathbf{a} \in A$ and $\mathbf{b} \in B$ cannot be equal.
-3. **Confusing $A_1 \cap \overline{B_1}$ with closure inside $[0, 1]$ vs. in $\mathbb{R}^1$:** Because $[0, 1]$ is closed, closures of $A_1, B_1$ in $\mathbb{R}^1$ already lie inside $[0, 1]$, and even without that, monotonicity of closure ($A_1 \subseteq A_0 \implies \overline{A_1} \subseteq \overline{A_0}$) immediately transfers separation from $A_0, B_0$ to $A_1, B_1$.
+1. **Using continuity theorems prematurely:** In Rudin Chapter 2, continuous functions have not yet been defined (that happens in Chapter 4). Using $|\mathbf{p}(s) - \mathbf{p}(t)| = |\mathbf{b} - \mathbf{a}|\,|s - t|$ keeps the proof of (a) strictly inside Chapter 2 metric topology.
+
+2. **Forgetting $\mathbf{a} \neq \mathbf{b}$ before dividing by $|\mathbf{b} - \mathbf{a}|$:** Choosing $\delta = r / |\mathbf{b} - \mathbf{a}|$ requires $|\mathbf{b} - \mathbf{a}| > 0$. This holds because $A$ and $B$ are separated (hence disjoint), so $\mathbf{a} \in A$ and $\mathbf{b} \in B$ cannot coincide.
+
+3. **Confusing closures in $[0, 1]$ vs. $\mathbb{R}^1$:** Because $[0, 1]$ is closed, closures of $A_1, B_1$ in $\mathbb{R}^1$ lie inside $[0, 1]$. Even better, monotonicity of closure ($A_1 \subseteq A_0 \implies \overline{A_1} \subseteq \overline{A_0}$) directly transfers separation from $A_0, B_0$ to $A_1, B_1$.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-This exercise gives the clean metric-space mechanism behind path-connectedness implying connectedness in $\mathbb{R}^k$: any line segment $\mathbf{p}([0, 1])$ behaves topologically like a copy of $[0, 1]$, so it cannot jump across a separation $A \cup B$. In particular, every open ball, closed ball, $k$-cell, and $\mathbb{R}^k$ itself—all shown to be convex in [[metric-spaces-and-standard-examples]]—is automatically connected.
+This exercise gives the metric-space mechanism behind path-connectedness implying connectedness in $\mathbb{R}^k$: a segment $\mathbf{p}([0, 1])$ behaves topologically like $[0, 1]$, so it cannot jump across a separation $A \cup B$.
+
+In particular, every open ball, closed ball, $k$-cell, and $\mathbb{R}^k$ itself—all shown convex in [[metric-spaces-and-standard-examples]]—is automatically connected.
 :::

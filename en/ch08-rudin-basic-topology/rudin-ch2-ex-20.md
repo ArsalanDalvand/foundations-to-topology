@@ -75,6 +75,10 @@ For closures: if $\overline{E} = A \cup B$ with $A, B$ separated, intersect with
 1. **Closures:** **Yes.** The closure $\overline{E}$ of any connected subset $E$ in any metric space $X$ is always connected.
 2. **Interiors:** **No.** The interior $E^\circ$ of a connected subset $E \subseteq \mathbb{R}^2$ need not be connected.
 
+:::tip[Key Insight]
+Adding limit points to a connected set cannot create a separation, because any separation of $\overline{E}$ restricts to a separation of $E$ unless one piece misses $E$ entirely. By contrast, taking interiors strips away boundary points—so two open disks in $\mathbb{R}^2$ joined at $(0, 0)$ lose their bridge in $E^\circ$.
+:::
+
 :::::proof[Part 1: The Closure of Every Connected Set Is Connected]{#proof-closure}
 
 ::::step[Step 1: Intersect a Hypothetical Separation of E-bar with E]{#step-cl-1 cites="separated-sets-and-connectedness,closure-of-a-set-and-supremum-membership"}
@@ -171,9 +175,11 @@ Since $U_1$ and $U_2$ are nonempty disjoint open sets in $\mathbb{R}^2$, they ar
 :::pitfall[Common Pitfalls & Edge Cases]
 1. **Concluding $E^\circ$ is connected in $\mathbb{R}^1$ generalizes to $\mathbb{R}^2$:** In $\mathbb{R}^1$, every connected set is an interval ([[theorem-connected-subsets-of-r|Theorem 2.47]]), whose interior is either empty or an open interval—hence always connected in $\mathbb{R}^1$. Rudin specifically hints *"Look at subsets of $\mathbb{R}^2$"* because you need at least two dimensions for two open regions to kiss at a single boundary point $(0, 0)$ that disappears when taking the interior!
 2. **Assuming $\overline{A \cap E} = \overline{A} \cap \overline{E}$ in Part 1:** This equality does not hold in general; Part 1 only needs the valid monotonicity inclusion $A_1 \subseteq A \implies \overline{A_1} \subseteq \overline{A}$.
-3. **Leaving out the proof that $E$ is connected or that $(0, 0) \notin E^\circ$:** In Part 2, asserting "two disks touching at $(0,0)$ is connected and its interior is the union of the open disks" without proving both claims leaves gaps at $(0, 0)$ (e.g., showing every neighborhood of $(0, 0)$ contains $(0, \delta) \notin E$).
+3. **Leaving out the proof that $E$ is connected or that $(0, 0) \notin E^\circ$:** In Part 2, asserting that "two disks touching at $(0, 0)$ are connected and have the open disks as interior" leaves logical gaps. You must prove both connectedness and $(0, \delta) \notin E$ explicitly.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-Part 1 actually proves a slightly stronger result by the exact same argument: if $E$ is connected and $E \subseteq S \subseteq \overline{E}$, then $S$ is also connected (e.g., adding any subset of boundary points to a connected open set keeps it connected). Meanwhile, Part 2 shows why the interior operator $E \mapsto E^\circ$ does not preserve connectedness in $\mathbb{R}^k$ for $k \ge 2$: a single pinch point $(0, 0)$ can hold two components together in $E$ without having any two-dimensional neighborhood inside $E$, so taking $E^\circ$ removes the bridge and splits $E^\circ$ into two pieces.
+Part 1 actually proves a slightly stronger result by the exact same argument. Namely, if $E$ is connected and $E \subseteq S \subseteq \overline{E}$, then $S$ is also connected (so adding any subset of boundary points to a connected open set preserves connectedness).
+
+Meanwhile, Part 2 shows why the interior operator $E \mapsto E^\circ$ fails to preserve connectedness in $\mathbb{R}^k$ for $k \ge 2$. A single pinch point $(0, 0)$ can join two components in $E$ without having any two-dimensional neighborhood inside $E$, so $E^\circ$ removes the bridge.
 :::

@@ -69,6 +69,10 @@ Prove **(a)** first using axioms (M2)–(M5), and then deduce **(b)** and **(c)*
 
 :::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Prove multiplicative cancellation (a) first by sandwiching $xy = xz$ with $1/x$ via associativity, then deduce uniqueness of $1$ and $1/x$ as one-line instantiations of (a).
+:::
+
 ::::proof[Axiom-by-Axiom Proof of Rudin Proposition 1.15]
 
 :::step[Step 1: Prove Part (a) — Multiplicative Cancellation]{uses="H1" proves="G1" cites="field-axioms-and-arithmetic-props"}
@@ -120,5 +124,7 @@ Applying part (c) with $1/x$ in place of $x$ and $x$ in place of $y$ gives $1/(1
 :::
 
 :::remark[Big-Picture Insight & Connections]
-Axioms (M1)–(M5) say precisely that $F \setminus \{0\}$ forms an abelian group under multiplication, just as axioms (A1)–(A5) say that $F$ forms an abelian group under addition. Propositions 1.14 and 1.15 are therefore the same abstract group-theoretic facts—cancellation, uniqueness of the identity, uniqueness of inverses, and $(a^{-1})^{-1} = a$—written additively in $F$ and multiplicatively in $F \setminus \{0\}$. Notice that $1/x \neq 0$ is the only step in Proposition 1.15 that reaches outside (M1)–(M5) into Proposition 1.16(a) (which uses (D) and (A)) to connect $0$ with multiplication.
+Axioms (M1)–(M5) say precisely that $F \setminus \{0\}$ forms an abelian group under multiplication, just as axioms (A1)–(A5) say that $F$ forms an abelian group under addition. Propositions 1.14 and 1.15 are therefore the same abstract group-theoretic facts—cancellation, uniqueness of the identity, uniqueness of inverses, and $(a^{-1})^{-1} = a$—written additively in $F$ and multiplicatively in $F \setminus \{0\}$.
+
+Notice that $1/x \neq 0$ is the only step in Proposition 1.15 that reaches outside (M1)–(M5) into Proposition 1.16(a) (which uses (D) and (A)) to connect $0$ with multiplication.
 :::

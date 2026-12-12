@@ -9,7 +9,7 @@ lang: "fa"
 translation_role: "translation"
 translation_status: "synced"
 source_lang: "en"
-source_hash: "sha256:db9083e2f75a"
+source_hash: "sha256:7efbaa0711ea"
 translators:
   - "process:ai-translator/2.0"
 title_fa: آزمایشگاه تعاملی ترتیب سورها
@@ -66,10 +66,10 @@ tags:
 :::pane
 با پیش‌تنظیم‌های زیر مقدارهای دقیق آزمون وِلمن (ص ۶۴–۶۵) را گام‌به‌گام بررسی کنید:
 
-1. در حالت ۱ ($\forall x \exists y$)، مقدار :param[x0 = 2 (شاهد y = 3)]{lab="quantifier-lab" set="mode=1,x0=2"} را بیازمایید.
-2. به :param[x0 = 7 (شاهد y = -2)]{lab="quantifier-lab" set="mode=1,x0=7"} بروید و $x_0$ را آزادانه جابه‌جا کنید.
-3. به حالت ۲ ($\exists y \forall x$) در :param[y0 = 4 (تنها x = 1 صدق می‌کند)]{lab="quantifier-lab" set="mode=2,y0=4"} بروید.
-4. مقدار :param[y0 = 9 (تنها x = -4 صدق می‌کند)]{lab="quantifier-lab" set="mode=2,y0=9"} را بیازمایید و $y_0$ را آزادانه جابه‌جا کنید.
+1. در حالت ۱ ($\forall x \exists y$)، مقدار :param[$x_0 = 2$ (شاهد $y = 3$)]{lab="quantifier-lab" set="mode=1,x0=2"} را بیازمایید.
+2. به :param[$x_0 = 7$ (شاهد $y = -2$)]{lab="quantifier-lab" set="mode=1,x0=7"} بروید و $x_0$ را آزادانه جابه‌جا کنید.
+3. به حالت ۲ ($\exists y \forall x$) در :param[$y_0 = 4$ (تنها $x = 1$ صدق می‌کند)]{lab="quantifier-lab" set="mode=2,y0=4"} بروید.
+4. مقدار :param[$y_0 = 9$ (تنها $x = -4$ صدق می‌کند)]{lab="quantifier-lab" set="mode=2,y0=9"} را بیازمایید و $y_0$ را آزادانه جابه‌جا کنید.
 :::
 
 :::pane
@@ -113,10 +113,82 @@ commands:
   - "SetConditionToShowObject(Q, mode == 2)"
   - "ZoomIn(-6, -4, 10, 11)"
 
-caption: 'آزمون هندسی ترتیب سورها روی رابطهٔ x + y = 5 در صفحهٔ R^2'
+# --- LAB-ENHANCED-START ---
+bounds: [-3, 12, -5, 11]
+summary: 'آزمون هندسی ترتیب سورها روی رابطهٔ x + y = 5 در صفحهٔ دکارتی'
+watch: ["mode", "x0", "y0"]
+controls:
+  - name: mode
+    type: segmented
+    label: 'ترتیب سورها'
+    default: 1
+    options:
+      - { value: 1, label: '$\forall x\,\exists y$' }
+      - { value: 2, label: '$\exists y\,\forall x$' }
+  - name: x0
+    type: slider
+    label: 'مقدار $x_0$'
+    min: -1
+    max: 10
+    step: 1
+    default: 2
+    visibleWhen: "mode == 1"
+  - name: y0
+    type: slider
+    label: 'مقدار $y_0$'
+    min: -2
+    max: 10
+    step: 1
+    default: 4
+    visibleWhen: "mode == 2"
+readouts:
+  - label: 'حالت منطقی'
+    vars: ["mode"]
+    cases:
+      - { value: 1, text: '$\forall x\,\exists y\;(x+y=5)$ — درست' }
+      - { value: 2, text: '$\exists y\,\forall x\;(x+y=5)$ — نادرست' }
+  - label: 'شاهد روی خط $x+y=5$'
+    vars: ["x0"]
+    visibleWhen: "mode == 1"
+    formula: 'x_0 = {x0:d} \implies y = 5 - x_0 = {5-x0:d}'
+    accent: '#059669'
+  - label: 'تک‌نقطهٔ تلاقی روی $x+y=5$'
+    vars: ["y0"]
+    visibleWhen: "mode == 2"
+    formula: 'y_0 = {y0:d} \implies x = 5 - y_0 = {5-y0:d}'
+    accent: '#d97706'
+presets:
+  - id: ax-1
+    label: '$x_0 = 2$'
+    set: { mode: 1, x0: 2 }
+    note: 'برای $x_0=2$ شاهد $y=3$ روی خط وجود دارد.'
+  - id: ax-2
+    label: '$x_0 = 7$'
+    set: { mode: 1, x0: 7 }
+    note: 'با تغییر $x_0$ به $7$، شاهد به $y=-2$ تغییر می‌کند.'
+  - id: ex-1
+    label: '$y_0 = 4$'
+    set: { mode: 2, y0: 4 }
+    note: 'خط افقی $y=4$ تنها یک $x$ ($x=1$) را می‌برد نه همهٔ $x$‌ها را!'
+  - id: ex-2
+    label: '$y_0 = 9$'
+    set: { mode: 2, y0: 9 }
+    note: 'هیچ $y_0$ ثابتی برای همهٔ $x \in \mathbb{R}$ پاسخ‌گو نیست.'
+# --- LAB-ENHANCED-END ---
+caption: 'آزمون هندسی ترتیب سورها روی رابطهٔ $x + y = 5$ در صفحهٔ $\mathbb{R}^2$'
 explain:
-  - 'حالت ۱ گزارهٔ ∀x∃y را می‌سنجد: هر خط قائم x = x0 خط x + y = 5 را در نقطهٔ P = (x0, 5 - x0) قطع می‌کند.'
-  - 'حالت ۲ گزارهٔ ∃y∀x را می‌سنجد: هر خط افقی y = y0 خط x + y = 5 را تنها در یک نقطهٔ Q = (5 - y0, y0) قطع می‌کند.'
+  - text: 'گزارهٔ $\forall x\,\exists y$ را می‌سنجد: هر خط قائم $x = x_0$ خط $x + y = 5$ را در نقطهٔ $P = (x_0,\, 5 - x_0)$ قطع می‌کند.'
+    color: '#0d9488'
+    style: line
+    tag: 'حالت ۱'
+    when: 'mode == 1'
+    set: { mode: 1, x0: 2 }
+  - text: 'گزارهٔ $\exists y\,\forall x$ را می‌سنجد: هر خط افقی $y = y_0$ خط $x + y = 5$ را تنها در یک نقطهٔ $Q = (5 - y_0,\, y_0)$ قطع می‌کند، پس برای کل $\mathbb{R}$ برقرار نیست.'
+    color: '#dc2626'
+    style: line
+    tag: 'حالت ۲'
+    when: 'mode == 2'
+    set: { mode: 2, y0: 4 }
 ```
 :::
 ::::

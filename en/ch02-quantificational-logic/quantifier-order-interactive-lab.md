@@ -61,10 +61,10 @@ Consider the line $x + y = 5$ in $\mathbb{R}^2$. Does every vertical line $x = x
 :::pane
 Use the presets below to step through Velleman's exact test values (pp. 64–65):
 
-1. In Mode 1 ($\forall x \exists y$), test :param[x0 = 2 (witness y = 3)]{lab="quantifier-lab" set="mode=1,x0=2"}.
-2. Move to :param[x0 = 7 (witness y = -2)]{lab="quantifier-lab" set="mode=1,x0=7"} and drag $x_0$ freely.
-3. Switch to Mode 2 ($\exists y \forall x$) at :param[y0 = 4 (only x = 1 works)]{lab="quantifier-lab" set="mode=2,y0=4"}.
-4. Test :param[y0 = 9 (only x = -4 works)]{lab="quantifier-lab" set="mode=2,y0=9"} and drag $y_0$ freely.
+1. In Mode 1 ($\forall x \exists y$), test :param[$x_0 = 2$ (witness $y = 3$)]{lab="quantifier-lab" set="mode=1,x0=2"}.
+2. Move to :param[$x_0 = 7$ (witness $y = -2$)]{lab="quantifier-lab" set="mode=1,x0=7"} and drag $x_0$ freely.
+3. Switch to Mode 2 ($\exists y \forall x$) at :param[$y_0 = 4$ (only $x = 1$ works)]{lab="quantifier-lab" set="mode=2,y0=4"}.
+4. Test :param[$y_0 = 9$ (only $x = -4$ works)]{lab="quantifier-lab" set="mode=2,y0=9"} and drag $y_0$ freely.
 :::
 
 :::pane
@@ -108,10 +108,82 @@ commands:
   - "SetConditionToShowObject(Q, mode == 2)"
   - "ZoomIn(-6, -4, 10, 11)"
 
-caption: 'Geometric test of quantifier order on the relation x + y = 5 in R^2'
+# --- LAB-ENHANCED-START ---
+bounds: [-3, 12, -5, 11]
+summary: 'Geometric comparison of forall x exists y vs exists y forall x along the line x + y = 5'
+watch: ["mode", "x0", "y0"]
+controls:
+  - name: mode
+    type: segmented
+    label: 'Quantifier Order'
+    default: 1
+    options:
+      - { value: 1, label: '$\forall x\,\exists y$' }
+      - { value: 2, label: '$\exists y\,\forall x$' }
+  - name: x0
+    type: slider
+    label: 'Chosen $x_0$'
+    min: -1
+    max: 10
+    step: 1
+    default: 2
+    visibleWhen: "mode == 1"
+  - name: y0
+    type: slider
+    label: 'Fixed $y_0$'
+    min: -2
+    max: 10
+    step: 1
+    default: 4
+    visibleWhen: "mode == 2"
+readouts:
+  - label: 'Logical truth'
+    vars: ["mode"]
+    cases:
+      - { value: 1, text: '$\forall x\,\exists y\;(x+y=5)$ — True' }
+      - { value: 2, text: '$\exists y\,\forall x\;(x+y=5)$ — False' }
+  - label: 'Witness on $x+y=5$'
+    vars: ["x0"]
+    visibleWhen: "mode == 1"
+    formula: 'x_0 = {x0:d} \implies y = 5 - x_0 = {5-x0:d}'
+    accent: '#059669'
+  - label: 'Unique hit on $x+y=5$'
+    vars: ["y0"]
+    visibleWhen: "mode == 2"
+    formula: 'y_0 = {y0:d} \implies x = 5 - y_0 = {5-y0:d}'
+    accent: '#d97706'
+presets:
+  - id: ax-1
+    label: '$x_0 = 2$'
+    set: { mode: 1, x0: 2 }
+    note: 'At $x_0 = 2$, choosing $y = 3$ satisfies $x_0 + y = 5$.'
+  - id: ax-2
+    label: '$x_0 = 7$'
+    set: { mode: 1, x0: 7 }
+    note: 'Shifting $x_0$ to $7$ moves the witness smoothly to $y = -2$.'
+  - id: ex-1
+    label: '$y_0 = 4$'
+    set: { mode: 2, y0: 4 }
+    note: 'Horizontal line $y = 4$ intersects $x + y = 5$ at $x = 1$ alone.'
+  - id: ex-2
+    label: '$y_0 = 9$'
+    set: { mode: 2, y0: 9 }
+    note: 'No single fixed $y_0$ works across all $x \in \mathbb{R}$.'
+# --- LAB-ENHANCED-END ---
+caption: 'Geometric test of quantifier order on the relation $x + y = 5$ in $\mathbb{R}^2$'
 explain:
-  - 'Mode 1 checks forall x exists y: every vertical line x = x0 hits x + y = 5 at P = (x0, 5 - x0).'
-  - 'Mode 2 checks exists y forall x: every horizontal line y = y0 hits x + y = 5 at only one point Q = (5 - y0, y0).'
+  - text: 'Tests $\forall x\,\exists y$: every vertical line $x = x_0$ hits $x + y = 5$ at point $P = (x_0,\, 5 - x_0)$.'
+    color: '#0d9488'
+    style: line
+    tag: 'Mode 1'
+    when: 'mode == 1'
+    set: { mode: 1, x0: 2 }
+  - text: 'Tests $\exists y\,\forall x$: every horizontal line $y = y_0$ hits $x + y = 5$ at only one point $Q = (5 - y_0,\, y_0)$, failing the universal claim.'
+    color: '#dc2626'
+    style: line
+    tag: 'Mode 2'
+    when: 'mode == 2'
+    set: { mode: 2, y0: 4 }
 ```
 :::
 ::::

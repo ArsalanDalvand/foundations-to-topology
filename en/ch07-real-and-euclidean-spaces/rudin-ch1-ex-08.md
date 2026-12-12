@@ -60,6 +60,10 @@ By Rudin Proposition 1.18(d) ([[ordered-field-and-order-props]]), every nonzero 
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+In any ordered field, every nonzero square is positive, forcing $1 = 1^2 > 0$ and $-1 < 0$—which collides head-on with $-1 = i^2 > 0$ in $\mathbb{C}$.
+:::
+
 :::::proof[Proof by Contradiction via Positivity of Squares]
 
 ::::step[Step 1: Suppose C Admits an Ordered-Field Relation]{uses="H1" cites="ordered-field-and-order-props,strategy-reexpressing-negations-and-contradiction"}
@@ -97,6 +101,12 @@ Steps 2 and 3 give both $-1 < 0$ and $-1 > 0$, which contradicts the trichotomy 
 ::::
 
 :::::
+
+:::example[Concrete Numerical Trace: Testing i and 1 + i]
+Suppose $<$ were an ordered-field relation on $\mathbb{C}$. Plugging in $z = i$ and $z = 1 + i$ shows how every sign assignment collapses:
+1. **Testing $z = i$:** By trichotomy, either $i > 0$ or $i < 0$. If $i > 0$, then $-1 = i \cdot i > 0$; adding $1$ gives $0 > 1$. If $i < 0$, then $-i > 0$, so $-1 = (-i)^2 > 0$ again forces $0 > 1$. Both branches contradict $1 = 1^2 > 0$.
+2. **Testing $z = 1 + i$:** Since $1 + i \neq 0$, an ordered field must satisfy $(1 + i)^2 = 2i > 0$, hence $i > 0$. That immediately forces $-1 = i^2 > 0$ and $1 < 0$, contradicting $1 > 0$.
+:::
 
 ::::::
 

@@ -9,7 +9,7 @@ lang: "fa"
 translation_role: "translation"
 translation_status: "synced"
 source_lang: "en"
-source_hash: "sha256:62044099739f"
+source_hash: "sha256:f1701818221c"
 translators:
   - "process:ai-translator/2.0"
 title_fa: تمرین ۱.۲۰ رودین — حذف شرط (III) از بریدگی ددکیند و شکست اصل (A5)
@@ -66,7 +66,7 @@ $\mathbb{R}^\#$ را مجموعهٔ همهٔ زیرمجموعه‌های $\alpha
 :::hint[راهنمایی ۳: اسکلت برهان]{#tier-3 tier=3 foldable}
 1. بررسی کنید که $\mathbb{R}^\#$ با رابطهٔ $\alpha < \beta \iff \alpha \subsetneq \beta$ یک مجموعهٔ مرتب است و $\gamma = \bigcup_{\alpha \in A} \alpha$ در (I)، (II) و $\gamma = \sup A$ صدق می‌کند.
 2. اصول (A1) تا (A3) را برای $\alpha + \beta = \{r + s : r \in \alpha, s \in \beta\}$ تحقیق کنید و ثابت کنید $\alpha + 0^\# = \alpha$ برای هر $\alpha \in \mathbb{R}^\#$ با $0^\# = \{r \in \mathbb{Q} : r \le 0\}$ برقرار است.
-3. بریدگی $\alpha = \{r \in \mathbb{Q} : r < 0\} \in \mathbb{R}^\#$ را بگیرید و به برهان خلف ثابت کنید هیچ $\beta \in \mathbb{R}^\#$ در $\alpha + \beta = 0^\#$ صدق نمی‌کند (هر چنین $\beta$ایی ایجاب می‌کند $q \le 0$ برای همهٔ $q \in \beta$ باشد و بنابراین $0 \notin \alpha + \beta$).
+3. بریدگی $\alpha = \{r \in \mathbb{Q} : r < 0\} \in \mathbb{R}^\#$ را بگیرید و به برهان خلف ثابت کنید هیچ $\beta \in \mathbb{R}^\#$ در $\alpha + \beta = 0^\#$ صدق نمی‌کند (هر چنین $\beta$ایی نتیجه می‌دهد $q \le 0$ برای همهٔ $q \in \beta$ باشد و بنابراین $0 \notin \alpha + \beta$).
 :::
 
 ::::::solution[راه‌حل کامل و استوار]{#solution foldable}
@@ -78,17 +78,23 @@ $\mathbb{R}^\#$ را مجموعهٔ همهٔ زیرمجموعه‌های $\alpha
 
 همچون [[dedekind-cuts-construction-of-r|پیوست رودین]]، تعریف کنید $\alpha < \beta$ به معنای $\alpha \subsetneq \beta$ (زیرمجموعهٔ اکید) و $\alpha + \beta = \{r + s : r \in \alpha, s \in \beta\}$.
 
+:::tip[جرقهٔ کلیدی]
+ساخت سوپریمم با اجتماع و اصول (A1) تا (A3) هرگز از خاصیت (III) استفاده نمی‌کنند، و مجموعهٔ $0^\# = \{r \in \mathbb{Q} : r \le 0\}$ نقش صفر جدید را می‌گیرد که بریدگی‌های بدون ماکزیمم مانند $\{r < 0\}$ با جمع به آن نمی‌رسند.
+:::
+
 :::::proof[بررسی ترتیب، خاصیت سوپریمم، اصول (A1)–(A4) و شکست (A5)]{#proof-cuts-no-iii}
 
 ::::step[گام ۱: اصول ترتیب و خاصیت کوچک‌ترین کران بالا]{#step-1 cites="ordered-set-and-least-upper-bound-property,dedekind-cuts-construction-of-r"}
-* **ترتیب:** تعدی برقرار است زیرا زیرمجموعهٔ اکیدِ یک زیرمجموعهٔ اکید، زیرمجموعه‌ای اکید است. حداکثر یکی از سه رابطهٔ $\alpha < \beta$، $\alpha = \beta$ و $\beta < \alpha$ می‌تواند برقرار باشد. اگر $\alpha \not\subsetneq \beta$ و $\alpha \ne \beta$ باشد، آنگاه $\alpha \not\subseteq \beta$ است، پس عضوی چون $p \in \alpha$ با $p \notin \beta$ وجود دارد. برای هر $q \in \beta$ نمی‌توانیم $p \le q$ داشته باشیم (اگر $p = q$ باشد آنگاه $p \in \beta$ و اگر $p < q$ باشد آنگاه بنا بر (II) برای $\beta$ داریم $p \in \beta$)، پس $q < p$ است؛ بنا بر (II) برای $\alpha$، داریم $q \in \alpha$. پس $\beta \subseteq \alpha$ و $\beta \ne \alpha$ است، یعنی $\beta < \alpha$.
-* **خاصیت کوچک‌ترین کران بالا:** فرض کنید $A \subseteq \mathbb{R}^\#$ ناتهی و از بالا کران‌دار به وسیلهٔ $\beta \in \mathbb{R}^\#$ باشد. قرار دهید $\gamma = \bigcup_{\alpha \in A} \alpha$. چون $A \ne \emptyset$ است، عضوی چون $\alpha_0 \in A$ برگزینید؛ آنگاه $\emptyset \ne \alpha_0 \subseteq \gamma \subseteq \beta \subsetneq \mathbb{Q}$، پس $\gamma$ در (I) صدق می‌کند. اگر $p \in \gamma$ و $q \in \mathbb{Q}$ با $q < p$ باشد، آنگاه $p \in \alpha_1$ برای برخی $\alpha_1 \in A$، پس بنا بر (II) برای $\alpha_1$ داریم $q \in \alpha_1 \subseteq \gamma$. بنابراین $\gamma \in \mathbb{R}^\#$.
+* **ترتیب:** تعدی برقرار است زیرا زیرمجموعهٔ اکیدِ یک زیرمجموعهٔ اکید، زیرمجموعه‌ای اکید است. حداکثر یکی از سه رابطهٔ $\alpha < \beta$، $\alpha = \beta$ و $\beta < \alpha$ می‌تواند برقرار باشد.
+  اگر $\alpha \not\subsetneq \beta$ و $\alpha \ne \beta$ باشد، آنگاه $\alpha \not\subseteq \beta$ است و عضوی چون $p \in \alpha$ با $p \notin \beta$ وجود دارد. برای هر $q \in \beta$ نمی‌توانیم $p \le q$ داشته باشیم (وگرنه بنا بر (II) برای $\beta$ می‌داشتیم $p \in \beta$)، پس $q < p$ و بنا بر (II) برای $\alpha$ داریم $q \in \alpha$. پس $\beta \subseteq \alpha$ و $\beta \ne \alpha$ است، یعنی $\beta < \alpha$.
+* **خاصیت کوچک‌ترین کران بالا:** فرض کنید $A \subseteq \mathbb{R}^\#$ ناتهی و از بالا کران‌دار با $\beta \in \mathbb{R}^\#$ باشد، و قرار دهید $\gamma = \bigcup_{\alpha \in A} \alpha$. با انتخاب $\alpha_0 \in A$ داریم $\emptyset \ne \alpha_0 \subseteq \gamma \subseteq \beta \subsetneq \mathbb{Q}$، پس $\gamma$ در (I) صدق می‌کند. اگر $p \in \gamma$ و $q < p$ باشد، آنگاه $p \in \alpha_1$ برای برخی $\alpha_1 \in A$، پس بنا بر (II) برای $\alpha_1$ داریم $q \in \alpha_1 \subseteq \gamma$ و در نتیجه $\gamma \in \mathbb{R}^\#$.
 
 اکنون برای هر $\alpha \in A$ داریم $\alpha \subseteq \gamma$، پس $\gamma$ کران بالای $A$ است. اگر $\delta \in \mathbb{R}^\#$ در $\delta < \gamma$ صدق کند، آنگاه عضوی چون $s \in \gamma \setminus \delta$ وجود دارد؛ با انتخاب $\alpha \in A$ به‌طوری که $s \in \alpha$، داریم $\alpha \not\subseteq \delta$ و پس $\delta < \alpha$، بنابراین $\delta$ کران بالای $A$ نیست. نتیجه می‌شود $\gamma = \sup A$.
 ::::
 
 ::::step[گام ۲: صدق جمع در اصول (A1) تا (A3)]{#step-2 cites="field-axioms-and-arithmetic-props,dedekind-cuts-construction-of-r"}
-* **(A1) بستار ($\alpha + \beta \in \mathbb{R}^\#$):** چون $\alpha, \beta \ne \emptyset$ هستند، انتخاب $r_0 \in \alpha$ و $s_0 \in \beta$ می‌دهد $r_0 + s_0 \in \alpha + \beta \ne \emptyset$. اعضای $r' \in \mathbb{Q} \setminus \alpha$ و $s' \in \mathbb{Q} \setminus \beta$ را برگزینید. برای هر $r \in \alpha$ و $s \in \beta$، خاصیت (II) می‌دهد $r < r'$ و $s < s'$، پس $r + s < r' + s'$؛ بنابراین $r' + s' \notin \alpha + \beta$ و در نتیجه $\alpha + \beta \ne \mathbb{Q}$ و (I) برقرار است. برای (II)، اگر $p = r + s \in \alpha + \beta$ ($r \in \alpha, s \in \beta$) و $q < p$ باشد، آنگاه $q - s < r$، پس بنا بر (II) برای $\alpha$ داریم $q - s \in \alpha$ و بنابراین $q = (q - s) + s \in \alpha + \beta$.
+* **(A1) بستار ($\alpha + \beta \in \mathbb{R}^\#$):** انتخاب $r_0 \in \alpha$ و $s_0 \in \beta$ می‌دهد $r_0 + s_0 \in \alpha + \beta \ne \emptyset$. اعضای $r' \in \mathbb{Q} \setminus \alpha$ و $s' \in \mathbb{Q} \setminus \beta$ را برگزینید. برای هر $r \in \alpha$ و $s \in \beta$، خاصیت (II) می‌دهد $r < r'$ و $s < s'$، پس $r + s < r' + s'$ و در نتیجه $r' + s' \notin \alpha + \beta$ و (I) برقرار است.
+  برای (II)، اگر $p = r + s \in \alpha + \beta$ ($r \in \alpha, s \in \beta$) و $q < p$ باشد، آنگاه $q - s < r$، پس بنا بر (II) برای $\alpha$ داریم $q - s \in \alpha$ و بنابراین $q = (q - s) + s \in \alpha + \beta$.
 * **(A2) جابه‌جایی:** چون در $\mathbb{Q}$ داریم $r + s = s + r$، مجموعهٔ $\{r + s : r \in \alpha, s \in \beta\}$ با $\{s + r : s \in \beta, r \in \alpha\}$ برابر است، پس $\alpha + \beta = \beta + \alpha$.
 * **(A3) شرکت‌پذیری:** چون در $\mathbb{Q}$ داریم $(r + s) + t = r + (s + t)$، داریم $(\alpha + \beta) + \gamma = \{r + s + t : r \in \alpha, s \in \beta, t \in \gamma\} = \alpha + (\beta + \gamma)$.
 ::::
@@ -140,5 +146,7 @@ $$
 :::remark[نگرش کلان و پیوندها]
 حذف خاصیت (III) هر عدد گویا را به دو عضو متمایز در $\mathbb{R}^\#$ دوپاره می‌کند: بریدگی باز $r^* = \{q \in \mathbb{Q} : q < r\}$ و بریدگی بسته $r^\# = \{q \in \mathbb{Q} : q \le r\}$ که $r^* < r^\#$ است و هیچ عضوی اکیداً میان آن دو قرار ندارد.
 
-تحت عمل جمع، $\mathbb{R}^\#$ به یک تکوارهٔ جابه‌جایی تبدیل می‌شود که در آن بریدگی‌های بستهٔ گویای $r^\#$ نقش یکه‌ها را دارند، در حالی که برای هر بریدگی $\alpha$ بدون ماکزیمم، شرط $\alpha + \beta \subseteq 0^\#$ ایجاب می‌کند سوپریمم $\alpha + \beta$ یعنی $0$ هرگز درون $\alpha + \beta$ حاصل نشود. خاصیت (III) در تعریف ددکیند دقیقاً همان چیزی است که هر جفت گویای $\{r^*, r^\#\}$ را به یک بریدگی یگانه فرو می‌کاهد و ساختار گروه جمعی (A5) را بازمی‌گرداند.
+تحت عمل جمع، $\mathbb{R}^\#$ به یک تکوارهٔ جابه‌جایی تبدیل می‌شود که در آن بریدگی‌های بستهٔ گویای $r^\#$ نقش یکه‌ها را دارند. در مقابل، برای هر بریدگی $\alpha$ بدون ماکزیمم، شرط $\alpha + \beta \subseteq 0^\#$ نتیجه می‌دهد سوپریمم $\alpha + \beta$ یعنی $0$ هرگز درون $\alpha + \beta$ حاصل نشود.
+
+خاصیت (III) در تعریف ددکیند دقیقاً همان چیزی است که هر جفت گویای $\{r^*, r^\#\}$ را به یک بریدگی یگانه فرو می‌کاهد و ساختار گروه جمعی (A5) را بازمی‌گرداند.
 :::

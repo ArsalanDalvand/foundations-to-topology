@@ -65,6 +65,10 @@ Combine the countability of $\mathcal{A}$ from [[rudin-ch2-ex-02]] (together wit
 
 :::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Real algebraic numbers form a countable subset of $\mathbb{R}$, whereas $\mathbb{R}$ itself is uncountable. Because a countable set cannot exhaust an uncountable one, non-algebraic real numbers must exist.
+:::
+
 ::::proof[Cardinality Comparison Between Real Algebraic Numbers and R]
 
 :::step[Step 1: Countability of Real Algebraic Numbers]{cites="rudin-ch2-ex-02,countable-sets-and-infinite-subsets"}
@@ -89,7 +93,7 @@ By Step 1, $\mathbb{R}$ would then be countable, contradicting Step 2. Therefore
 
 :::pitfall[Common Pitfalls & Edge Cases]
 1. **Concluding only that non-algebraic *complex* numbers exist:** The problem asks specifically for *real* numbers that are not algebraic. Because $\mathcal{A}_{\mathbb{R}} = \mathcal{A} \cap \mathbb{R}$ is the intersection with $\mathbb{R}$, comparing $\mathcal{A}_{\mathbb{R}}$ against $\mathbb{R}$ ensures the non-algebraic witness lies in $\mathbb{R}$ rather than merely in $\mathbb{C} \setminus \mathbb{R}$.
-2. **Claiming this proof exhibits an explicit transcendental number:** This cardinality argument proves existence non-constructively without naming any specific transcendental number (such as $e$ or $\pi$, whose transcendence requires deep analytic proofs due to Hermite and Lindemann).
+2. **Claiming this proof exhibits an explicit transcendental number:** This cardinality argument proves existence non-constructively. It does not name any specific transcendental number (such as $e$ or $\pi$, whose transcendence requires deep analytic proofs due to Hermite and Lindemann).
 3. **Confusing "uncountable" with "nonempty complement" in general:** If $A \subseteq B$ and $A$ is countable while $B$ is uncountable, then not only is $B \setminus A$ nonempty, $B \setminus A$ is actually uncountable (otherwise $B = A \cup (B \setminus A)$ would be at most countable).
 :::
 

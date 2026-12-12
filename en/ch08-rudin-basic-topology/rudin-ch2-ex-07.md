@@ -70,6 +70,10 @@ Why does Part (a) give equality while Part (b) only gives inclusion? Because a *
 
 :::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Closure commutes with finite unions because a finite union of closed sets $\bigcup_{i=1}^n \overline{A_i}$ remains closed. For countable unions, $\bigcup_{i=1}^\infty \overline{A_i}$ can fail to be closed, leaving extra limit points in $\overline{B}$.
+:::
+
 ::::proof[Closure Laws for Finite vs. Infinite Unions and Proper-Inclusion Examples]
 
 :::step[Step 1: Monotonicity of Closure]{uses="H1" cites="closure-of-a-set-and-supremum-membership"}
@@ -130,10 +134,12 @@ Either example proves ($G3$). $\blacksquare$
 
 :::pitfall[Common Pitfalls & Edge Cases]
 1. **Applying Theorem 2.24(d) to infinite unions:** Rudin Theorem 2.24(d) guarantees closedness only for *finite* unions of closed sets. In Part (b), $\bigcup_{i=1}^\infty \overline{A_i}$ need not be closed, which is the exact obstruction blocking $\overline{B} \subseteq \bigcup_{i=1}^\infty \overline{A_i}$.
-2. **Confusing Rudin's $\supset$ with strict superset $\supsetneq$:** In Baby Rudin, $P \supset Q$ denotes non-strict inclusion ($P \supseteq Q$, allowing $P = Q$), which is why Part (b) asks both to prove $\overline{B} \supseteq \bigcup_{i=1}^\infty \overline{A_i}$ and to give an example where the inclusion is *proper* ($\supsetneq$).
+2. **Confusing Rudin's $\supset$ with strict superset $\supsetneq$:** In Baby Rudin, $P \supset Q$ denotes non-strict inclusion ($P \supseteq Q$, allowing $P = Q$). That is why Part (b) asks both to prove $\overline{B} \supseteq \bigcup_{i=1}^\infty \overline{A_i}$ and to exhibit a *proper* inclusion ($\supsetneq$).
 3. **Choosing $A_i$ that already yield equality in Part (b):** For example, if $A_i = [0, 1 - 1/i]$, then $\bigcup_{i=1}^\infty \overline{A_i} = [0, 1) \subsetneq [0, 1] = \overline{B}$ works, whereas if $A_i = [i, i + 1]$, then $\bigcup_{i=1}^\infty \overline{A_i} = [1, \infty) = \overline{B}$ fails to demonstrate proper inclusion because the family is locally finite.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-This exercise reveals the topological asymmetry between **interior** and **closure** (via De Morgan duality, [[open-closed-duality-and-arbitrary-unions]]): closure commutes with finite unions ($\overline{\bigcup_{i=1}^n A_i} = \bigcup_{i=1}^n \overline{A_i}$) but fails to commute with infinite unions, whereas interior commutes with finite intersections ($( \bigcap_{i=1}^n A_i )^\circ = \bigcap_{i=1}^n A_i^\circ$) but fails to commute with infinite intersections. In general topology, the property $\overline{A \cup B} = \overline{A} \cup \overline{B}$ (together with $\overline{\emptyset} = \emptyset$, $A \subseteq \overline{A}$, and $\overline{\overline{A}} = \overline{A}$) forms the **Kuratowski closure axioms**, which completely characterize a topology without even mentioning open sets!
+This exercise reveals the topological asymmetry between **interior** and **closure** via De Morgan duality ([[open-closed-duality-and-arbitrary-unions]]). Closure commutes with finite unions ($\overline{\bigcup_{i=1}^n A_i} = \bigcup_{i=1}^n \overline{A_i}$) but not infinite unions, whereas interior commutes with finite intersections ($(\bigcap_{i=1}^n A_i)^\circ = \bigcap_{i=1}^n A_i^\circ$) but not infinite intersections.
+
+In general topology, $\overline{A \cup B} = \overline{A} \cup \overline{B}$ (together with $\overline{\emptyset} = \emptyset$, $A \subseteq \overline{A}$, and $\overline{\overline{A}} = \overline{A}$) forms the **Kuratowski closure axioms**, which characterize a topology without mentioning open sets.
 :::

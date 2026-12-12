@@ -66,6 +66,10 @@ Start with the compact set $\{0\} \cup \{2^{-m} \mid m \in \mathbb{Z}^+\}$ (anal
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+A single convergent sequence only creates one limit point, so we attach a secondary convergent sequence around each term $2^{-m}$ of a primary sequence $2^{-m} \to 0$. Shrinking the secondary offsets to $2^{-m-n}$ keeps the clusters inside disjoint blocks $I_m$, preventing extra limit points while keeping $K$ closed and bounded.
+:::
+
 :::::proof[Construction and Complete Verification of K]{proves="G1"}
 
 ::::step[Step 1: Define K and Establish Its Block Geometry]{cites="archimedean-property-and-density-of-q,strategy-proving-existential-goals"}

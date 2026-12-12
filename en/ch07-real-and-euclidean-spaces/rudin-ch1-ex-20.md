@@ -73,17 +73,23 @@ Let $\mathbb{R}^\#$ be the set of all $\alpha \subseteq \mathbb{Q}$ satisfying:
 
 As in [[dedekind-cuts-construction-of-r|Rudin's Appendix]], define $\alpha < \beta$ to mean $\alpha \subsetneq \beta$ (proper subset), and $\alpha + \beta = \{r + s : r \in \alpha, s \in \beta\}$.
 
+:::tip[Key Insight]
+Supremum via unions and axioms (A1)–(A3) never invoke property (III), and $0^\# = \{r \in \mathbb{Q} : r \le 0\}$ acts as the new zero—which cuts without a maximum, such as $\{r < 0\}$, can never reach by addition.
+:::
+
 :::::proof[Verification of Order, LUB Property, (A1)–(A4), and Failure of (A5)]{#proof-cuts-no-iii}
 
 ::::step[Step 1: Order Axioms and Least-Upper-Bound Property]{#step-1 cites="ordered-set-and-least-upper-bound-property,dedekind-cuts-construction-of-r"}
-* **Order:** Transitivity holds because a proper subset of a proper subset is a proper subset. At most one of $\alpha < \beta$, $\alpha = \beta$, $\beta < \alpha$ can hold. If $\alpha \not\subsetneq \beta$ and $\alpha \ne \beta$, then $\alpha \not\subseteq \beta$, so there exists $p \in \alpha$ with $p \notin \beta$. For any $q \in \beta$, we cannot have $p \le q$ (if $p = q$ then $p \in \beta$, and if $p < q$ then $p \in \beta$ by (II) for $\beta$), hence $q < p$; by (II) for $\alpha$, $q \in \alpha$. Thus $\beta \subseteq \alpha$ and $\beta \ne \alpha$, so $\beta < \alpha$.
-* **Least-upper-bound property:** Let $A \subseteq \mathbb{R}^\#$ be nonempty and bounded above by $\beta \in \mathbb{R}^\#$. Set $\gamma = \bigcup_{\alpha \in A} \alpha$. Since $A \ne \emptyset$, pick $\alpha_0 \in A$; then $\emptyset \ne \alpha_0 \subseteq \gamma \subseteq \beta \subsetneq \mathbb{Q}$, so $\gamma$ satisfies (I). If $p \in \gamma$ and $q \in \mathbb{Q}$ satisfies $q < p$, then $p \in \alpha_1$ for some $\alpha_1 \in A$, so $q \in \alpha_1 \subseteq \gamma$ by (II) for $\alpha_1$. Hence $\gamma \in \mathbb{R}^\#$.
+* **Order:** Transitivity holds because a proper subset of a proper subset is a proper subset. At most one of $\alpha < \beta$, $\alpha = \beta$, $\beta < \alpha$ can hold.
+  If $\alpha \not\subsetneq \beta$ and $\alpha \ne \beta$, then $\alpha \not\subseteq \beta$, so some $p \in \alpha$ satisfies $p \notin \beta$. For any $q \in \beta$, we cannot have $p \le q$ (otherwise $p \in \beta$ by (II) for $\beta$), hence $q < p$ and so $q \in \alpha$ by (II) for $\alpha$. Thus $\beta \subseteq \alpha$ and $\beta \ne \alpha$, giving $\beta < \alpha$.
+* **Least-upper-bound property:** Let $A \subseteq \mathbb{R}^\#$ be nonempty and bounded above by $\beta \in \mathbb{R}^\#$, and set $\gamma = \bigcup_{\alpha \in A} \alpha$. Picking $\alpha_0 \in A$ gives $\emptyset \ne \alpha_0 \subseteq \gamma \subseteq \beta \subsetneq \mathbb{Q}$, so $\gamma$ satisfies (I). If $p \in \gamma$ and $q < p$, then $p \in \alpha_1$ for some $\alpha_1 \in A$, so $q \in \alpha_1 \subseteq \gamma$ by (II) for $\alpha_1$; hence $\gamma \in \mathbb{R}^\#$.
 
-Now $\alpha \subseteq \gamma$ for all $\alpha \in A$, so $\gamma$ is an upper bound of $A$. If $\delta \in \mathbb{R}^\#$ satisfies $\delta < \gamma$, then there exists $s \in \gamma \setminus \delta$; choosing $\alpha \in A$ with $s \in \alpha$, we have $\alpha \not\subseteq \delta$, hence $\delta < \alpha$, so $\delta$ is not an upper bound of $A$. Therefore $\gamma = \sup A$.
+Now $\alpha \subseteq \gamma$ for all $\alpha \in A$, so $\gamma$ is an upper bound of $A$. If $\delta \in \mathbb{R}^\#$ satisfies $\delta < \gamma$, then there exists $s \in \gamma \setminus \delta$; choosing $\alpha \in A$ with $s \in \alpha$ gives $\alpha \not\subseteq \delta$, hence $\delta < \alpha$, so $\delta$ is not an upper bound of $A$. Therefore $\gamma = \sup A$.
 ::::
 
 ::::step[Step 2: Addition Satisfies (A1)–(A3)]{#step-2 cites="field-axioms-and-arithmetic-props,dedekind-cuts-construction-of-r"}
-* **(A1) Closure ($\alpha + \beta \in \mathbb{R}^\#$):** Since $\alpha, \beta \ne \emptyset$, picking $r_0 \in \alpha, s_0 \in \beta$ gives $r_0 + s_0 \in \alpha + \beta \ne \emptyset$. Pick $r' \in \mathbb{Q} \setminus \alpha$ and $s' \in \mathbb{Q} \setminus \beta$. For every $r \in \alpha$ and $s \in \beta$, property (II) gives $r < r'$ and $s < s'$, so $r + s < r' + s'$; thus $r' + s' \notin \alpha + \beta$, proving $\alpha + \beta \ne \mathbb{Q}$ and (I). For (II), if $p = r + s \in \alpha + \beta$ ($r \in \alpha, s \in \beta$) and $q < p$, then $q - s < r$, so $q - s \in \alpha$ by (II) for $\alpha$, and hence $q = (q - s) + s \in \alpha + \beta$.
+* **(A1) Closure ($\alpha + \beta \in \mathbb{R}^\#$):** Picking $r_0 \in \alpha, s_0 \in \beta$ gives $r_0 + s_0 \in \alpha + \beta \ne \emptyset$. Pick $r' \in \mathbb{Q} \setminus \alpha$ and $s' \in \mathbb{Q} \setminus \beta$. For every $r \in \alpha$ and $s \in \beta$, property (II) gives $r < r'$ and $s < s'$, so $r + s < r' + s'$; thus $r' + s' \notin \alpha + \beta$, proving (I).
+  For (II), if $p = r + s \in \alpha + \beta$ ($r \in \alpha, s \in \beta$) and $q < p$, then $q - s < r$, so $q - s \in \alpha$ by (II) for $\alpha$, giving $q = (q - s) + s \in \alpha + \beta$.
 * **(A2) Commutativity:** Because $r + s = s + r$ in $\mathbb{Q}$, $\{r + s : r \in \alpha, s \in \beta\} = \{s + r : s \in \beta, r \in \alpha\}$, so $\alpha + \beta = \beta + \alpha$.
 * **(A3) Associativity:** Because $(r + s) + t = r + (s + t)$ in $\mathbb{Q}$, $(\alpha + \beta) + \gamma = \{r + s + t : r \in \alpha, s \in \beta, t \in \gamma\} = \alpha + (\beta + \gamma)$.
 ::::
@@ -129,9 +135,11 @@ In particular, $0 \notin \alpha + \beta$. Since $0 \in 0^\#$, we have $\alpha + 
 
 :::pitfall[Common Pitfalls & Edge Cases]
 1. **Using the old $0^* = \{r \in \mathbb{Q} : r < 0\}$ as the zero-element:** In $\mathbb{R}^\#$, $0^*$ is *no longer* the additive identity! Indeed, $0^\# + 0^* = 0^* \ne 0^\#$ because every sum of $r \le 0$ and $s < 0$ is strictly negative, so $0 \notin 0^\# + 0^*$.
-2. **Assuming $\alpha$ is the *only* element without an inverse:** In fact, *every* element of $\mathbb{R}^\#$ that has no largest element (including all irrational cuts and all standard rational cuts $r^* = \{q \in \mathbb{Q} : q < r\}$) lacks an additive inverse in $\mathbb{R}^\#$! Only the sets $r^\# = \{q \in \mathbb{Q} : q \le r\}$ ($r \in \mathbb{Q}$) have inverses, namely $(-r)^\#$.
+2. **Assuming $\alpha$ is the *only* element without an inverse:** In fact, *every* element of $\mathbb{R}^\#$ without a largest element—including all irrational cuts and all standard rational cuts $r^* = \{q \in \mathbb{Q} : q < r\}$—lacks an additive inverse in $\mathbb{R}^\#$! Only the sets $r^\# = \{q \in \mathbb{Q} : q \le r\}$ ($r \in \mathbb{Q}$) have inverses, namely $(-r)^\#$.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-Omitting property (III) doubles each rational number into two distinct elements of $\mathbb{R}^\#$: the open cut $r^* = \{q \in \mathbb{Q} : q < r\}$ and the closed cut $r^\# = \{q \in \mathbb{Q} : q \le r\}$, with $r^* < r^\#$ and no element strictly between them. Under addition, $\mathbb{R}^\#$ becomes a commutative monoid where the "closed rational cuts" $r^\#$ act as units, while any cut $\alpha$ without a maximum satisfies $\alpha + \beta \subseteq 0^\# \implies \sup(\alpha + \beta) = 0$ is never attained inside $\alpha + \beta$. Property (III) in Dedekind's definition is precisely what collapses each rational pair $\{r^*, r^\#\}$ to a single cut and restores the additive group structure (A5).
+Omitting property (III) doubles each rational number into two distinct elements of $\mathbb{R}^\#$: the open cut $r^* = \{q \in \mathbb{Q} : q < r\}$ and the closed cut $r^\# = \{q \in \mathbb{Q} : q \le r\}$, with $r^* < r^\#$ and no element strictly between them.
+
+Under addition, $\mathbb{R}^\#$ becomes a commutative monoid where the "closed rational cuts" $r^\#$ act as units, while any cut $\alpha$ without a maximum satisfies $\alpha + \beta \subseteq 0^\# \implies \sup(\alpha + \beta) = 0$ is never attained inside $\alpha + \beta$. Property (III) in Dedekind's definition collapses each pair $\{r^*, r^\#\}$ to a single cut and restores the additive group structure (A5).
 :::

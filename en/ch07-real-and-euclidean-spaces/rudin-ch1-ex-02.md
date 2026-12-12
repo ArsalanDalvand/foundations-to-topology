@@ -62,6 +62,10 @@ Notice the prime factorization $12 = 2^2 \cdot 3$. Checking divisibility by $2$ 
 
 :::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Because $12 = 2^2 \cdot 3$, divisibility by $2$ stalls after one cancellation, whereas tracking the prime $3$ (whose exponent in $12$ is odd) forces $3$ to divide both numerator and denominator.
+:::
+
 ::::proof[Divisibility-by-3 Proof by Contradiction]
 
 :::step[Step 1: Write p in Reduced Form With Respect to 3]{cites="strategy-reexpressing-negations-and-contradiction,proof-irrationality-of-sqrt2"}

@@ -1,5 +1,6 @@
 _build/
 _raw/
+.garden-cache/
 __pycache__/
 *.pyc
 .DS_Store

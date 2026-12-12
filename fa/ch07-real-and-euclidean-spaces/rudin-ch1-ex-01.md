@@ -9,7 +9,7 @@ lang: "fa"
 translation_role: "translation"
 translation_status: "synced"
 source_lang: "en"
-source_hash: "sha256:a22be35de981"
+source_hash: "sha256:771865df0dfc"
 translators:
   - "process:ai-translator/2.0"
 title_fa: 'تمرین ۱.۱ رودین — گنگ بودن حاصل‌جمع و حاصل‌ضرب عدد گویا و گنگ'
@@ -68,6 +68,10 @@ tags:
 
 :::::solution[راه‌حل کامل و استوار]{#solution foldable}
 
+:::tip[جرقهٔ کلیدی]
+متغیر $x$ را بر حسب $r$ و ترکیب گویای مفروض ($r + x$ یا $rx$) حل کنید. بستار زیرمیدان $\mathbb{Q}$ تحت تفریق و تقسیم بر عضو ناصفر بی‌درنگ $x \in \mathbb{Q}$ را نتیجه می‌دهد و با گنگ بودن $x$ تناقض می‌سازد.
+:::
+
 ::::proof[برهان خلف با بستار میدانی Q]
 
 :::step[گام ۱: اثبات گنگ بودن r + x]{uses="H1,H2" cites="field-axioms-and-arithmetic-props,strategy-reexpressing-negations-and-contradiction"}
@@ -79,7 +83,7 @@ $$
 $$
 x = s - r = \frac{c}{d} - \frac{a}{b} = \frac{cb - ad}{db}.
 $$
-از آنجا که $cb - ad \in \mathbb{Z}$ و $db \in \mathbb{Z}$ با $db \neq 0$ (بنا بر گزارهٔ ۱.۱۶(b))، نتیجه می‌شود $x \in \mathbb{Q}$. این با فرض ($H2$) مبنی بر گنگ بودن $x$ در تناقض است. بنابراین $r + x$ گنگ است.
+از آنجا که $cb - ad \in \mathbb{Z}$ و $db \in \mathbb{Z}$ با $db \neq 0$ (بنا بر گزارهٔ ۱.۱۶(ب))، نتیجه می‌شود $x \in \mathbb{Q}$. این با فرض ($H2$) مبنی بر گنگ بودن $x$ در تناقض است. بنابراین $r + x$ گنگ است.
 :::
 
 :::step[گام ۲: اثبات گنگ بودن rx]{uses="H1,H2" proves="G" cites="field-axioms-and-arithmetic-props"}
@@ -99,7 +103,7 @@ $$
 :::::
 
 :::pitfall[خطاهای رایج و حالت‌های مرزی]
-1. **از قلم انداختن $r \neq 0$ در حاصل‌ضرب:** فرض $r \neq 0$ برای گنگ بودن $rx$ ضروری است. هنگامی که $r = 0$ باشد، $rx = 0 \cdot x = 0 \in \mathbb{Q}$ (گزارهٔ ۱.۱۶(a) در [[field-axioms-and-arithmetic-props|اصول موضوع میدان]]) که گویا است؛ در آن حالت $a = 0$ است و $1/r$ وجود ندارد. در مقابل، $r + x$ حتی در حالت $r = 0$ نیز گنگ می‌ماند، زیرا $0 + x = x \notin \mathbb{Q}$.
+1. **از قلم انداختن $r \neq 0$ در حاصل‌ضرب:** فرض $r \neq 0$ برای گنگ بودن $rx$ ضروری است. هنگامی که $r = 0$ باشد، $rx = 0 \cdot x = 0 \in \mathbb{Q}$ (گزارهٔ ۱.۱۶(الف) در [[field-axioms-and-arithmetic-props|اصول موضوع میدان]]) که گویا است؛ در آن حالت $a = 0$ است و $1/r$ وجود ندارد. در مقابل، $r + x$ حتی در حالت $r = 0$ نیز گنگ می‌ماند، زیرا $0 + x = x \notin \mathbb{Q}$.
 2. **پنداشتن بستار $\mathbb{R} \setminus \mathbb{Q}$ تحت جمع یا ضرب:** برخلاف $\mathbb{Q}$، مجموعهٔ اعداد گنگ تحت عمل‌های حسابی بسته نیست. اگر $x = \sqrt{2}$ ([[theorem-irrationality-of-sqrt2|قضیهٔ گنگ بودن جذر دو]]) و $y = -\sqrt{2}$ را بگیریم، هر دو عدد گنگ هستند، اما $x + y = 0 \in \mathbb{Q}$ و $xy = -2 \in \mathbb{Q}$ گویا هستند.
 :::
 

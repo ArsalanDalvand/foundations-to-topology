@@ -65,6 +65,10 @@ Negation $t \mapsto -t$ reverses order in any ordered field (Rudin Proposition 1
 
 :::::solution[Complete Rigorous Solution]{#solution foldable}
 
+:::tip[Key Insight]
+Negation $t \mapsto -t$ reverses order on $\mathbb{R}$, turning lower bounds of $A$ into upper bounds of $-A$ and flipping $\sup(-A)$ directly into $\inf A = -\sup(-A)$.
+:::
+
 ::::proof[Verification of Both Infimum Conditions from Definition 1.8]
 
 :::step[Step 1: Establish Existence of sup(-A) in R]{uses="H1,H2" cites="real-field-existence-theorem,ordered-field-and-order-props"}
@@ -72,6 +76,7 @@ Because $A \subseteq \mathbb{R}$ is nonempty ($H1$), choose some $x_0 \in A$; th
 $$
 -x \le -m \qquad \text{for every } x \in A.
 $$
+
 Every element $y \in -A$ has the form $y = -x$ with $x \in A$, so $y \le -m$ for all $y \in -A$. Thus $-A$ is nonempty and bounded above in $\mathbb{R}$. By the least-upper-bound property of $\mathbb{R}$ ([[real-field-existence-theorem]]), $s = \sup(-A)$ exists in $\mathbb{R}$.
 :::
 

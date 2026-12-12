@@ -9,7 +9,7 @@ lang: "fa"
 translation_role: "translation"
 translation_status: "synced"
 source_lang: "en"
-source_hash: "sha256:079a87599348"
+source_hash: "sha256:2c5995937e5d"
 translators:
   - "process:ai-translator/2.0"
 title_fa: تمرین ۲.۲۲ رودین — جدایی‌پذیری فضای اقلیدسی R^k با استفاده از Q^k
@@ -58,11 +58,11 @@ tags:
 :::
 
 :::hint[راهنمایی ۱: صورت‌بندی و چیدمان]{#tier-1 tier=1 foldable}
-مجموعهٔ $\mathbb{Q}^k = \{\mathbf{q} = (q_1, \dots, q_k) \in \mathbb{R}^k : q_1, \dots, q_k \in \mathbb{Q}\}$ را تعریف کنید. باید دو خاصیت مستقل را برای $\mathbb{Q}^k$ بررسی کنید: (۱) شمارا بودن آن، و (۲) چگال بودن آن در $\mathbb{R}^k$ به معنای [[neighborhoods-limit-points-and-open-closed-sets|تعریف ۲.۱۸(j) رودین]].
+مجموعهٔ $\mathbb{Q}^k = \{\mathbf{q} = (q_1, \dots, q_k) \in \mathbb{R}^k : q_1, \dots, q_k \in \mathbb{Q}\}$ را تعریف کنید. باید دو خاصیت مستقل را برای $\mathbb{Q}^k$ بررسی کنید: (۱) شمارا بودن آن، و (۲) چگال بودن آن در $\mathbb{R}^k$ به معنای [[neighborhoods-limit-points-and-open-closed-sets|تعریف ۲.۱۸(د) رودین]].
 :::
 
 :::hint[راهنمایی ۲: ایدهٔ کلیدی و ابزارها]{#tier-2 tier=2 foldable}
-شمارا بودن $\mathbb{Q}^k$ مستقیماً از قضیهٔ ۲.۱۳ رودین و نتیجهٔ آن ([[countable-union-and-countability-of-q|شمارایی اجتماع شمارا و شمارایی $\mathbb{Q}$]]) به دست می‌آید. برای چگالی، به ازای $\mathbf{x} = (x_1, \dots, x_k) \in \mathbb{R}^k$ و $r > 0$، چگالی $\mathbb{Q}$ در $\mathbb{R}$ ([[archimedean-property-and-density-of-q|قضیهٔ ۱.۲۰(b) رودین]]) را مؤلفه‌به‌مؤلفه روی بازه‌هایی به پهنای $r/k$ (یا $r/\sqrt{k}$) به کار ببرید تا $|\mathbf{x} - \mathbf{q}| < r$ برقرار شود.
+شمارا بودن $\mathbb{Q}^k$ مستقیماً از قضیهٔ ۲.۱۳ رودین و نتیجهٔ آن ([[countable-union-and-countability-of-q|شمارایی اجتماع شمارا و شمارایی $\mathbb{Q}$]]) به دست می‌آید. برای چگالی، به ازای $\mathbf{x} = (x_1, \dots, x_k) \in \mathbb{R}^k$ و $r > 0$، چگالی $\mathbb{Q}$ در $\mathbb{R}$ ([[archimedean-property-and-density-of-q|قضیهٔ ۱.۲۰(ب) رودین]]) را مؤلفه‌به‌مؤلفه روی بازه‌هایی به پهنای $r/k$ (یا $r/\sqrt{k}$) به کار ببرید تا $|\mathbf{x} - \mathbf{q}| < r$ برقرار شود.
 :::
 
 :::hint[راهنمایی ۳: اسکلت برهان]{#tier-3 tier=3 foldable}
@@ -72,6 +72,10 @@ tags:
 :::
 
 ::::::solution[راه‌حل کامل و استوار]{#solution foldable}
+
+:::tip[جرقهٔ کلیدی]
+با کوچک کردن خطای مجاز هر مؤلفه به $r/k$ به‌جای $r$، مجموع مربع‌های $k$ خطا از $k \cdot (r/k)^2 = r^2/k \le r^2$ فراتر نمی‌رود. بدین ترتیب شبکهٔ شمارای $\mathbb{Q}^k$ هر نقطهٔ $\mathbb{R}^k$ را با دقت دلخواه در فاصلهٔ اقلیدسی تقریب می‌زند.
+:::
 
 :::::proof[شمارا بودن و چگال بودن $\mathbb{Q}^k$ در $\mathbb{R}^k$]{#proof-ex22}
 
@@ -89,9 +93,9 @@ $$
 ::::
 
 ::::step[گام ۲: $\mathbb{Q}^k$ در $\mathbb{R}^k$ چگال است]{#step-2 cites="archimedean-property-and-density-of-q,neighborhoods-limit-points-and-open-closed-sets,euclidean-space-inner-product-and-norm"}
-به یاد می‌آوریم که بنا بر [[neighborhoods-limit-points-and-open-closed-sets|تعریف ۲.۱۸(j) رودین]]، مجموعهٔ $\mathbb{Q}^k$ در $\mathbb{R}^k$ چگال است هرگاه هر نقطهٔ $\mathbf{x} \in \mathbb{R}^k$ یا نقطهٔ حدی $\mathbb{Q}^k$ باشد یا عضوی از $\mathbb{Q}^k$ (یا هر دو).
+به یاد می‌آوریم که بنا بر [[neighborhoods-limit-points-and-open-closed-sets|تعریف ۲.۱۸(د) رودین]]، $\mathbb{Q}^k$ در $\mathbb{R}^k$ چگال است اگر هر نقطهٔ $\mathbf{x} \in \mathbb{R}^k$ یا نقطهٔ حدی $\mathbb{Q}^k$ باشد یا عضوی از آن.
 
-فرض کنید $\mathbf{x} = (x_1, \dots, x_k) \in \mathbb{R}^k$ و $r > 0$ دلخواه باشد. از آنجا که $k \ge 1$ یک عدد صحیح مثبت است، داریم $r/k > 0$ و لذا برای هر $i \in \{1, \dots, k\}$ برقرار است $x_i < x_i + \frac{r}{k}$. بنا بر چگالی $\mathbb{Q}$ در $\mathbb{R}$ ([[archimedean-property-and-density-of-q|قضیهٔ ۱.۲۰(b) رودین]])، برای هر $i \in \{1, \dots, k\}$ عدد گویای $q_i \in \mathbb{Q}$ وجود دارد به‌طوری که
+فرض کنید $\mathbf{x} = (x_1, \dots, x_k) \in \mathbb{R}^k$ و $r > 0$ دلخواه باشد. از آنجا که $k \ge 1$ یک عدد صحیح مثبت است، داریم $r/k > 0$ و لذا برای هر $i \in \{1, \dots, k\}$ برقرار است $x_i < x_i + \frac{r}{k}$. بنا بر چگالی $\mathbb{Q}$ در $\mathbb{R}$ ([[archimedean-property-and-density-of-q|قضیهٔ ۱.۲۰(ب) رودین]])، برای هر $i \in \{1, \dots, k\}$ عدد گویای $q_i \in \mathbb{Q}$ وجود دارد به‌طوری که
 
 $$
 x_i < q_i < x_i + \frac{r}{k}.
@@ -112,7 +116,15 @@ $$
 d(\mathbf{x}, \mathbf{q}) = |\mathbf{x} - \mathbf{q}| < r.
 $$
 
-بدین ترتیب هر همسایگی $N_r(\mathbf{x})$ شامل نقطه‌ای چون $\mathbf{q} \in \mathbb{Q}^k$ با $\mathbf{q} \neq \mathbf{x}$ است. بنابراین هر نقطهٔ $\mathbf{x} \in \mathbb{R}^k$ نقطهٔ حدی $\mathbb{Q}^k$ است، و به‌ویژه $\mathbb{Q}^k$ در $\mathbb{R}^k$ چگال است.
+بدین ترتیب هر همسایگی $N_r(\mathbf{x})$ شامل نقطه‌ای چون $\mathbf{q} \in \mathbb{Q}^k$ با $\mathbf{q} \neq \mathbf{x}$ است. بنابراین هر نقطهٔ $\mathbf{x} \in \mathbb{R}^k$ نقطهٔ حدی $\mathbb{Q}^k$ است و در نتیجه $\mathbb{Q}^k$ در $\mathbb{R}^k$ چگال است.
+
+:::example[وارسی عددی ملموس ($k = 2$، $r = 0.01$)]
+نقطهٔ $\mathbf{x} = (\pi/10,\, e) = (0.314\dots,\, 2.718\dots) \in \mathbb{R}^2$ و شعاع $r = 0.01$ را در نظر بگیرید. گرد کردن تا دو رقم اعشار نقطهٔ $\mathbf{q} = (0.31,\, 2.72) \in \mathbb{Q}^2$ را می‌دهد که فاصله‌اش تا $\mathbf{x}$ برابر است با:
+$$
+|\mathbf{x} - \mathbf{q}| \approx \sqrt{(0.00416)^2 + (-0.00172)^2} \approx 0.00450 < 0.01 = r.
+$$
+همچنین، برای مطابقت با بازهٔ یک‌طرفهٔ $(x_i, x_i + r/2)$ در گام ۲ (با $r/2 = 0.005$) می‌توان $\mathbf{q}' = (0.315,\, 2.72) \in \mathbb{Q}^2$ را برگزید؛ آنگاه $x_1 < 0.315 < x_1 + 0.005$ و $x_2 < 2.72 < x_2 + 0.005$ است و $|\mathbf{x} - \mathbf{q}'| < 0.005\sqrt{2} < 0.01 = r$ برقرار می‌شود.
+:::
 ::::
 
 ::::step[گام ۳: نتیجه‌گیری]{#step-3 uses="step-1,step-2"}
@@ -125,10 +137,12 @@ $$
 
 :::pitfall[خطاهای رایج و حالت‌های مرزی]
 1. **فراموش کردن ضریب بعد $k$ (یا $\sqrt{k}$) در کران مؤلفه‌ها:** انتخاب $|x_i - q_i| < r$ در هر مؤلفه تنها $|\mathbf{x} - \mathbf{q}| < \sqrt{k}\,r$ را تضمین می‌کند که برای $k \ge 2$ از $r$ بزرگ‌تر است. مقیاس کردن خطای هر مؤلفه به $r/k$ (یا $r/\sqrt{k}$) برقراری $|\mathbf{x} - \mathbf{q}| < r$ را قطعی می‌سازد.
-2. **بررسی صرف $q \in N_r(x)$ بدون توجه به تمایز نقطهٔ حدی و عضویت:** انتخاب بازهٔ باز یک‌طرفهٔ $(x_i, x_i + r/k)$ تضمین می‌کند $q_i \neq x_i$ و در نتیجه $\mathbf{q} \neq \mathbf{x}$، پس هر $\mathbf{x} \in \mathbb{R}^k$ به‌طور اکید نقطهٔ حدی $\mathbb{Q}^k$ است (نه صرفاً عضوی از $\mathbb{Q}^k$).
-3. **اشتباه گرفتن چگالی با پر بودن یا ناشمارا بودن:** مجموعهٔ $\mathbb{Q}^k$ شمارا است اما در فضای ناشمارای $\mathbb{R}^k$ چگال است؛ جدایی‌پذیری دقیقاً همین قابلیت تقریب یک فضای پیوستهٔ بزرگ با یک اسکلت شمارا را صورت‌بندی می‌کند.
+
+2. **بررسی صرف $q \in N_r(x)$ بدون توجه به تمایز نقطهٔ حدی و عضویت:** انتخاب بازهٔ باز یک‌طرفهٔ $(x_i, x_i + r/k)$ تضمین می‌کند $q_i \neq x_i$ و در نتیجه $\mathbf{q} \neq \mathbf{x}$. بنابراین هر $\mathbf{x} \in \mathbb{R}^k$ به‌طور اکید نقطهٔ حدی $\mathbb{Q}^k$ است.
+
+3. **اشتباه گرفتن چگالی با پر بودن یا ناشمارا بودن:** مجموعهٔ $\mathbb{Q}^k$ شمارا است اما در فضای ناشمارای $\mathbb{R}^k$ چگال است. جدایی‌پذیری دقیقاً همین قابلیت تقریب یک فضای پیوستهٔ بزرگ با یک اسکلت شمارا را صورت‌بندی می‌کند.
 :::
 
 :::remark[نگرش کلان و پیوندها]
-جدایی‌پذیری $\mathbb{R}^k$ موتور اصلی داشتن پایهٔ شمارا در فضاهای اقلیدسی است: ترکیب این تمرین با [[rudin-ch2-ex-23|تمرین ۲.۲۳ رودین]] بی‌درنگ پایهٔ شمارای گوی‌های با شعاع گویا و مرکز در $\mathbb{Q}^k$ را فراهم می‌کند، که خود زیربنای قضیهٔ لیندلوف، تمرین‌های ۲.۲۷ تا ۲.۲۹ رودین و استدلال‌های تقریب‌پذیری شمارا در سرتاسر آنالیز ریاضی است.
+جدایی‌پذیری $\mathbb{R}^k$ موتور اصلی داشتن پایهٔ شمارا در فضاهای اقلیدسی است. ترکیب این تمرین با [[rudin-ch2-ex-23|تمرین ۲.۲۳ رودین]] بی‌درنگ پایهٔ شمارای گوی‌های با شعاع گویا و مرکز در $\mathbb{Q}^k$ را فراهم می‌کند. این پایه خود زیربنای قضیهٔ لیندلوف، تمرین‌های ۲.۲۷ تا ۲.۲۹ رودین و استدلال‌های تقریب‌پذیری شمارا در سرتاسر آنالیز ریاضی است.
 :::

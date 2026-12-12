@@ -62,10 +62,14 @@ Because $a \ge 0$ and $b \ge 0$, we have $2ab \ge 0$, so $(2ab)^2 = v^2$ yields 
 1. Verify $|w| \pm u \ge 0$, so $a, b \ge 0$ are well-defined real numbers via [[theorem-existence-of-nth-roots]].
 2. Show $a^2 - b^2 = u$ and $4a^2b^2 = |w|^2 - u^2 = v^2$, whence $2ab = |v|$.
 3. Deduce $z^2 = w$ for $v \ge 0$ and $(\overline{z})^2 = w$ for $v \le 0$.
-4. Letting $\zeta$ denote this root ($\zeta = z$ if $v \ge 0$, $\zeta = \overline{z}$ if $v < 0$), show that $\pm \zeta$ are *distinct* roots whenever $w \neq 0$, factor $\xi^2 - \zeta^2 = (\xi - \zeta)(\xi + \zeta) = 0$ to prove no third root exists, and identify $w = 0$ as the unique exception with only one root ($\xi = 0$).
+4. Put $\zeta = z$ if $v \ge 0$ and $\zeta = \overline{z}$ if $v < 0$. Show $\pm \zeta$ are distinct when $w \neq 0$, factor $\xi^2 - \zeta^2 = (\xi - \zeta)(\xi + \zeta) = 0$ to rule out a third root, and identify $w = 0$ as the sole exception ($\xi = 0$).
 :::
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
+
+:::tip[Key Insight]
+Because $a, b \ge 0$ force $2ab = |v|$, picking $z$ for $v \ge 0$ or $\overline{z}$ for $v \le 0$ automatically adjusts the sign of the imaginary part; factoring $\xi^2 - \zeta^2 = (\xi - \zeta)(\xi + \zeta) = 0$ then proves no third root can exist.
+:::
 
 :::::proof[Verification of Square-Root Formula and Classification of All Roots]
 

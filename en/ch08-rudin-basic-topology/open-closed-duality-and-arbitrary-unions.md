@@ -23,10 +23,14 @@ dok: 3
 verification_tier: L0_schema
 sources:
   - rudin-pma-3e#Sec2.22-2.25:p33-35
+  - cummings-real-analysis#Sec5.1-5.2:p139-144
+  - su-real-analysis-lectures#Lec10
+  - silvia-companion-1999#Sec3.3.1:p87-93
+  - bergman-m104-qa#bqa-35,36:p34
 authors:
   - human:arsalan-dalvand
 created: '2026-12-03T23:03:30Z'
-updated: '2026-12-03T23:03:30Z'
+updated: '2026-12-06T12:00:00Z'
 rel_requires:
   - neighborhoods-open-and-infinite-limit-points
 tags:
@@ -39,12 +43,30 @@ tags:
 ---
 
 :::abstract[Core Message and Intuition]
-Open sets and closed sets are exact mirror images under set complementation. Together with De Morgan's Law for arbitrary indexed families, this duality yields the fundamental stability rules of topology: open sets survive arbitrary unions and finite intersections, while closed sets survive arbitrary intersections and finite unions.
+Open sets and closed sets are mirror images under set complementation. Paired with De Morgan's Law for arbitrary indexed families, this duality yields the core stability laws of topology: open sets survive arbitrary unions and finite intersections, while closed sets survive arbitrary intersections and finite unions.
 :::
 
 ---
 
-## 1. De Morgan's Law and Open-Closed Duality (Rudin 2.22–2.23)
+## 1. Motivation, Type-Checking, and Game Semantics
+
+Can you take a union of infinitely many open sets and keep it open? What about intersecting infinitely many open balls? Answering these questions forces us to keep three set-theoretic levels strictly separate.
+
+**In plain terms:** Complementing flips "every point has an inner ball" into "no outside point is approached arbitrarily closely," which turns unions into intersections. Because taking a single union needs only *one* witness ball, arbitrary unions stay open, whereas intersecting infinitely many shrinking balls can squeeze the radius down to zero.:sidenote[Cummings (2019, §5.1–5.2, pp. 139–144) calls complement duality and union/intersection closure the structural bridge from metric geometry to point-set topology.]
+
+### Type-Checking Card (Do Not Mix Levels!)
+
+| Object | Type | Where It Lives | Typical Operations |
+| :--- | :--- | :--- | :--- |
+| **Point** $x$ | Element | $x \in X$ | Checked for $x \in E$ or $N_r(x) \subseteq E$ |
+| **Set** $E$ | Subset of $X$ | $E \in \mathcal{P}(X)$ | Complement $E^c$, open/closed status |
+| **Family** $\mathcal{G} = \{G_\alpha\}$ | Collection of subsets | $\mathcal{G} \subseteq \mathcal{P}(X)$ | $\bigcup_\alpha G_\alpha$ and $\bigcap_\alpha G_\alpha$ return a **set** in $\mathcal{P}(X)$ |
+
+* **Game Semantics (Union vs. Intersection):** For $x \in \bigcup_\alpha G_\alpha$, the **Prover** ($\exists$) only needs *one* index $\alpha_0$ with $x \in G_{\alpha_0}$ and keeps its ball $N_{r_{\alpha_0}}(x)$. For $x \in \bigcap_{i=1}^n G_i$, the **Adversary** ($\forall$) checks *all* $n$ sets, so the Prover takes $r = \min(r_1, \dots, r_n) > 0$—a trick that collapses when $n \to \infty$!
+
+---
+
+## 2. De Morgan's Law and Open-Closed Duality (Rudin 2.22–2.23)
 
 :::theorem[De Morgan Law for Indexed Families]{#de-morgan}
 (Rudin Theorem 2.22, p. 33–34.) Let :hyp[$\{E_\alpha\}$ be a (finite or infinite) collection of sets $E_\alpha$ in a space $X$]{#H1}. Then :goal[the complement of the union equals the intersection of the complements]{#G1}:
@@ -54,26 +76,26 @@ $$
 :::
 
 :::proof[Proof of Rudin Theorem 2.22]{foldable}
-Let $A$ and $B$ be the left and right members of the identity. If $x \in A$, then $x \notin \bigcup_\alpha E_\alpha$, hence $x \notin E_\alpha$ for any $\alpha$, hence $x \in E_\alpha^c$ for every $\alpha$, so that $x \in \bigcap_\alpha E_\alpha^c$. Thus $A \subseteq B$.
-
-Conversely, if $x \in B$, then $x \in E_\alpha^c$ for every $\alpha$, hence $x \notin E_\alpha$ for any $\alpha$, hence $x \notin \bigcup_\alpha E_\alpha$, so that $x \in \left(\bigcup_\alpha E_\alpha\right)^c$. Thus $B \subseteq A$. It follows that $A = B$.
+Let $A$ and $B$ be the left and right sides. If $x \in A$, then $x \notin \bigcup_\alpha E_\alpha$, so $x \notin E_\alpha$ for every $\alpha$, hence $x \in E_\alpha^c$ for every $\alpha$, giving $x \in B$. Conversely, if $x \in B$, then $x \in E_\alpha^c$ for every $\alpha$, so $x \notin E_\alpha$ for any $\alpha$, hence $x \in A$. Thus $A = B$.
 :::
 
 :::theorem[Open and Closed Complement Duality]{#statement}
-(Rudin Theorem 2.23 and Corollary, p. 34.) In any metric space $X$, :goal[a set $E$ is open if and only if its complement $E^c$ is closed]{#G2}. Equivalently, a set $F$ is closed if and only if its complement $F^c$ is open.
+(Rudin Theorem 2.23 and Corollary, p. 34.) In any metric space $X$, :goal[a set $E$ is open if and only if its complement $E^c$ is closed]{#G2}. Equivalently, $F$ is closed if and only if $F^c$ is open.
 :::
 
 :::proof[Proof of Rudin Theorem 2.23]{foldable}
-First, suppose $E^c$ is closed. Choose $x \in E$. Then $x \notin E^c$, and $x$ is not a limit point of $E^c$. Hence there exists a neighborhood $N$ of $x$ such that $E^c \cap N$ is empty, that is, $N \subseteq E$. Thus $x$ is an interior point of $E$, and $E$ is open.
+First, suppose $E^c$ is closed. Pick $x \in E$. Then $x \notin E^c$ and $x$ is not a limit point of $E^c$, so some neighborhood $N$ of $x$ satisfies $E^c \cap N = \emptyset$, i.e., $N \subseteq E$. Hence $x$ is an interior point of $E$, so $E$ is open.
 
-Next, suppose $E$ is open. Let $x$ be a limit point of $E^c$. Then every neighborhood of $x$ contains a point of $E^c$, so that $x$ is not an interior point of $E$. Since $E$ is open, this means that $x \in E^c$. It follows that $E^c$ is closed.
-
-The Corollary follows immediately because $(F^c)^c = F$.
+Conversely, suppose $E$ is open and let $x$ be a limit point of $E^c$. Every neighborhood of $x$ meets $E^c$, so $x$ cannot be an interior point of $E$. Because $E$ is open, $x \notin E$, hence $x \in E^c$. Thus $E^c$ is closed. The Corollary follows from $(F^c)^c = F$.
 :::
+
+* **Nontrivial clopen sets (Bergman bqa-35):** $X$ and $\emptyset$ are not the only clopen sets in general. Whenever $X$ is disconnected, nontrivial clopen subsets appear—for instance, $[0, 1]$ in $X = [0, 1] \cup [2, 3]$, $(0, +\infty)$ in $\mathbb{R} \setminus \{0\}$, and $\{q \in \mathbb{Q} : q < \sqrt{2}\}$ in $\mathbb{Q}$.:sidenote[Bergman Q&A (bqa-35): only connected spaces forbid nontrivial clopen sets; disconnected subspaces like Q or R without zero abound in clopen subsets.]
+
+* **Connection to closure (Silvia Excursion 3.3.19):** Theorem 2.23 (Silvia Theorem 3.3.13(3)) turns closedness tests into openness tests on complements. In Silvia Excursion 3.3.19, proving $\overline{A}$ is closed proceeds by showing $(\overline{A})^c$ is open using Theorem 2.23 and openness of balls (see [[closure-of-a-set-and-supremum-membership]]).:sidenote[Silvia (Excursion 3.3.19, pp. 92–94) uses open-closed duality directly to prove that every closure A-bar is closed and minimal.]
 
 ---
 
-## 2. Stability Under Unions and Intersections (Rudin 2.24–2.25)
+## 3. Stability Under Unions and Intersections (Rudin 2.24–2.25)
 
 :::theorem[Unions and Intersections of Open and Closed Sets]{#theorem-2-24}
 (Rudin Theorem 2.24, p. 34.) In any metric space $X$:
@@ -85,34 +107,39 @@ The Corollary follows immediately because $(F^c)^c = F$.
 :::
 
 :::proof[Proof of Rudin Theorem 2.24]{foldable}
-Put $G = \bigcup_\alpha G_\alpha$. If $x \in G$, then $x \in G_\alpha$ for some $\alpha$. Since $x$ is an interior point of $G_\alpha$, $x$ is also an interior point of $G$, and $G$ is open. This proves (a).
+Set $G = \bigcup_\alpha G_\alpha$. If $x \in G$, then $x \in G_\alpha$ for some $\alpha$. Since $x$ is an interior point of $G_\alpha$, it is also an interior point of $G$, proving (a).
 
-By Theorem 2.22,
-$$
-\left(\bigcap_\alpha F_\alpha\right)^c = \bigcup_\alpha (F_\alpha^c),
-$$
-and each $F_\alpha^c$ is open by Theorem 2.23. Hence (a) implies that $\left(\bigcap_\alpha F_\alpha\right)^c$ is open, so that $\bigcap_\alpha F_\alpha$ is closed. This proves (b).
+By Theorem 2.22, $\bigl(\bigcap_\alpha F_\alpha\bigr)^c = \bigcup_\alpha (F_\alpha^c)$. Each $F_\alpha^c$ is open by Theorem 2.23, so (a) makes the complement open, and Theorem 2.23 makes $\bigcap_\alpha F_\alpha$ closed, proving (b).
 
-Next, put $H = \bigcap_{i=1}^n G_i$. For any $x \in H$, there exist neighborhoods $N_i$ of $x$, with radii $r_i$, such that $N_i \subseteq G_i$ ($i = 1, \dots, n$). Put
-$$
-r = \min(r_1, \dots, r_n),
-$$
-and let $N$ be the neighborhood of $x$ of radius $r$. Then $N \subseteq G_i$ for $i = 1, \dots, n$, so that $N \subseteq H$, and $H$ is open. This proves (c).
-
-By taking complements, (d) follows from (c):
-$$
-\left(\bigcup_{i=1}^n F_i\right)^c = \bigcap_{i=1}^n (F_i^c).
-$$
+Put $H = \bigcap_{i=1}^n G_i$. For any $x \in H$, choose neighborhoods $N_i$ of $x$ with radii $r_i$ such that $N_i \subseteq G_i$ ($1 \le i \le n$). Setting $r = \min(r_1, \dots, r_n) > 0$ gives $N_r(x) \subseteq G_i$ for all $i$, so $N_r(x) \subseteq H$ and (c) holds. Taking complements yields (d) from (c).
 :::
 
-### Why Finiteness Is Essential (Rudin 2.25)
+* **Adding finitely many points (Bergman bqa-36):** Why does adding finitely many arbitrary points to a closed set $F$ keep $F \cup \{p_1, \dots, p_n\}$ closed? Every singleton $\{p_i\}$ is closed (having no limit points), so Theorem 2.24(d) covers the finite union—and finitely many isolated points cannot create new limit points.:sidenote[Bergman Q&A (bqa-36): adding finitely many points outside a closed set cannot create new limit points; adding infinitely many (like 1/n) can!]
 
-In parts (c) and (d), finiteness cannot be dropped. Let $G_n = \left(-\frac{1}{n}, \frac{1}{n}\right)$ in $\mathbb{R}^1$ ($n = 1, 2, 3, \dots$). Each $G_n$ is open, yet
-$$
-G = \bigcap_{n=1}^\infty G_n = \{0\},
-$$
-which consists of a single point and is therefore not open in $\mathbb{R}^1$. Taking complements shows that the countable union $\bigcup_{n=1}^\infty G_n^c = \mathbb{R} \setminus \{0\}$ of closed sets is not closed.
+### Finite vs. Infinite Intersections and Unions (Rudin 2.25 & Silvia Ex. 3.3.9)
+
+| Operation | Finite Family Example | Infinite Family Counterexample | Outcome |
+| :--- | :--- | :--- | :--- |
+| **Intersection of open sets** | $\bigcap_{i=1}^n \bigl(-\frac{1}{i}, \frac{1}{i}\bigr) = \bigl(-\frac{1}{n}, \frac{1}{n}\bigr)$ | $\bigcap_{n=1}^\infty \bigl(-\frac{1}{n}, \frac{1}{n}\bigr) = \{0\}$ (Rudin 2.25) | Finite is open; infinite drops to closed $\{0\}$ |
+| **Union of closed sets** | $\bigcup_{i=1}^n [i, i + \frac{1}{2}]$ | $\bigcup_{n=1}^\infty \bigl[-\frac{3n+2}{n}, \frac{2n^2-n}{n^2}\bigr] = (-3, 2)$ (Silvia Ex. 3.3.9) | Finite is closed; infinite opens to $(-3, 2)$ |
+| **Union of open / Intersection of closed** | Both preserve openness / closedness | Both preserve openness / closedness | Arbitrary index sets work! |
+
+---
+
+## 4. Stress-Test, Converse Check, and General Topology Bridge
+
+| Modification | Does Stability Survive? | Reason |
+| :--- | :--- | :--- |
+| Empty union $\bigcup \emptyset$ / empty intersection $\bigcap \emptyset$ | Survives | $\emptyset$ and $X$ are both open and closed |
+| Countable intersection of nested open sets $G_1 \supseteq G_2 \supseteq \cdots$ | Fails | Radii can shrink to $0$ (Rudin 2.25: $\bigcap (-1/n, 1/n) = \{0\}$) |
+| Countable union of closed sets | Fails | Can yield open sets like $(-3, 2)$ or $(0, 1)$, or mixed sets like $\mathbb{Q}$ |
+
+* **Is the converse true?** If $F$ is closed, $F^c$ is always open (Theorem 2.23 is an exact equivalence). Conversely, if a set $S$ is open, must it be a union of finitely many open balls, or if $H = \bigcap_{n=1}^\infty G_n$ is open, must $G_n$ stabilize? **No:** in $\mathbb{R}$, $\bigcap_{n=1}^\infty (-1 - 1/n, 1 + 1/n) = [-1, 1]$ is closed, whereas $\bigcap_{n=1}^\infty (-1/n, 2)$ happens to equal $[0, 2)$ (neither open nor closed), and $\bigcap_{n=1}^\infty (-1 - 1/n, 1) = (-1, 1)$ stays open without stabilizing!
 
 :::remark[Bridge to General Topology]{foldable}
-*Supplementary note (Bergman, Notes to p. 36):* Parts (a) and (c) of Theorem 2.24, together with the fact that $\emptyset$ and $X$ are open, are precisely the axioms used to define an abstract **topological space** $(X, \mathcal{T})$ without reference to a metric.
+*Supplementary note (Bergman, Notes to p. 36):* Parts (a) and (c) of Theorem 2.24, together with the openness of $\emptyset$ and $X$, are precisely the axioms defining an abstract **topological space** $(X, \mathcal{T})$ without a metric.
+:::
+
+:::tip[30-Second Takeaway]
+Open and closed sets are dual under complements ($E$ open $\iff E^c$ closed). Open sets stay open under **arbitrary** unions and **finite** intersections, while closed sets stay closed under **arbitrary** intersections and **finite** unions—because taking $\min(r_1, \dots, r_n)$ requires finitely many radii, whereas $\bigcap_{n=1}^\infty (-1/n, 1/n) = \{0\}$ squeezes the radius to zero.
 :::

@@ -64,12 +64,19 @@ Given a countable subcover $\{G_n\}_{n=1}^\infty$ with no finite subcover, defin
 
 :::hint[Hint 3: Proof Skeleton]{#tier-3 tier=3 foldable}
 1. Deduce from [[rudin-ch2-ex-24]] and [[rudin-ch2-ex-23]] that $X$ has a countable base $\{V_m\}_{m=1}^\infty$.
-2. Show that any open cover $\{U_\alpha\}_{\alpha \in A}$ of $X$ admits a countable subcover $\{G_n\}_{n=1}^\infty$ by selecting one $U_\alpha$ for each $V_m$ contained in some member of the cover.
+
+2. Show that any open cover $\{U_\alpha\}_{\alpha \in A}$ of $X$ admits a countable subcover $\{G_n\}_{n=1}^\infty$ by picking one $U_\alpha$ for each $V_m$ contained in some member of the cover.
+
 3. Assuming no finite subcollection covers $X$, set $F_n = X \setminus (G_1 \cup \dots \cup G_n) \ne \varnothing$, note $\bigcap_{n=1}^\infty F_n = \varnothing$, and choose $x_n \in F_n$.
-4. Split into two cases for $E = \{x_n : n \ge 1\}$: if $E$ is finite, some point repeats infinitely often and lies in $\bigcap_{n=1}^\infty F_n$; if $E$ is infinite, $E$ has a limit point $p \in G_N$, forcing $G_N$ to contain infinitely many points of $E$ via [[neighborhoods-open-and-infinite-limit-points|Theorem 2.20]], contradicting $x_n \notin G_N$ for all $n \ge N$.
+
+4. Split into two cases for $E = \{x_n : n \ge 1\}$. If $E$ is finite, some point repeats infinitely often and lies in $\bigcap_{n=1}^\infty F_n$. If $E$ is infinite, a limit point $p \in G_N$ forces $G_N \cap E$ to be infinite via [[neighborhoods-open-and-infinite-limit-points|Theorem 2.20]], contradicting $x_n \notin G_N$ for $n \ge N$.
 :::
 
 ::::::solution[Complete Rigorous Solution]{#solution foldable}
+
+:::tip[Key Insight]
+A countable base reduces any open cover of $X$ to a countable subcover $\{G_n\}$. If no finite subcollection covers $X$, picking $x_n \notin G_1 \cup \dots \cup G_n$ forces either a repeated point (contradicting $\bigcap F_n = \emptyset$) or a limit point inside some $G_N$ (contradicting $x_n \notin G_N$ for $n \ge N$).
+:::
 
 If $X = \emptyset$, then the empty subcollection of any open cover covers $X$, so $X$ is compact. Assume henceforth that $X \ne \emptyset$.
 
@@ -86,18 +93,20 @@ $$
 $$
 Because $\mathcal{B}' \subseteq \{V_m\}_{m=1}^\infty$, the collection $\mathcal{B}'$ is at most countable. Moreover, $\mathcal{B}'$ covers $X$: for every $x \in X$, there exists $\alpha \in A$ with $x \in U_\alpha$, and since $U_\alpha$ is open and $\{V_m\}$ is a base, there exists $m \ge 1$ such that $x \in V_m \subseteq U_\alpha$, which places $V_m \in \mathcal{B}'$.
 
-Since $X \ne \emptyset$, $\mathcal{B}'$ is nonempty. If $\mathcal{B}'$ is finite, say $\mathcal{B}' = \{W_1, \dots, W_k\}$, choosing $\alpha_j \in A$ with $W_j \subseteq U_{\alpha_j}$ yields a finite subcover $\{U_{\alpha_1}, \dots, U_{\alpha_k}\}$ directly. Otherwise $\mathcal{B}'$ is countably infinite, say $\mathcal{B}' = \{W_1, W_2, \dots\}$; in fact, in either case we may enumerate $\mathcal{B}'$ as a sequence $\{W_n\}_{n=1}^\infty$ (repeating $W_k$ if $\mathcal{B}'$ is finite). For each $n \ge 1$, choose an index $\alpha_n \in A$ such that $W_n \subseteq U_{\alpha_n}$, and put $G_n = U_{\alpha_n}$. Then $\{G_n\}_{n=1}^\infty$ is a countable subcover of $\{U_\alpha\}_{\alpha \in A}$ because
+Since $X \ne \emptyset$, $\mathcal{B}'$ is nonempty. If $\mathcal{B}' = \{W_1, \dots, W_k\}$ is finite, choosing $\alpha_j \in A$ with $W_j \subseteq U_{\alpha_j}$ already yields a finite subcover. Otherwise $\mathcal{B}' = \{W_1, W_2, \dots\}$ is countably infinite.
+
+In either case, enumerate $\mathcal{B}'$ as a sequence $\{W_n\}_{n=1}^\infty$ (repeating $W_k$ if $\mathcal{B}'$ is finite). For each $n \ge 1$, pick $\alpha_n \in A$ with $W_n \subseteq U_{\alpha_n}$ and set $G_n = U_{\alpha_n}$. Then $\{G_n\}_{n=1}^\infty$ is a countable subcover of $\{U_\alpha\}_{\alpha \in A}$ because
 $$
 X = \bigcup_{n=1}^\infty W_n \subseteq \bigcup_{n=1}^\infty G_n \subseteq X.
 $$
 ::::
 
-::::step[Step 3: Constructing the Decreasing Complements F_n]{#step-3 uses="step-2" cites="strategy-reexpressing-negations-and-contradiction"}
+::::step[Step 3: Constructing the Decreasing Complements $F_n$]{#step-3 uses="step-2" cites="strategy-reexpressing-negations-and-contradiction"}
 Suppose, for the sake of contradiction, that no finite subcollection of $\{G_n\}_{n=1}^\infty$ covers $X$. For each $n \ge 1$, define
 $$
 F_n = X \setminus (G_1 \cup G_2 \cup \dots \cup G_n).
 $$
-Then $F_n \ne \emptyset$ for every $n \ge 1$ (since $G_1 \cup \dots \cup G_n \ne X$), and the sets $F_n$ are nested downward:
+Then $F_n \ne \emptyset$ for every $n \ge 1$ because $G_1 \cup \dots \cup G_n \ne X$. Moreover, the sets $F_n$ are nested downward:
 $$
 F_1 \supseteq F_2 \supseteq F_3 \supseteq \dots
 $$
@@ -114,18 +123,18 @@ E = \{x_n : n \ge 1\} \subseteq X.
 $$
 ::::
 
-::::step[Step 4: Case Analysis on E — Finite vs. Infinite]{#step-4 uses="step-3" cites="neighborhoods-open-and-infinite-limit-points,strategy-disjunction-and-proof-by-cases,finite-sets-and-pigeonhole"}
+::::step[Step 4: Case Analysis on $E$ — Finite vs. Infinite]{#step-4 uses="step-3" cites="neighborhoods-open-and-infinite-limit-points,strategy-disjunction-and-proof-by-cases,finite-sets-and-pigeonhole"}
 We analyze both possibilities for the cardinality of $E$:
 
 * **Case 1: $E$ is finite.**
-  Since there are infinitely many indices $n \ge 1$ and only finitely many points in $E$, the pigeonhole principle guarantees the existence of at least one point $x \in E$ such that $x_n = x$ for infinitely many $n$. Given any $m \ge 1$, we can therefore choose an index $n \ge m$ with $x_n = x$. Since $n \ge m$ implies $F_n \subseteq F_m$, we obtain
+  Because there are infinitely many indices $n \ge 1$ and $E$ is finite, the pigeonhole principle gives some $x \in E$ with $x_n = x$ for infinitely many $n$. For any $m \ge 1$, we can pick $n \ge m$ with $x_n = x$. Since $n \ge m$ implies $F_n \subseteq F_m$, we obtain
   $$
   x = x_n \in F_n \subseteq F_m.
   $$
   Because $m \ge 1$ was arbitrary, $x \in \bigcap_{m=1}^\infty F_m$, contradicting $\bigcap_{m=1}^\infty F_m = \emptyset$.
 
 * **Case 2: $E$ is infinite.**
-  By hypothesis, the infinite subset $E \subseteq X$ has a limit point $p \in X$. Because $\{G_n\}_{n=1}^\infty$ covers $X$, there exists an index $N \ge 1$ such that $p \in G_N$. Since $G_N$ is open, there exists $r > 0$ such that the neighborhood $N_r(p) \subseteq G_N$. By Theorem 2.20 ([[neighborhoods-open-and-infinite-limit-points]]), every neighborhood of a limit point of $E$ contains infinitely many points of $E$. Consequently, $N_r(p) \cap E$—and hence $G_N \cap E$—is infinite.
+  By hypothesis, the infinite subset $E \subseteq X$ has a limit point $p \in X$. Because $\{G_n\}_{n=1}^\infty$ covers $X$, there exists an index $N \ge 1$ such that $p \in G_N$. Since $G_N$ is open, there exists $r > 0$ such that $N_r(p) \subseteq G_N$. By Theorem 2.20 ([[neighborhoods-open-and-infinite-limit-points]]), every neighborhood of $p$ contains infinitely many points of $E$, so $G_N \cap E$ is infinite.
 
   On the other hand, for every $n \ge N$, we have $x_n \in F_n = X \setminus (G_1 \cup \dots \cup G_n)$, which implies $x_n \notin G_N$ (since $N \le n$). Therefore,
   $$
@@ -143,13 +152,15 @@ Both Case 1 and Case 2 produce a contradiction. Thus some finite subcollection o
 ::::::
 
 :::pitfall[Common Pitfalls & Edge Cases]
-1. **Assuming $E = \{x_n : n \ge 1\}$ is automatically infinite:** Picking one point $x_n \in F_n$ for each $n$ does not force the points $x_1, x_2, \dots$ to be pairwise distinct! If $E$ happens to be finite, the hypothesis "every infinite subset has a limit point" cannot be applied to $E$, so Case 1 must be ruled out explicitly using the monotonicity $F_1 \supseteq F_2 \supseteq \dots$.
-2. **Assuming the limit point $p$ lies in $E$:** A limit point $p$ of $E$ belongs to $X$ and need not belong to $E$ itself; all that is needed is that $p \in X = \bigcup_{n=1}^\infty G_n$, so $p \in G_N$ for some $N$.
-3. **Confusing metric spaces with general topological spaces:** In general non-metrizable topological spaces, limit-point compactness (every infinite subset has a limit point) does *not* imply compactness; the existence of a countable base via [[rudin-ch2-ex-24]] and [[rudin-ch2-ex-23]] depends heavily on the metric structure.
+1. **Assuming $E = \{x_n : n \ge 1\}$ is automatically infinite:** Picking one point $x_n \in F_n$ for each $n$ does not force the points $x_1, x_2, \dots$ to be distinct. If $E$ is finite, the infinite-subset hypothesis cannot apply to $E$, so Case 1 must be ruled out explicitly via $F_1 \supseteq F_2 \supseteq \dots$.
+
+2. **Assuming the limit point $p$ lies in $E$:** A limit point $p$ of $E$ belongs to $X$ and need not belong to $E$ itself. All we need is $p \in X = \bigcup_{n=1}^\infty G_n$, so $p \in G_N$ for some $N$.
+
+3. **Confusing metric spaces with general topological spaces:** In general non-metrizable topological spaces, limit-point compactness does *not* imply compactness. Here the existence of a countable base via [[rudin-ch2-ex-24]] and [[rudin-ch2-ex-23]] depends heavily on the metric structure.
 :::
 
 :::remark[Big-Picture Insight & Connections]
-Combined with Theorem 2.37 ([[infinite-subsets-of-compact-sets]]), Exercise 2.26 completes the fundamental equivalence in **arbitrary metric spaces**: a metric space $X$ is compact if and only if every infinite subset of $X$ has a limit point in $X$ (and, as shown in Chapter 3, if and only if every sequence in $X$ has a convergent subsequence).
+Combined with Theorem 2.37 ([[infinite-subsets-of-compact-sets]]), Exercise 2.26 completes a core equivalence for **all metric spaces**. A metric space $X$ is compact if and only if every infinite subset has a limit point in $X$ (and, in Chapter 3, if and only if every sequence has a convergent subsequence).
 
-In [[theorem-heine-borel|Theorem 2.41]], Rudin proves this equivalence specifically for subsets of $\mathbb{R}^k$; Exercises 2.22–2.26 generalize the compactness $\iff$ limit-point-compactness equivalence to *all* metric spaces, showing that countable bases (second-countability, or the Lindelöf property) bridge local limit points to global finite subcovers.
+In [[theorem-heine-borel|Theorem 2.41]], Rudin proves this equivalence specifically for subsets of $\mathbb{R}^k$. Exercises 2.22–2.26 generalize it to *all* metric spaces, showing how countable bases bridge local limit points to global finite subcovers.
 :::
