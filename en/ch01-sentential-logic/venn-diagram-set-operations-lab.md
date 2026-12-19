@@ -70,49 +70,92 @@ appName: geometry
 width: 800
 height: 480
 language: en
+equalAxes: true
 showToolBar: false
 showAlgebraInput: false
-showResetIcon: true
+showResetIcon: false
 showZoomButtons: true
 preventFocus: true
+posterState: { mode: 4 }
 
 commands:
   - "mode = Slider(1, 4, 1)"
   - "SetValue(mode, 1)"
-  - "U = Polygon((-4.5, -3), (4.5, -3), (4.5, 3), (-4.5, 3))"
+  - "SetVisibleInView(mode, 1, false)"
+  - "ShowAxes(false)"
+  - "ShowGrid(false)"
+  - "U = Polygon((-4.5, -2.85), (4.5, -2.85), (4.5, 2.85), (-4.5, 2.85))"
   - "SetColor(U, \"#64748b\")"
   - "SetFilling(U, 0.03)"
-  - "cA = Circle((-1, 0), 2)"
-  - "cB = Circle((1, 0), 2)"
+  - "SetLineThickness(U, 3)"
+  - "ShowLabel(U, false)"
+  - "SetFixed(U, true, false)"
+  - "cA = Circle((-1.1, 0.1), 2.05)"
+  - "cB = Circle((1.1, 0.1), 2.05)"
   - "SetColor(cA, \"#2563eb\")"
   - "SetColor(cB, \"#dc2626\")"
   - "SetLineThickness(cA, 4)"
   - "SetLineThickness(cB, 4)"
-  - "rInter: (x + 1)^2 + y^2 <= 4 && (x - 1)^2 + y^2 <= 4"
-  - "rUnion: (x + 1)^2 + y^2 <= 4 || (x - 1)^2 + y^2 <= 4"
-  - "rDiff: (x + 1)^2 + y^2 <= 4 && (x - 1)^2 + y^2 >= 4"
-  - "rSym: ((x + 1)^2 + y^2 <= 4 && (x - 1)^2 + y^2 >= 4) || ((x - 1)^2 + y^2 <= 4 && (x + 1)^2 + y^2 >= 4)"
+  - "ShowLabel(cA, false)"
+  - "ShowLabel(cB, false)"
+  - "SetFixed(cA, true, false)"
+  - "SetFixed(cB, true, false)"
+  - "rInter: (x + 1.1)^2 + (y - 0.1)^2 <= 4.2025 && (x - 1.1)^2 + (y - 0.1)^2 <= 4.2025"
+  - "rUnion: (x + 1.1)^2 + (y - 0.1)^2 <= 4.2025 || (x - 1.1)^2 + (y - 0.1)^2 <= 4.2025"
+  - "rDiff: (x + 1.1)^2 + (y - 0.1)^2 <= 4.2025 && (x - 1.1)^2 + (y - 0.1)^2 >= 4.2025"
+  - "rSym: ((x + 1.1)^2 + (y - 0.1)^2 <= 4.2025 && (x - 1.1)^2 + (y - 0.1)^2 >= 4.2025) || ((x - 1.1)^2 + (y - 0.1)^2 <= 4.2025 && (x + 1.1)^2 + (y - 0.1)^2 >= 4.2025)"
   - "SetColor(rInter, \"#2563eb\")"
   - "SetColor(rUnion, \"#0d9488\")"
   - "SetColor(rDiff, \"#d97706\")"
   - "SetColor(rSym, \"#7c3aed\")"
-  - "SetFilling(rInter, 0.35)"
-  - "SetFilling(rUnion, 0.30)"
-  - "SetFilling(rDiff, 0.35)"
-  - "SetFilling(rSym, 0.35)"
+  - "SetFilling(rInter, 0.34)"
+  - "SetFilling(rUnion, 0.28)"
+  - "SetFilling(rDiff, 0.34)"
+  - "SetFilling(rSym, 0.32)"
+  - "ShowLabel(rInter, false)"
+  - "ShowLabel(rUnion, false)"
+  - "ShowLabel(rDiff, false)"
+  - "ShowLabel(rSym, false)"
   - "SetConditionToShowObject(rInter, mode == 1)"
   - "SetConditionToShowObject(rUnion, mode == 2)"
   - "SetConditionToShowObject(rDiff, mode == 3)"
   - "SetConditionToShowObject(rSym, mode == 4)"
-  - "Text(\"A\", (-2.3, 2.2))"
-  - "Text(\"B\", (2.0, 2.2))"
-  - "Text(\"U\", (-4.2, 2.5))"
-  - "ZoomIn(-5, -3.5, 5, 3.5)"
+  - "X = (0, 0.1)"
+  - "inA = If((x(X) + 1.1)^2 + (y(X) - 0.1)^2 <= 4.2025, 1, 0)"
+  - "inB = If((x(X) - 1.1)^2 + (y(X) - 0.1)^2 <= 4.2025, 1, 0)"
+  - "inRes = If(mode == 1, If(inA == 1 && inB == 1, 1, 0), If(mode == 2, If(inA == 1 || inB == 1, 1, 0), If(mode == 3, If(inA == 1 && inB == 0, 1, 0), If(inA + inB == 1, 1, 0))))"
+  - "XHalo = Circle(X, 0.25)"
+  - "SetDynamicColor(XHalo, If(inRes == 1, 0.02, 0.86), If(inRes == 1, 0.59, 0.15), If(inRes == 1, 0.41, 0.15))"
+  - "SetFilling(XHalo, 0.22)"
+  - "SetLineThickness(XHalo, 3)"
+  - "ShowLabel(XHalo, false)"
+  - "SetDynamicColor(X, If(inRes == 1, 0.02, 0.86), If(inRes == 1, 0.59, 0.15), If(inRes == 1, 0.41, 0.15))"
+  - "SetPointSize(X, 7)"
+  - "SetCaption(X, \"x\")"
+  - "SetLabelMode(X, 3)"
+  - "lblU = Text(\"U\", (-4.22, 2.38), false, true)"
+  - "lblA = Text(\"A\", (-2.75, 1.98), false, true)"
+  - "lblB = Text(\"B\", (2.42, 1.98), false, true)"
+  - "lblM1 = Text(\"A \\cap B\", (-0.55, -2.42), false, true)"
+  - "lblM2 = Text(\"A \\cup B\", (-0.55, -2.42), false, true)"
+  - "lblM3 = Text(\"A \\setminus B\", (-0.72, -2.42), false, true)"
+  - "lblM4 = Text(\"A \\triangle B\", (-0.65, -2.42), false, true)"
+  - "SetColor(lblU, \"#475569\")"
+  - "SetColor(lblA, \"#1d4ed8\")"
+  - "SetColor(lblB, \"#b91c1c\")"
+  - "SetColor(lblM1, \"#1d4ed8\")"
+  - "SetColor(lblM2, \"#0f766e\")"
+  - "SetColor(lblM3, \"#b45309\")"
+  - "SetColor(lblM4, \"#6d28d9\")"
+  - "SetConditionToShowObject(lblM1, mode == 1)"
+  - "SetConditionToShowObject(lblM2, mode == 2)"
+  - "SetConditionToShowObject(lblM3, mode == 3)"
+  - "SetConditionToShowObject(lblM4, mode == 4)"
 
 # --- LAB-ENHANCED-START ---
-bounds: [-5, 5, -3.5, 3.5]
-summary: 'Interactive Venn diagram comparing intersection, union, difference, and symmetric difference'
-watch: ["mode"]
+bounds: [-4.9, 4.9, -3.25, 3.25]
+summary: 'Interactive Venn diagram with draggable probe point x for intersection, union, difference, and symmetric difference'
+watch: ["mode", "inA", "inB", "inRes"]
 controls:
   - name: mode
     type: segmented
@@ -124,14 +167,24 @@ controls:
       - { value: 3, label: '$A \setminus B$' }
       - { value: 4, label: '$A \triangle B$' }
 readouts:
-  - label: 'Selected region'
+  - label: 'Selected Region'
     vars: ["mode"]
     cases:
       - { value: 1, text: 'Intersection $A \cap B$' }
       - { value: 2, text: 'Union $A \cup B$' }
       - { value: 3, text: 'Difference $A \setminus B$' }
       - { value: 4, text: 'Symmetric difference $A \triangle B$' }
-  - label: 'Membership rule'
+  - label: 'Probe Membership ($x$)'
+    vars: ["inA", "inB", "inRes"]
+    cases:
+      - { when: 'inA == 1 && inB == 1 && inRes == 1', text: '$x \in A, x \in B \implies x \in$ result ✓' }
+      - { when: 'inA == 1 && inB == 1 && inRes == 0', text: '$x \in A, x \in B \implies x \notin$ result ✗' }
+      - { when: 'inA == 1 && inB == 0 && inRes == 1', text: '$x \in A, x \notin B \implies x \in$ result ✓' }
+      - { when: 'inA == 1 && inB == 0 && inRes == 0', text: '$x \in A, x \notin B \implies x \notin$ result ✗' }
+      - { when: 'inA == 0 && inB == 1 && inRes == 1', text: '$x \notin A, x \in B \implies x \in$ result ✓' }
+      - { when: 'inA == 0 && inB == 1 && inRes == 0', text: '$x \notin A, x \in B \implies x \notin$ result ✗' }
+      - { when: 'inA == 0 && inB == 0 && inRes == 0', text: '$x \notin A, x \notin B \implies x \notin$ result ✗' }
+  - label: 'Logical Test'
     vars: ["mode"]
     cases:
       - { value: 1, text: '$x \in A \;\land\; x \in B$' }
@@ -142,44 +195,64 @@ presets:
   - id: inter
     label: '$A \cap B$'
     set: { mode: 1 }
-    note: 'Only points belonging to both $A$ and $B$ are shaded.'
+    note: 'Only the overlap common to both $A$ and $B$ is shaded.'
   - id: union
     label: '$A \cup B$'
     set: { mode: 2 }
-    note: 'Full union matching inclusive logical OR.'
+    note: 'Both disks combined, matching inclusive logical OR.'
   - id: diff
     label: '$A \setminus B$'
     set: { mode: 3 }
-    note: 'Elements inside $A$ after removing $A \cap B$.'
+    note: 'Elements inside $A$ that are excluded from $B$.'
   - id: sym
     label: '$A \triangle B$'
     set: { mode: 4 }
-    note: 'Elements lying in strictly one of $A$ or $B$.'
+    note: 'Elements in exactly one of $A$ or $B$ (overlap removed).'
+poe:
+  prompt: 'When switching from union $A \cup B$ to symmetric difference $A \triangle B$, which region disappears?'
+  type: choice
+  expected: 'inter'
+  options:
+    - { value: 'inter', label: 'Only the overlap $A \cap B$' }
+    - { value: 'diffA', label: 'The crescent $A \setminus B$' }
+    - { value: 'both', label: 'Both outer crescents' }
+  revealNote: '$A \triangle B = (A \cup B) \setminus (A \cap B)$, so points inside the intersection leave the shaded set.'
+missions:
+  - id: sym-check
+    title: 'Inspect Overlap Removal'
+    prompt: 'Switch to symmetric difference ($A \triangle B$) and observe the halo around $x$ inside $A \cap B$ turn red.'
+    check: "mode == 4"
+    success: 'Correct! A point in $A \cap B$ is excluded from $A \triangle B$.'
+  - id: drag-diff
+    title: 'Locate $A \setminus B$'
+    prompt: 'Select $A \setminus B$ and drag the probe point $x$ into the left crescent until its halo turns green.'
+    check: "mode == 3 && inRes == 1"
+    success: 'Nice! Inside the left crescent, $x \in A \land x \notin B$ holds.'
 # --- LAB-ENHANCED-END ---
-caption: 'Interactive Venn diagram for intersection ($A \cap B$), union ($A \cup B$), difference ($A \setminus B$), and symmetric difference ($A \triangle B$)'
+caption: 'Interactive Venn diagram with draggable probe point $x$ for $A \cap B$, $A \cup B$, $A \setminus B$, and $A \triangle B$'
 explain:
-  - text: 'Shades the overlap where both conditions $x \in A$ and $x \in B$ hold simultaneously.'
+  - text: 'Overlap region where both $x \in A$ and $x \in B$ hold.'
     color: '#2563eb'
     style: square
-    tag: 'Mode 1'
+    tag: 'Inter'
     when: 'mode == 1'
     set: { mode: 1 }
-  - text: 'Shades every point inside $A$, inside $B$, or inside both circles.'
+  - text: 'All points in $A$, in $B$, or in both.'
     color: '#0d9488'
     style: square
-    tag: 'Mode 2'
+    tag: 'Union'
     when: 'mode == 2'
     set: { mode: 2 }
-  - text: 'Removes the overlap from circle $A$, leaving only $A \setminus B$.'
+  - text: 'Points of $A$ outside $B$ ($x \in A \land x \notin B$).'
     color: '#d97706'
     style: square
-    tag: 'Mode 3'
+    tag: 'Diff'
     when: 'mode == 3'
     set: { mode: 3 }
-  - text: 'Removes the overlap from $A \cup B$, matching $(A \setminus B) \cup (B \setminus A)$.'
+  - text: 'Points in exactly one set: $(A \setminus B) \cup (B \setminus A)$.'
     color: '#7c3aed'
     style: square
-    tag: 'Mode 4'
+    tag: 'Sym'
     when: 'mode == 4'
     set: { mode: 4 }
 ```

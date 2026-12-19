@@ -82,13 +82,39 @@ height: 480
 language: en
 showToolBar: false
 showAlgebraInput: false
-showResetIcon: true
+showResetIcon: false
 showZoomButtons: true
 preventFocus: true
+posterState: { n: 4 }
 
 commands:
   - "n = Slider(0, 4, 1)"
   - "SetValue(n, 2)"
+  - "SetVisibleInView(n, 1, false)"
+  - "ShowAxes(false)"
+  - "ShowGrid(false)"
+  - "remMid = Polygon((1/3, -0.32), (2/3, -0.32), (2/3, 3.65), (1/3, 3.65))"
+  - "SetColor(remMid, \"#ef4444\")"
+  - "SetFilling(remMid, 0.08)"
+  - "SetLineThickness(remMid, 1)"
+  - "ShowLabel(remMid, false)"
+  - "SetConditionToShowObject(remMid, n >= 1)"
+  - "g0 = Segment((0, -0.45), (0, 4.15))"
+  - "g1 = Segment((1/3, -0.45), (1/3, 4.15))"
+  - "g2 = Segment((2/3, -0.45), (2/3, 4.15))"
+  - "g3 = Segment((1, -0.45), (1, 4.15))"
+  - "SetColor(g0, \"#cbd5e1\")"
+  - "SetColor(g1, \"#cbd5e1\")"
+  - "SetColor(g2, \"#cbd5e1\")"
+  - "SetColor(g3, \"#cbd5e1\")"
+  - "SetLineStyle(g0, 1)"
+  - "SetLineStyle(g1, 1)"
+  - "SetLineStyle(g2, 1)"
+  - "SetLineStyle(g3, 1)"
+  - "ShowLabel(g0, false)"
+  - "ShowLabel(g1, false)"
+  - "ShowLabel(g2, false)"
+  - "ShowLabel(g3, false)"
   - "L0 = {0}"
   - "L1 = {0, 2/3}"
   - "L2 = {0, 2/9, 6/9, 8/9}"
@@ -104,20 +130,60 @@ commands:
   - "SetColor(E2, \"#0284c7\")"
   - "SetColor(E3, \"#059669\")"
   - "SetColor(E4, \"#7c3aed\")"
-  - "SetLineThickness(E0, 7)"
-  - "SetLineThickness(E1, 7)"
-  - "SetLineThickness(E2, 7)"
-  - "SetLineThickness(E3, 7)"
-  - "SetLineThickness(E4, 7)"
+  - "SetLineThickness(E0, 8)"
+  - "SetLineThickness(E1, 8)"
+  - "SetLineThickness(E2, 8)"
+  - "SetLineThickness(E3, 8)"
+  - "SetLineThickness(E4, 8)"
+  - "ShowLabel(E0, false)"
+  - "ShowLabel(E1, false)"
+  - "ShowLabel(E2, false)"
+  - "ShowLabel(E3, false)"
+  - "ShowLabel(E4, false)"
   - "SetConditionToShowObject(E1, n >= 1)"
   - "SetConditionToShowObject(E2, n >= 2)"
   - "SetConditionToShowObject(E3, n >= 3)"
   - "SetConditionToShowObject(E4, n >= 4)"
-  - "ZoomIn(-0.08, -0.6, 1.08, 4.6)"
+  - "tE0 = Text(\"E_0\", (-0.11, 3.92), false, true)"
+  - "tE1 = Text(\"E_1\", (-0.11, 2.92), false, true)"
+  - "tE2 = Text(\"E_2\", (-0.11, 1.92), false, true)"
+  - "tE3 = Text(\"E_3\", (-0.11, 0.92), false, true)"
+  - "tE4 = Text(\"E_4\", (-0.11, -0.08), false, true)"
+  - "tL0 = Text(\"1\", (1.04, 3.92), false, true)"
+  - "tL1 = Text(\"\\frac{2}{3}\", (1.04, 2.92), false, true)"
+  - "tL2 = Text(\"\\frac{4}{9}\", (1.04, 1.92), false, true)"
+  - "tL3 = Text(\"\\frac{8}{27}\", (1.04, 0.92), false, true)"
+  - "tL4 = Text(\"\\frac{16}{81}\", (1.04, -0.08), false, true)"
+  - "tRem = Text(\"\\text{removed } (1/3,\\, 2/3)\", (0.375, 3.30), false, true)"
+  - "SetColor(tRem, \"#b91c1c\")"
+  - "SetConditionToShowObject(tE1, n >= 1)"
+  - "SetConditionToShowObject(tE2, n >= 2)"
+  - "SetConditionToShowObject(tE3, n >= 3)"
+  - "SetConditionToShowObject(tE4, n >= 4)"
+  - "SetConditionToShowObject(tL1, n >= 1)"
+  - "SetConditionToShowObject(tL2, n >= 2)"
+  - "SetConditionToShowObject(tL3, n >= 3)"
+  - "SetConditionToShowObject(tL4, n >= 4)"
+  - "SetConditionToShowObject(tRem, n >= 1)"
+  - "ruler = Segment((0, -0.46), (1, -0.46))"
+  - "SetColor(ruler, \"#475569\")"
+  - "SetLineThickness(ruler, 3)"
+  - "ShowLabel(ruler, false)"
+  - "rTicks = Sequence(Segment((k/9, -0.53), (k/9, -0.39)), k, 0, 9)"
+  - "SetColor(rTicks, \"#475569\")"
+  - "ShowLabel(rTicks, false)"
+  - "rl0 = Text(\"0\", (-0.015, -0.82), false, true)"
+  - "rl1 = Text(\"1/9\", (0.078, -0.82), false, true)"
+  - "rl2 = Text(\"2/9\", (0.188, -0.82), false, true)"
+  - "rl3 = Text(\"1/3\", (0.302, -0.82), false, true)"
+  - "rl6 = Text(\"2/3\", (0.635, -0.82), false, true)"
+  - "rl7 = Text(\"7/9\", (0.745, -0.82), false, true)"
+  - "rl8 = Text(\"8/9\", (0.855, -0.82), false, true)"
+  - "rl9 = Text(\"1\", (0.985, -0.82), false, true)"
 
 # --- LAB-ENHANCED-START ---
-bounds: [-0.08, 1.08, -0.6, 4.6]
-summary: 'Nested stages E0..E4 of the Cantor middle-thirds set with interval count 2^n and measure (2/3)^n'
+bounds: [-0.16, 1.15, -1.05, 4.55]
+summary: 'Interactive middle-thirds Cantor set construction E0 to E4 with ternary ruler and remaining total length'
 watch: ["n"]
 controls:
   - name: n
@@ -131,57 +197,74 @@ controls:
     play: true
     playIntervalMs: 950
 readouts:
-  - label: 'Closed intervals'
+  - label: 'Interval Count'
     vars: ["n"]
-    formula: '2^{{n:d}} = {2^n:d}'
+    formula: '2^{n:d} = {2^n:d}'
     unit: 'intervals'
     accent: '#2563eb'
-  - label: 'Length each'
+  - label: 'Each Interval Length'
     vars: ["n"]
     formula: '3^{-{n:d}} = \frac{1}{{3^n:d}}'
     accent: '#059669'
-  - label: 'Total measure'
+  - label: 'Total Remaining Length'
     vars: ["n"]
-    formula: '\left(\frac{2}{3}\right)^{{n:d}} \approx {(2/3)^n:.4f}'
+    formula: '\left(\frac{2}{3}\right)^{n:d} \approx {(2/3)^n:.4f}'
     accent: '#7c3aed'
 presets:
   - id: step-0
     label: 'Start $n=0$'
     set: { n: 0 }
-    note: 'Initial interval $E_0 = [0, 1]$ of unit length $1$.'
+    note: 'Initial interval $E_0 = [0, 1]$ with total length $1$.'
   - id: step-1
     label: 'Stage $n=1$'
     set: { n: 1 }
-    note: 'Deleting $(1/3, 2/3)$ leaves $2$ intervals of length $1/3$.'
+    note: 'Removing $(1/3, 2/3)$ leaves $2$ closed intervals of length $1/3$.'
   - id: step-2
     label: 'Stage $n=2$'
     set: { n: 2 }
-    note: 'Four intervals of length $1/9$ remain (total measure $4/9$).'
+    note: '$4$ intervals of length $1/9$, total length $4/9$.'
   - id: step-3
     label: 'Stage $n=3$'
     set: { n: 3 }
-    note: 'Eight intervals of length $1/27$ (total measure $8/27 \approx 0.2963$).'
+    note: '$8$ intervals of length $1/27$, total length $8/27 \approx 0.2963$.'
   - id: step-4
     label: 'Stage $n=4$'
     set: { n: 4 }
-    note: 'Sixteen intervals of length $1/81$ (total measure $16/81 \approx 0.1975$).'
+    note: '$16$ intervals of length $1/81$, total length $16/81 \approx 0.1975$.'
+poe:
+  prompt: 'At stage $E_4$, how many disjoint closed intervals remain in the Cantor set construction?'
+  type: number
+  expected: 16
+  tolerance: 0
+  revealNote: 'Each step doubles the number of intervals, leaving $2^4 = 16$ closed intervals of length $1/81$.'
+missions:
+  - id: stage-1
+    title: 'First Middle-Third Removal'
+    prompt: 'Move the slider to $n = 1$ to inspect the removal of $(1/3, 2/3)$.'
+    check: "n == 1"
+    success: 'Exact! The closed endpoints $1/3$ and $2/3$ remain on the vertical guides.'
+  - id: stage-4
+    title: 'Reach Stage $E_4$'
+    prompt: 'Advance to $n = 4$ to display all 16 intervals of length $1/81$.'
+    check: "n == 4"
+    success: 'Great! Total length drops to $16/81 \approx 0.1975$, yet every endpoint survives.'
 # --- LAB-ENHANCED-END ---
-caption: 'Nested stages $E_0$ through $E_4$ of the Cantor middle-thirds construction stacked vertically'
+caption: 'Nested middle-thirds Cantor construction $E_0$–$E_4$ with base-3 ruler and total length readout'
 explain:
-  - text: 'Each horizontal row $y = 4 - k$ displays the $2^k$ closed intervals of stage $E_k$, each of length $3^{-k}$.'
+  - text: 'Row $E_k$ holds $2^k$ closed intervals of length $3^{-k}$; the right column shows total length $(2/3)^k$.'
     color: '#1e293b'
     style: line
     tag: 'Row $E_k$'
     set: { n: 2 }
-  - text: 'Every left endpoint in $L_k$ has a base-3 expansion using only digits $0$ and $2$.'
-    color: '#2563eb'
-    style: line
-    tag: 'Base-3'
+  - text: 'Translucent red band marks the removed open middle third $(1/3, 2/3)$.'
+    color: '#ef4444'
+    style: square
+    tag: 'Removed'
     set: { n: 1 }
-  - text: 'Every endpoint created at stage $k$ persists vertically through all later stages into the intersection $P$.'
+  - text: 'Dashed vertical guides highlight endpoints $0, 1/3, 2/3, 1$ preserved at every stage.'
     color: '#059669'
-    style: line
-    tag: 'Cantor set $P$'
+    style: dashed
+    tag: 'Endpoints'
     set: { n: 4 }
 ```
 :::

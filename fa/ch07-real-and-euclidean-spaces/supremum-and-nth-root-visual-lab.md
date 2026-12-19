@@ -88,84 +88,147 @@ id: "supremum-nth-root-lab"
 appName: geometry
 width: 800
 height: 480
-language: fa
+language: en
 showToolBar: false
 showAlgebraInput: false
-showResetIcon: true
+showResetIcon: false
 showZoomButtons: true
 preventFocus: true
+posterState: { mode: 2, y0: 1.0, eps: 0.4 }
 
 commands:
   - "mode = Slider(1, 2, 1)"
   - "SetValue(mode, 1)"
+  - "SetVisibleInView(mode, 1, false)"
   - "eps = Slider(0.05, 0.8, 0.05)"
   - "SetValue(eps, 0.4)"
+  - "SetVisibleInView(eps, 1, false)"
   - "y0 = Slider(0.5, 1.4, 0.05)"
   - "SetValue(y0, 1.0)"
+  - "SetVisibleInView(y0, 1, false)"
   - "ShowAxes(true)"
   - "ShowGrid(true)"
-  - "ptsE = Sequence((2 - 1/k, 0), k, 1, 20)"
-  - "SetColor(ptsE, \"#475569\")"
+  - "epsBand: (x >= 2 - eps) && (x <= 2) && (y >= -0.15) && (y <= 1.95)"
+  - "SetColor(epsBand, \"#f59e0b\")"
+  - "SetFilling(epsBand, 0.13)"
+  - "SetLineThickness(epsBand, 1)"
+  - "ShowLabel(epsBand, false)"
+  - "supWall = Segment((2, -0.15), (2, 1.95))"
+  - "SetColor(supWall, \"#2563eb\")"
+  - "SetLineThickness(supWall, 3)"
+  - "ShowLabel(supWall, false)"
+  - "baseLine = Segment((0, 0), (2.22, 0))"
+  - "SetColor(baseLine, \"#475569\")"
+  - "SetLineThickness(baseLine, 3)"
+  - "ShowLabel(baseLine, false)"
+  - "ptsE = Sequence((2 - 1/k, 0), k, 1, 24)"
+  - "SetColor(ptsE, \"#334155\")"
   - "SetPointSize(ptsE, 4)"
-  - "SetConditionToShowObject(ptsE, mode == 1)"
-  - "supPt = (2, 0)"
-  - "SetColor(supPt, \"#2563eb\")"
-  - "SetPointSize(supPt, 6)"
-  - "SetConditionToShowObject(supPt, mode == 1)"
-  - "winE = Segment((2 - eps, 0.15), (2, 0.15))"
+  - "ShowLabel(ptsE, false)"
+  - "SupPt = (2, 0)"
+  - "SetColor(SupPt, \"#2563eb\")"
+  - "SetPointSize(SupPt, 7)"
+  - "SetCaption(SupPt, \"sup E = 2\")"
+  - "SetLabelMode(SupPt, 3)"
+  - "winE = Segment((2 - eps, 0.85), (2, 0.85))"
   - "SetColor(winE, \"#d97706\")"
-  - "SetLineThickness(winE, 7)"
-  - "SetConditionToShowObject(winE, mode == 1)"
-  - "thrLine = Segment((2 - eps, -0.15), (2 - eps, 1.2))"
+  - "SetLineThickness(winE, 6)"
+  - "ShowLabel(winE, false)"
+  - "thrLine = Segment((2 - eps, -0.15), (2 - eps, 1.95))"
   - "SetColor(thrLine, \"#d97706\")"
   - "SetLineStyle(thrLine, 1)"
-  - "SetConditionToShowObject(thrLine, mode == 1)"
+  - "SetLineThickness(thrLine, 3)"
+  - "ShowLabel(thrLine, false)"
   - "W = (2 - 1 / (floor(1 / eps) + 1), 0)"
   - "SetColor(W, \"#059669\")"
-  - "SetPointSize(W, 6)"
+  - "SetPointSize(W, 8)"
+  - "SetCaption(W, \"w\")"
+  - "SetLabelMode(W, 3)"
+  - "wStem = Segment(W, (x(W), 0.85))"
+  - "SetColor(wStem, \"#059669\")"
+  - "SetLineStyle(wStem, 1)"
+  - "SetLineThickness(wStem, 3)"
+  - "ShowLabel(wStem, false)"
+  - "lblE = Text(\"E = \\{2 - 1/m : m \\in \\mathbb{N}\\}\", (0.08, 2.08), false, true)"
+  - "lblThr = Text(\"2 - \\varepsilon\", (2 - eps - 0.12, 1.55), false, true)"
+  - "SetColor(lblE, \"#1e293b\")"
+  - "SetColor(lblThr, \"#b45309\")"
+  - "SetConditionToShowObject(epsBand, mode == 1)"
+  - "SetConditionToShowObject(supWall, mode == 1)"
+  - "SetConditionToShowObject(baseLine, mode == 1)"
+  - "SetConditionToShowObject(ptsE, mode == 1)"
+  - "SetConditionToShowObject(SupPt, mode == 1)"
+  - "SetConditionToShowObject(winE, mode == 1)"
+  - "SetConditionToShowObject(thrLine, mode == 1)"
   - "SetConditionToShowObject(W, mode == 1)"
-  - "curveF = Curve(t, t^2, t, 0, 1.65)"
+  - "SetConditionToShowObject(wStem, mode == 1)"
+  - "SetConditionToShowObject(lblE, mode == 1)"
+  - "SetConditionToShowObject(lblThr, mode == 1)"
+  - "curveF = Curve(t, t^2, t, 0, 1.62)"
   - "SetColor(curveF, \"#2563eb\")"
   - "SetLineThickness(curveF, 5)"
-  - "SetConditionToShowObject(curveF, mode == 2)"
-  - "targetLine = Segment((0, 2), (2.1, 2))"
+  - "ShowLabel(curveF, false)"
+  - "targetLine = Segment((0, 2), (2.2, 2))"
   - "SetColor(targetLine, \"#dc2626\")"
   - "SetLineThickness(targetLine, 3)"
   - "SetLineStyle(targetLine, 1)"
-  - "SetConditionToShowObject(targetLine, mode == 2)"
+  - "ShowLabel(targetLine, false)"
   - "h = (2 - y0^2) / (2 * (y0 + 1))"
   - "Py = (y0, y0^2)"
   - "SetColor(Py, \"#d97706\")"
-  - "SetPointSize(Py, 6)"
-  - "SetConditionToShowObject(Py, mode == 2)"
+  - "SetPointSize(Py, 7)"
+  - "SetCaption(Py, \"(y, y²)\")"
+  - "SetLabelMode(Py, 3)"
   - "Pstep = (y0 + h, (y0 + h)^2)"
   - "SetColor(Pstep, \"#059669\")"
-  - "SetPointSize(Pstep, 6)"
-  - "SetConditionToShowObject(Pstep, mode == 2)"
+  - "SetPointSize(Pstep, 7)"
+  - "SetCaption(Pstep, \"(y+h, (y+h)²)\")"
+  - "SetLabelMode(Pstep, 3)"
   - "Proot = (sqrt(2), 2)"
   - "SetColor(Proot, \"#7c3aed\")"
-  - "SetPointSize(Proot, 5)"
-  - "SetConditionToShowObject(Proot, mode == 2)"
+  - "SetPointSize(Proot, 6)"
+  - "SetCaption(Proot, \"(√2, 2)\")"
+  - "SetLabelMode(Proot, 3)"
+  - "boundSeg = Segment(Py, (y0 + h, 2))"
+  - "SetColor(boundSeg, \"#d97706\")"
+  - "SetLineStyle(boundSeg, 1)"
+  - "SetLineThickness(boundSeg, 3)"
+  - "ShowLabel(boundSeg, false)"
   - "gapY = Segment((0, y0^2), (0, 2))"
   - "SetColor(gapY, \"#dc2626\")"
-  - "SetLineThickness(gapY, 8)"
-  - "SetConditionToShowObject(gapY, mode == 2)"
+  - "SetLineThickness(gapY, 7)"
+  - "ShowLabel(gapY, false)"
   - "stepX = Segment((y0, 0), (y0 + h, 0))"
   - "SetColor(stepX, \"#059669\")"
-  - "SetLineThickness(stepX, 8)"
-  - "SetConditionToShowObject(stepX, mode == 2)"
+  - "SetLineThickness(stepX, 7)"
+  - "ShowLabel(stepX, false)"
   - "drop1 = Segment((y0, 0), Py)"
   - "SetColor(drop1, \"#94a3b8\")"
   - "SetLineStyle(drop1, 1)"
-  - "SetConditionToShowObject(drop1, mode == 2)"
+  - "ShowLabel(drop1, false)"
   - "drop2 = Segment((y0 + h, 0), Pstep)"
   - "SetColor(drop2, \"#059669\")"
   - "SetLineStyle(drop2, 1)"
+  - "ShowLabel(drop2, false)"
+  - "lblM2 = Text(\"h = \\frac{2 - y^2}{2(y + 1)} \\implies (y + h)^2 < 2\", (0.08, 2.46), false, true)"
+  - "lblF = Text(\"f(t) = t^2\", (1.66, 2.42), false, true)"
+  - "SetColor(lblM2, \"#1e293b\")"
+  - "SetColor(lblF, \"#1d4ed8\")"
+  - "SetConditionToShowObject(curveF, mode == 2)"
+  - "SetConditionToShowObject(targetLine, mode == 2)"
+  - "SetConditionToShowObject(Py, mode == 2)"
+  - "SetConditionToShowObject(Pstep, mode == 2)"
+  - "SetConditionToShowObject(Proot, mode == 2)"
+  - "SetConditionToShowObject(boundSeg, mode == 2)"
+  - "SetConditionToShowObject(gapY, mode == 2)"
+  - "SetConditionToShowObject(stepX, mode == 2)"
+  - "SetConditionToShowObject(drop1, mode == 2)"
   - "SetConditionToShowObject(drop2, mode == 2)"
-  - "ZoomIn(-0.25, -0.35, 2.35, 2.45)"
+  - "SetConditionToShowObject(lblM2, mode == 2)"
+  - "SetConditionToShowObject(lblF, mode == 2)"
 
 # --- LAB-ENHANCED-START ---
-bounds: [-0.25, 2.35, -0.35, 2.45]
+bounds: [-0.22, 2.32, -0.32, 2.90]
 summary: 'نمایش تعاملی مشخصهٔ اپسیلونی سوپریمم روی {2 - 1/m} و گام دوجمله‌ای y + h در قضیهٔ ۱.۲۱ رودین'
 watch: ["mode", "eps", "y0"]
 controls:
@@ -225,7 +288,7 @@ presets:
   - id: nudge-start
     label: 'گام از $y=1.00$'
     set: { mode: 2, y0: 1.0 }
-    note: 'با وجود شکاف بزرگ $2 - y^2 = 1$، نقطهٔ سبز $(y + h)^2$ اکیداً زیر $2$ می‌ماند.'
+    note: 'وتر خطی به شیب $2(y+1)$ بالای سهمی می‌ماند و $(y + h)^2 < 2$ را تضمین می‌کند.'
   - id: nudge-near
     label: 'نزدیک $\sqrt{2}$ ($y=1.35$)'
     set: { mode: 2, y0: 1.35 }
@@ -248,9 +311,9 @@ missions:
     check: "mode == 2 && (2 - y0*y0) < 0.20"
     success: 'عالی! حتی در آستانهٔ $\sqrt{2}$ نیز کران $(y+h)^2 < 2$ حفظ می‌شود.'
 # --- LAB-ENHANCED-END ---
-caption: 'حالت ۱: شاهد اپسیلونی درون $E = \{2 - 1/m\}$. حالت ۲: حاشیهٔ دوجمله‌ای $(y + h)^2 < 2$ در قضیهٔ ۱.۲۱ رودین.'
+caption: 'حالت ۱: باند اپسیلونی و شاهد درون $E = \{2 - 1/m\}$. حالت ۲: حاشیهٔ دوجمله‌ای $(y + h)^2 < 2$ و وتر کران‌دار در قضیهٔ ۱.۲۱ رودین.'
 explain:
-  - text: 'انتخاب $m_0 = \lfloor 1/\varepsilon \rfloor + 1$ تضمین می‌کند $2 - 1/m_0 > 2 - \varepsilon$ و کوچک‌ترین کران بالا بودن $2$ را نشان می‌دهد.'
+  - text: 'نوار کهربایی $(2-\varepsilon, 2)$ همواره شاهد سبز $w = 2 - 1/m_0 \in E$ را شکار می‌کند.'
     color: '#059669'
     style: dot
     tag: 'حالت ۱'
@@ -259,13 +322,13 @@ explain:
   - text: 'شکاف قرمز عمودی $(y^2, 2)$ اندازهٔ گام افقی $h = \frac{2 - y^2}{2(y + 1)} < 1$ را تعیین می‌کند.'
     color: '#dc2626'
     style: line
-    tag: 'حالت ۲'
+    tag: 'شکاف'
     when: 'mode == 2'
     set: { mode: 2, y0: 1.0 }
-  - text: 'از آنجا که $(y + h)^2 - y^2 < 2h(y + 1) = 2 - y^2$، نقطهٔ سبز $(y + h,\, (y + h)^2)$ اکیداً پایین‌تر از خط $2$ می‌ماند.'
-    color: '#059669'
-    style: dot
-    tag: 'نتیجه'
+  - text: 'وتر خط‌چین کهربایی به شیب $2(y+1)$ نشان می‌دهد چرا $(y+h)^2$ اکیداً زیر خط $2$ می‌ماند.'
+    color: '#d97706'
+    style: dashed
+    tag: 'کران خطی'
     when: 'mode == 2'
     set: { mode: 2, y0: 1.35 }
 ```

@@ -84,54 +84,102 @@ appName: geometry
 width: 800
 height: 480
 language: en
+equalAxes: true
 showToolBar: false
 showAlgebraInput: false
-showResetIcon: true
+showResetIcon: false
 showZoomButtons: true
 preventFocus: true
+posterState: { m: 2, showEquiv: 1 }
 
 commands:
   - "m = Slider(1, 3, 1)"
   - "SetValue(m, 2)"
+  - "SetVisibleInView(m, 1, false)"
+  - "showEquiv = Slider(0, 1, 1)"
+  - "SetValue(showEquiv, 0)"
+  - "SetVisibleInView(showEquiv, 1, false)"
   - "ShowAxes(true)"
   - "ShowGrid(true)"
   - "ref1 = Polygon((1, 0), (0, 1), (-1, 0), (0, -1))"
   - "SetColor(ref1, \"#94a3b8\")"
   - "SetFilling(ref1, 0)"
   - "SetLineThickness(ref1, 2)"
+  - "ShowLabel(ref1, false)"
   - "ref2 = Circle((0, 0), 1)"
   - "SetColor(ref2, \"#94a3b8\")"
   - "SetFilling(ref2, 0)"
   - "SetLineThickness(ref2, 2)"
+  - "ShowLabel(ref2, false)"
   - "refMax = Polygon((1, 1), (-1, 1), (-1, -1), (1, -1))"
   - "SetColor(refMax, \"#94a3b8\")"
   - "SetFilling(refMax, 0)"
   - "SetLineThickness(refMax, 2)"
+  - "ShowLabel(refMax, false)"
   - "ball1 = Polygon((1, 0), (0, 1), (-1, 0), (0, -1))"
   - "SetColor(ball1, \"#d97706\")"
-  - "SetFilling(ball1, 0.35)"
+  - "SetFilling(ball1, 0.34)"
   - "SetLineThickness(ball1, 5)"
+  - "ShowLabel(ball1, false)"
   - "SetConditionToShowObject(ball1, m == 1)"
   - "ball2 = Circle((0, 0), 1)"
   - "SetColor(ball2, \"#2563eb\")"
-  - "SetFilling(ball2, 0.30)"
+  - "SetFilling(ball2, 0.28)"
   - "SetLineThickness(ball2, 5)"
+  - "ShowLabel(ball2, false)"
   - "SetConditionToShowObject(ball2, m == 2)"
   - "ballMax = Polygon((1, 1), (-1, 1), (-1, -1), (1, -1))"
   - "SetColor(ballMax, \"#059669\")"
-  - "SetFilling(ballMax, 0.25)"
+  - "SetFilling(ballMax, 0.24)"
   - "SetLineThickness(ballMax, 5)"
+  - "ShowLabel(ballMax, false)"
   - "SetConditionToShowObject(ballMax, m == 3)"
+  - "eq1 = Circle((0, 0), 1/sqrt(2))"
+  - "SetColor(eq1, \"#0f766e\")"
+  - "SetLineStyle(eq1, 1)"
+  - "SetLineThickness(eq1, 4)"
+  - "SetFilling(eq1, 0.08)"
+  - "ShowLabel(eq1, false)"
+  - "SetConditionToShowObject(eq1, showEquiv == 1 && m == 1)"
+  - "eq2 = Polygon((1/sqrt(2), 1/sqrt(2)), (-1/sqrt(2), 1/sqrt(2)), (-1/sqrt(2), -1/sqrt(2)), (1/sqrt(2), -1/sqrt(2)))"
+  - "SetColor(eq2, \"#0f766e\")"
+  - "SetLineStyle(eq2, 1)"
+  - "SetLineThickness(eq2, 4)"
+  - "SetFilling(eq2, 0.08)"
+  - "ShowLabel(eq2, false)"
+  - "SetConditionToShowObject(eq2, showEquiv == 1 && m == 2)"
+  - "eq3 = Polygon((1, 0), (0, 1), (-1, 0), (0, -1))"
+  - "SetColor(eq3, \"#0f766e\")"
+  - "SetLineStyle(eq3, 1)"
+  - "SetLineThickness(eq3, 4)"
+  - "SetFilling(eq3, 0.08)"
+  - "ShowLabel(eq3, false)"
+  - "SetConditionToShowObject(eq3, showEquiv == 1 && m == 3)"
   - "P = (0.7, 0.7)"
   - "SetColor(P, \"#dc2626\")"
+  - "SetPointSize(P, 7)"
+  - "ShowLabel(P, false)"
+  - "SetFixed(P, true, false)"
   - "Q = (0.8, 0.8)"
   - "SetColor(Q, \"#7c3aed\")"
-  - "ZoomIn(-1.6, -1.6, 1.6, 1.6)"
+  - "SetPointSize(Q, 7)"
+  - "ShowLabel(Q, false)"
+  - "SetFixed(Q, true, false)"
+  - "lblB1 = Text(\"B_1\", (-0.54, 0.56), false, true)"
+  - "lblB2 = Text(\"B_2\", (-0.86, 0.82), false, true)"
+  - "lblBi = Text(\"B_\\infty\", (-1.24, 1.08), false, true)"
+  - "SetColor(lblB1, \"#b45309\")"
+  - "SetColor(lblB2, \"#1d4ed8\")"
+  - "SetColor(lblBi, \"#047857\")"
+  - "lblP = Text(\"P(0.7, 0.7)\", (0.14, 0.56), false, true)"
+  - "lblQ = Text(\"Q(0.8, 0.8)\", (0.87, 0.84), false, true)"
+  - "SetColor(lblP, \"#b91c1c\")"
+  - "SetColor(lblQ, \"#6d28d9\")"
 
 # --- LAB-ENHANCED-START ---
-bounds: [-1.45, 1.45, -1.45, 1.45]
-summary: 'مقایسهٔ توپولوژیک گوی‌های واحد د1 (لوزی)، د2 (قرص اقلیدسی) و دی‌بی‌نهایت (مربع) در R^2'
-watch: ["m"]
+bounds: [-1.42, 1.42, -1.38, 1.38]
+summary: 'مقایسهٔ توپولوژیک گوی‌های واحد هم‌مقیاس l1، l2 و l-infinity در R^2 با نمایش هم‌ارزی هنج‌ها'
+watch: ["m", "showEquiv"]
 controls:
   - name: m
     type: segmented
@@ -139,8 +187,12 @@ controls:
     default: 2
     options:
       - { value: 1, label: '$\ell^1$ (لوزی)' }
-      - { value: 2, label: '$\ell^2$ (اقلیدسی)' }
+      - { value: 2, label: '$\ell^2$ (دایره)' }
       - { value: 3, label: '$\ell^\infty$ (مربع)' }
+  - name: showEquiv
+    type: toggle
+    label: 'نمایش گوی محاطی هم‌ارزی توپولوژیک'
+    default: 0
 readouts:
   - label: 'هنج و گوی واحد فعال'
     vars: ["m"]
@@ -154,6 +206,13 @@ readouts:
       - { value: 1, text: '$P=(0.7,0.7) \notin B_1$ و $Q=(0.8,0.8) \notin B_1$' }
       - { value: 2, text: '$P \in B_2$ ($\sqrt{0.98}<1$)، اما $Q \notin B_2$' }
       - { value: 3, text: 'هر دو نقطهٔ $P$ و $Q$ درون $B_\infty$ هستند' }
+  - label: 'شمول محاطی (هم‌ارزی)'
+    vars: ["m", "showEquiv"]
+    visibleWhen: "showEquiv == 1"
+    cases:
+      - { value: 1, text: '$B_2(0, 1/\sqrt{2}) \subset B_1(0, 1)$' }
+      - { value: 2, text: '$B_\infty(0, 1/\sqrt{2}) \subset B_2(0, 1)$' }
+      - { value: 3, text: '$B_1(0, 1) \subset B_\infty(0, 1)$' }
 presets:
   - id: l1
     label: 'گوی واحد $\ell^1$'
@@ -167,31 +226,53 @@ presets:
     label: 'گوی واحد $\ell^\infty$'
     set: { m: 3 }
     note: 'مربع سوپریمم هر دو گوی دیگر را در بر می‌گیرد.'
+poe:
+  prompt: 'کدام گوی واحد نقطهٔ $P = (0.7, 0.7)$ را در بر می‌گیرد اما نقطهٔ $Q = (0.8, 0.8)$ را بیرون می‌گذارد؟'
+  type: choice
+  expected: 'l2'
+  options:
+    - { value: 'l1', label: 'فقط لوزی $\ell^1$' }
+    - { value: 'l2', label: 'قرص اقلیدسی $\ell^2$' }
+    - { value: 'linf', label: 'مربع سوپریمم $\ell^\infty$' }
+  revealNote: '$d_2(P, 0) = \sqrt{0.98} \approx 0.99 < 1$ و $d_2(Q, 0) = \sqrt{1.28} \approx 1.13 > 1$.'
+missions:
+  - id: sep-l2
+    title: 'تفکیک $P$ از $Q$'
+    prompt: 'هنج صفحه را روی $\ell^2$ بگذارید تا دایره دقیقاً از میان $P$ و $Q$ عبور کند.'
+    check: "m == 2"
+    success: 'درست! تنها گوی اقلیدسی $P$ را می‌پوشاند و $Q$ را بیرون می‌گذارد.'
+  - id: equiv-check
+    title: 'شهود هم‌ارزی توپولوژیک'
+    prompt: 'کلید «نمایش گوی محاطی هم‌ارزی توپولوژیک» را روشن کنید.'
+    check: "showEquiv == 1"
+    success: 'عالی! هر گوی یک گوی مقیاس‌شده از هنج دیگر را در خود جای می‌دهد؛ پس توپولوژی هر سه یکسان است.'
 # --- LAB-ENHANCED-END ---
-caption: 'گوی‌های واحد تودرتو در صفحهٔ $\mathbb{R}^2$ برای لوزی متریک $d_1$، قرص اقلیدسی $d_2$ و مربع متریک $d_\infty$'
+caption: 'گوی‌های واحد تودرتو با تناسب دقیق ۱:۱ در $\mathbb{R}^2$: لوزی $d_1$، قرص اقلیدسی $d_2$ و مربع $d_\infty$'
 explain:
-  - text: 'گوی واحد $\ell^1$ (لوزی کهربایی): $|x| + |y| < 1$؛ کوچک‌ترین گوی که از $P$ و $Q$ نمی‌گذرد.'
+  - text: 'گوی واحد $\ell^1$ (لوزی کهربایی): $|x| + |y| < 1$؛ هر دو نقطهٔ $P$ و $Q$ بیرون آن‌اند.'
     color: '#d97706'
     style: line
     tag: '$\ell^1$'
     when: 'm == 1'
     set: { m: 1 }
-  - text: 'گوی واحد اقلیدسی $\ell^2$ (قرص آبی): $B_1(\mathbf{0}, 1) \subset B_2(\mathbf{0}, 1) \subset B_\infty(\mathbf{0}, 1)$.'
+  - text: 'گوی واحد اقلیدسی $\ell^2$ (قرص آبی): $B_1 \subset B_2 \subset B_\infty$ که دقیقاً $P$ را از $Q$ جدا می‌کند.'
     color: '#2563eb'
     style: line
     tag: '$\ell^2$'
     when: 'm == 2'
     set: { m: 2 }
-  - text: 'گوی واحد سوپریمم $\ell^\infty$ (مربع سبز): $\max(|x|, |y|) < 1$ که هر دو نقطهٔ آزمون را در بر می‌گیرد.'
+  - text: 'گوی واحد سوپریمم $\ell^\infty$ (مربع سبز): $\max(|x|, |y|) < 1$ که هر دو نقطهٔ آزمون را می‌پوشاند.'
     color: '#059669'
     style: line
     tag: '$\ell^\infty$'
     when: 'm == 3'
     set: { m: 3 }
-  - text: 'نقطهٔ آزمون $P = (0.7, 0.7)$ (قرمز) درون $B_2$ و $B_\infty$ اما بیرون $B_1$ است؛ نقطهٔ $Q = (0.8, 0.8)$ (بنفش) تنها درون $B_\infty$ جای دارد.'
-    color: '#dc2626'
-    style: dot
-    tag: '$P, Q$'
+  - text: 'خط‌چین فیروزه‌ای گوی مقیاس‌شدهٔ محاطی را نشان می‌دهد (اثبات هندسی هم‌ارزی هنج‌ها).'
+    color: '#0f766e'
+    style: dashed
+    tag: 'هم‌ارزی'
+    when: 'showEquiv == 1'
+    set: { m: 2, showEquiv: 1 }
 ```
 :::
 ::::

@@ -88,13 +88,39 @@ height: 480
 language: en
 showToolBar: false
 showAlgebraInput: false
-showResetIcon: true
+showResetIcon: false
 showZoomButtons: true
 preventFocus: true
+posterState: { n: 4 }
 
 commands:
   - "n = Slider(0, 4, 1)"
   - "SetValue(n, 2)"
+  - "SetVisibleInView(n, 1, false)"
+  - "ShowAxes(false)"
+  - "ShowGrid(false)"
+  - "remMid = Polygon((1/3, -0.32), (2/3, -0.32), (2/3, 3.65), (1/3, 3.65))"
+  - "SetColor(remMid, \"#ef4444\")"
+  - "SetFilling(remMid, 0.08)"
+  - "SetLineThickness(remMid, 1)"
+  - "ShowLabel(remMid, false)"
+  - "SetConditionToShowObject(remMid, n >= 1)"
+  - "g0 = Segment((0, -0.45), (0, 4.15))"
+  - "g1 = Segment((1/3, -0.45), (1/3, 4.15))"
+  - "g2 = Segment((2/3, -0.45), (2/3, 4.15))"
+  - "g3 = Segment((1, -0.45), (1, 4.15))"
+  - "SetColor(g0, \"#cbd5e1\")"
+  - "SetColor(g1, \"#cbd5e1\")"
+  - "SetColor(g2, \"#cbd5e1\")"
+  - "SetColor(g3, \"#cbd5e1\")"
+  - "SetLineStyle(g0, 1)"
+  - "SetLineStyle(g1, 1)"
+  - "SetLineStyle(g2, 1)"
+  - "SetLineStyle(g3, 1)"
+  - "ShowLabel(g0, false)"
+  - "ShowLabel(g1, false)"
+  - "ShowLabel(g2, false)"
+  - "ShowLabel(g3, false)"
   - "L0 = {0}"
   - "L1 = {0, 2/3}"
   - "L2 = {0, 2/9, 6/9, 8/9}"
@@ -110,20 +136,60 @@ commands:
   - "SetColor(E2, \"#0284c7\")"
   - "SetColor(E3, \"#059669\")"
   - "SetColor(E4, \"#7c3aed\")"
-  - "SetLineThickness(E0, 7)"
-  - "SetLineThickness(E1, 7)"
-  - "SetLineThickness(E2, 7)"
-  - "SetLineThickness(E3, 7)"
-  - "SetLineThickness(E4, 7)"
+  - "SetLineThickness(E0, 8)"
+  - "SetLineThickness(E1, 8)"
+  - "SetLineThickness(E2, 8)"
+  - "SetLineThickness(E3, 8)"
+  - "SetLineThickness(E4, 8)"
+  - "ShowLabel(E0, false)"
+  - "ShowLabel(E1, false)"
+  - "ShowLabel(E2, false)"
+  - "ShowLabel(E3, false)"
+  - "ShowLabel(E4, false)"
   - "SetConditionToShowObject(E1, n >= 1)"
   - "SetConditionToShowObject(E2, n >= 2)"
   - "SetConditionToShowObject(E3, n >= 3)"
   - "SetConditionToShowObject(E4, n >= 4)"
-  - "ZoomIn(-0.08, -0.6, 1.08, 4.6)"
+  - "tE0 = Text(\"E_0\", (-0.11, 3.92), false, true)"
+  - "tE1 = Text(\"E_1\", (-0.11, 2.92), false, true)"
+  - "tE2 = Text(\"E_2\", (-0.11, 1.92), false, true)"
+  - "tE3 = Text(\"E_3\", (-0.11, 0.92), false, true)"
+  - "tE4 = Text(\"E_4\", (-0.11, -0.08), false, true)"
+  - "tL0 = Text(\"1\", (1.04, 3.92), false, true)"
+  - "tL1 = Text(\"\\frac{2}{3}\", (1.04, 2.92), false, true)"
+  - "tL2 = Text(\"\\frac{4}{9}\", (1.04, 1.92), false, true)"
+  - "tL3 = Text(\"\\frac{8}{27}\", (1.04, 0.92), false, true)"
+  - "tL4 = Text(\"\\frac{16}{81}\", (1.04, -0.08), false, true)"
+  - "tRem = Text(\"\\text{removed } (1/3,\\, 2/3)\", (0.375, 3.30), false, true)"
+  - "SetColor(tRem, \"#b91c1c\")"
+  - "SetConditionToShowObject(tE1, n >= 1)"
+  - "SetConditionToShowObject(tE2, n >= 2)"
+  - "SetConditionToShowObject(tE3, n >= 3)"
+  - "SetConditionToShowObject(tE4, n >= 4)"
+  - "SetConditionToShowObject(tL1, n >= 1)"
+  - "SetConditionToShowObject(tL2, n >= 2)"
+  - "SetConditionToShowObject(tL3, n >= 3)"
+  - "SetConditionToShowObject(tL4, n >= 4)"
+  - "SetConditionToShowObject(tRem, n >= 1)"
+  - "ruler = Segment((0, -0.46), (1, -0.46))"
+  - "SetColor(ruler, \"#475569\")"
+  - "SetLineThickness(ruler, 3)"
+  - "ShowLabel(ruler, false)"
+  - "rTicks = Sequence(Segment((k/9, -0.53), (k/9, -0.39)), k, 0, 9)"
+  - "SetColor(rTicks, \"#475569\")"
+  - "ShowLabel(rTicks, false)"
+  - "rl0 = Text(\"0\", (-0.015, -0.82), false, true)"
+  - "rl1 = Text(\"1/9\", (0.078, -0.82), false, true)"
+  - "rl2 = Text(\"2/9\", (0.188, -0.82), false, true)"
+  - "rl3 = Text(\"1/3\", (0.302, -0.82), false, true)"
+  - "rl6 = Text(\"2/3\", (0.635, -0.82), false, true)"
+  - "rl7 = Text(\"7/9\", (0.745, -0.82), false, true)"
+  - "rl8 = Text(\"8/9\", (0.855, -0.82), false, true)"
+  - "rl9 = Text(\"1\", (0.985, -0.82), false, true)"
 
 # --- LAB-ENHANCED-START ---
-bounds: [-0.08, 1.08, -0.6, 4.6]
-summary: 'نمایش تعاملی مراحل E0 تا E4 ساخت ثلث میانی مجموعهٔ کانتور و کاهش طول (2/3)^n'
+bounds: [-0.16, 1.15, -1.05, 4.55]
+summary: 'نمایش تعاملی مراحل E0 تا E4 ساخت ثلث میانی مجموعهٔ کانتور با خط‌کش سه‌تایی و ستون طول کل'
 watch: ["n"]
 controls:
   - name: n
@@ -139,7 +205,7 @@ controls:
 readouts:
   - label: 'شمار بازه‌ها'
     vars: ["n"]
-    formula: '2^{{n:d}} = {2^n:d}'
+    formula: '2^{n:d} = {2^n:d}'
     unit: 'بازه'
     accent: '#2563eb'
   - label: 'طول هر بازه'
@@ -148,7 +214,7 @@ readouts:
     accent: '#059669'
   - label: 'طول کل باقی‌مانده'
     vars: ["n"]
-    formula: '\left(\frac{2}{3}\right)^{{n:d}} \approx {(2/3)^n:.4f}'
+    formula: '\left(\frac{2}{3}\right)^{n:d} \approx {(2/3)^n:.4f}'
     accent: '#7c3aed'
 presets:
   - id: step-0
@@ -171,23 +237,40 @@ presets:
     label: 'گام $n=4$'
     set: { n: 4 }
     note: 'شانزده بازهٔ به طول $1/81$ و طول کل $16/81 \approx 0.1975$.'
+poe:
+  prompt: 'در پایان مرحلهٔ $E_4$، دقیقاً چند بازهٔ بستهٔ مجزا در مجموعهٔ کانتور باقی می‌ماند؟'
+  type: number
+  expected: 16
+  tolerance: 0
+  revealNote: 'در هر مرحله شمار بازه‌ها دو برابر می‌شود؛ پس در $E_4$ دقیقاً $2^4 = 16$ بازه به طول $1/81$ باقی می‌ماند.'
+missions:
+  - id: stage-1
+    title: 'نخستین حذف ثلث میانی'
+    prompt: 'لغزنده را روی $n = 1$ قرار دهید تا حذف $(1/3, 2/3)$ و حفظ نقاط مرزی آشکار شود.'
+    check: "n == 1"
+    success: 'درست! نقاط $1/3$ و $2/3$ دست‌نخورده روی خط‌های راهنما باقی می‌مانند.'
+  - id: stage-4
+    title: 'رسیدن به غبار $E_4$'
+    prompt: 'مراحل حذف را تا $n = 4$ پیش ببرید تا ۱۶ بازهٔ به طول $1/81$ نمایان شوند.'
+    check: "n == 4"
+    success: 'عالی! طول کل به $16/81 \approx 0.1975$ کاهش یافت، اما نقاط پایانی همه زنده‌اند.'
 # --- LAB-ENHANCED-END ---
-caption: 'مراحل تودرتوی $E_0$ تا $E_4$ در ساخت ثلث میانی مجموعهٔ کانتور با چیدمان عمودی'
+caption: 'مراحل تودرتوی $E_0$ تا $E_4$ در ساخت ثلث میانی مجموعهٔ کانتور با خط‌کش مبنای سه و ستون طول کل'
 explain:
-  - text: 'هر ردیف افقی $y = 4 - k$ بازه‌های بستهٔ $2^k$-گانهٔ مرحلهٔ $E_k$ را هر یک به طول $3^{-k}$ نمایش می‌دهد.'
+  - text: 'هر ردیف افقی $E_k$ شامل $2^k$ بازهٔ بسته به طول $3^{-k}$ است؛ مقدار سمت راست طول کل $(2/3)^k$ را نشان می‌دهد.'
     color: '#1e293b'
     style: line
     tag: 'ردیف $E_k$'
     set: { n: 2 }
-  - text: 'هر نقطهٔ پایانیِ چپ در $L_k$ دارای بسط در مبنای سه تنها با ارقام $0$ و $2$ است.'
-    color: '#2563eb'
-    style: line
-    tag: 'مبنای سه'
+  - text: 'باند قرمز شفاف نخستین ثلث بازِ حذف‌شده $(1/3, 2/3)$ را نشان می‌دهد که هرگز به مجموعه بازنمی‌گردد.'
+    color: '#ef4444'
+    style: square
+    tag: 'بخش حذف‌شده'
     set: { n: 1 }
-  - text: 'هر نقطهٔ پایانی که در مرحلهٔ $k$ ساخته می‌شود در همهٔ مراحل بعدی به‌صورت عمودی باقی می‌ماند و وارد اشتراک $P$ می‌شود.'
+  - text: 'خط‌چین‌های عمودی نشان می‌دهند نقاط پایانی $0, 1/3, 2/3, 1$ در تمام مراحل بعدی باقی می‌مانند.'
     color: '#059669'
-    style: line
-    tag: 'اشتراک $P$'
+    style: dashed
+    tag: 'نقاط مرزی'
     set: { n: 4 }
 ```
 :::

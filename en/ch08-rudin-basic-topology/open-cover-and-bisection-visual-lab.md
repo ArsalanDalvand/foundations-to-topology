@@ -79,55 +79,181 @@ Step the open-cover index $N$ and bisection depth $k$ with the controls below:
 id: "open-cover-lab"
 appName: geometry
 width: 800
-height: 440
+height: 480
 language: en
 showToolBar: false
 showAlgebraInput: false
-showResetIcon: true
+showResetIcon: false
 showZoomButtons: true
 preventFocus: true
+posterState: { N: 4, k: 4 }
 
 commands:
-  - "N = Slider(2, 25, 1)"
+  - "N = Slider(2, 30, 1)"
   - "SetValue(N, 3)"
+  - "SetVisibleInView(N, 1, false)"
   - "k = Slider(0, 4, 1)"
   - "SetValue(k, 2)"
-  - "Target = Segment((0, 2.5), (1, 2.5))"
-  - "Covered = Segment((1/N, 2.0), (1, 2.0))"
-  - "Escaped = Segment((0, 1.6), (1/N, 1.6))"
-  - "P = (1/(2*N), 2.5)"
-  - "Box0 = Segment((0, 0.8), (1, 0.8))"
+  - "SetVisibleInView(k, 1, false)"
+  - "ShowAxes(false)"
+  - "ShowGrid(false)"
+  - "divLine = Segment((-0.12, 1.30), (1.10, 1.30))"
+  - "SetColor(divLine, \"#cbd5e1\")"
+  - "SetLineStyle(divLine, 1)"
+  - "SetLineThickness(divLine, 2)"
+  - "ShowLabel(divLine, false)"
+  - "lblTop = Text(\"(0, 1): \\; \\mathcal{U} = \\{(1/n, 1) : n \\ge 2\\}\", (-0.11, 2.94), false, true)"
+  - "SetColor(lblTop, \"#1e293b\")"
+  - "escZone = Polygon((0, 1.54), (1/N, 1.54), (1/N, 2.58), (0, 2.58))"
+  - "SetColor(escZone, \"#ef4444\")"
+  - "SetFilling(escZone, 0.13)"
+  - "SetLineThickness(escZone, 1)"
+  - "ShowLabel(escZone, false)"
+  - "covZone = Polygon((1/N, 1.92), (1, 1.92), (1, 2.18), (1/N, 2.18))"
+  - "SetColor(covZone, \"#059669\")"
+  - "SetFilling(covZone, 0.14)"
+  - "SetLineThickness(covZone, 1)"
+  - "ShowLabel(covZone, false)"
+  - "Target = Segment((0, 2.48), (1, 2.48))"
+  - "SetColor(Target, \"#475569\")"
+  - "SetLineThickness(Target, 5)"
+  - "ShowLabel(Target, false)"
+  - "OpenL = (0, 2.48)"
+  - "OpenR = (1, 2.48)"
+  - "SetColor(OpenL, \"#475569\")"
+  - "SetColor(OpenR, \"#475569\")"
+  - "SetPointStyle(OpenL, 2)"
+  - "SetPointStyle(OpenR, 2)"
+  - "SetPointSize(OpenL, 6)"
+  - "SetPointSize(OpenR, 6)"
+  - "ShowLabel(OpenL, false)"
+  - "ShowLabel(OpenR, false)"
+  - "Covered = Segment((1/N, 2.05), (1, 2.05))"
+  - "SetColor(Covered, \"#059669\")"
+  - "SetLineThickness(Covered, 8)"
+  - "ShowLabel(Covered, false)"
+  - "CovL = (1/N, 2.05)"
+  - "CovR = (1, 2.05)"
+  - "SetColor(CovL, \"#059669\")"
+  - "SetColor(CovR, \"#059669\")"
+  - "SetPointStyle(CovL, 2)"
+  - "SetPointStyle(CovR, 2)"
+  - "SetPointSize(CovL, 6)"
+  - "SetPointSize(CovR, 6)"
+  - "ShowLabel(CovL, false)"
+  - "ShowLabel(CovR, false)"
+  - "Escaped = Segment((0, 1.66), (1/N, 1.66))"
+  - "SetColor(Escaped, \"#dc2626\")"
+  - "SetLineThickness(Escaped, 7)"
+  - "ShowLabel(Escaped, false)"
+  - "P = (1/(2*N), 2.48)"
+  - "SetColor(P, \"#dc2626\")"
+  - "SetPointSize(P, 7)"
+  - "ShowLabel(P, false)"
+  - "pDrop = Segment(P, (1/(2*N), 1.66))"
+  - "SetColor(pDrop, \"#dc2626\")"
+  - "SetLineStyle(pDrop, 1)"
+  - "SetLineThickness(pDrop, 2)"
+  - "ShowLabel(pDrop, false)"
+  - "lblP = Text(\"P = 1/(2N)\", (1/(2*N) + 0.03, 2.74), false, true)"
+  - "lblCov = Text(\"\\bigcup_{n=2}^{N} (1/n, 1) = (1/N, 1)\", (0.45, 2.28), false, true)"
+  - "lblEsc = Text(\"\\text{gap } (0, 1/N]\", (Min(0.45, 1/N + 0.04), 1.56), false, true)"
+  - "SetColor(lblP, \"#b91c1c\")"
+  - "SetColor(lblCov, \"#047857\")"
+  - "SetColor(lblEsc, \"#b91c1c\")"
+  - "lblBot = Text(\"[0, 1]: \\; I_0 \\supset I_1 \\supset \\dots \\supset I_k\", (-0.11, 1.07), false, true)"
+  - "SetColor(lblBot, \"#1e293b\")"
+  - "trapBand = Polygon((0.2533, -0.04), (0.4133, -0.04), (0.4133, 0.86), (0.2533, 0.86))"
+  - "SetColor(trapBand, \"#7c3aed\")"
+  - "SetFilling(trapBand, 0.14)"
+  - "SetLineThickness(trapBand, 1)"
+  - "ShowLabel(trapBand, false)"
+  - "lblTrap = Text(\"G_{\\alpha_0} \\ni p\", (0.435, 0.90), false, true)"
+  - "SetColor(lblTrap, \"#6d28d9\")"
+  - "Box0 = Segment((0, 0.72), (1, 0.72))"
+  - "SetColor(Box0, \"#1e293b\")"
+  - "SetLineThickness(Box0, 6)"
+  - "ShowLabel(Box0, false)"
+  - "CloseL = (0, 0.72)"
+  - "CloseR = (1, 0.72)"
+  - "SetColor(CloseL, \"#1e293b\")"
+  - "SetColor(CloseR, \"#1e293b\")"
+  - "SetPointSize(CloseL, 6)"
+  - "SetPointSize(CloseR, 6)"
+  - "ShowLabel(CloseL, false)"
+  - "ShowLabel(CloseR, false)"
+  - "LimitP = (1/3, 0.72)"
+  - "SetColor(LimitP, \"#7c3aed\")"
+  - "SetPointSize(LimitP, 6)"
+  - "ShowLabel(LimitP, false)"
+  - "I1 = Segment((0, 0.54), (0.5, 0.54))"
+  - "I2 = Segment((0.25, 0.37), (0.5, 0.37))"
+  - "I3 = Segment((0.25, 0.20), (0.375, 0.20))"
+  - "I4 = Segment((0.3125, 0.03), (0.375, 0.03))"
+  - "SetColor(I1, \"#93c5fd\")"
+  - "SetColor(I2, \"#93c5fd\")"
+  - "SetColor(I3, \"#93c5fd\")"
+  - "SetColor(I4, \"#93c5fd\")"
+  - "SetLineThickness(I1, 5)"
+  - "SetLineThickness(I2, 5)"
+  - "SetLineThickness(I3, 5)"
+  - "SetLineThickness(I4, 5)"
+  - "ShowLabel(I1, false)"
+  - "ShowLabel(I2, false)"
+  - "ShowLabel(I3, false)"
+  - "ShowLabel(I4, false)"
+  - "SetConditionToShowObject(I1, k >= 1)"
+  - "SetConditionToShowObject(I2, k >= 2)"
+  - "SetConditionToShowObject(I3, k >= 3)"
+  - "SetConditionToShowObject(I4, k >= 4)"
   - "a = If(k == 0, 0, If(k == 1, 0, If(k == 2, 0.25, If(k == 3, 0.25, 0.3125))))"
   - "b = a + 2^(-k)"
-  - "NestedBox = Segment((a, 0.3), (b, 0.3))"
-  - "SetColor(Target, \"#475569\")"
-  - "SetColor(Covered, \"#059669\")"
-  - "SetColor(Escaped, \"#dc2626\")"
-  - "SetColor(P, \"#dc2626\")"
-  - "SetColor(Box0, \"#1e293b\")"
+  - "yAct = If(k == 0, 0.72, If(k == 1, 0.54, If(k == 2, 0.37, If(k == 3, 0.20, 0.03))))"
+  - "NestedBox = Segment((a, yAct), (b, yAct))"
   - "SetColor(NestedBox, \"#2563eb\")"
-  - "SetLineThickness(Target, 6)"
-  - "SetLineThickness(Covered, 8)"
-  - "SetLineThickness(Escaped, 6)"
-  - "SetLineThickness(Box0, 6)"
   - "SetLineThickness(NestedBox, 9)"
-  - "ZoomIn(-0.08, -0.2, 1.08, 3.0)"
+  - "ShowLabel(NestedBox, false)"
+  - "lblI0 = Text(\"I_0\", (-0.085, 0.69), false, true)"
+  - "lblI1 = Text(\"I_1\", (-0.085, 0.51), false, true)"
+  - "lblI2 = Text(\"I_2\", (-0.085, 0.34), false, true)"
+  - "lblI3 = Text(\"I_3\", (-0.085, 0.17), false, true)"
+  - "lblI4 = Text(\"I_4\", (-0.085, 0.00), false, true)"
+  - "SetColor(lblI1, \"#1d4ed8\")"
+  - "SetColor(lblI2, \"#1d4ed8\")"
+  - "SetColor(lblI3, \"#1d4ed8\")"
+  - "SetColor(lblI4, \"#1d4ed8\")"
+  - "SetConditionToShowObject(lblI1, k >= 1)"
+  - "SetConditionToShowObject(lblI2, k >= 2)"
+  - "SetConditionToShowObject(lblI3, k >= 3)"
+  - "SetConditionToShowObject(lblI4, k >= 4)"
+  - "ruler = Segment((0, -0.18), (1, -0.18))"
+  - "SetColor(ruler, \"#475569\")"
+  - "SetLineThickness(ruler, 2)"
+  - "ShowLabel(ruler, false)"
+  - "rTicks = Sequence(Segment((j/4, -0.24), (j/4, -0.12)), j, 0, 4)"
+  - "SetColor(rTicks, \"#475569\")"
+  - "ShowLabel(rTicks, false)"
+  - "rt0 = Text(\"0\", (-0.015, -0.46), false, true)"
+  - "rt1 = Text(\"1/4\", (0.222, -0.46), false, true)"
+  - "rt2 = Text(\"1/2\", (0.472, -0.46), false, true)"
+  - "rt3 = Text(\"3/4\", (0.722, -0.46), false, true)"
+  - "rt4 = Text(\"1\", (0.985, -0.46), false, true)"
 
 # --- LAB-ENHANCED-START ---
-bounds: [-0.15, 1.15, -0.5, 1.4]
-summary: 'Comparing a cover of (0, 1) with no finite subcover against nested bisection of [0, 1]'
+bounds: [-0.16, 1.14, -0.72, 3.26]
+summary: 'Two-panel contrast between an infinite open cover of (0, 1) without finite subcover and nested bisection on compact [0, 1]'
 watch: ["N", "k"]
 controls:
   - name: N
     type: slider
-    label: 'Finite Subcover Size $N$'
+    label: 'Finite subcover size $N$'
     min: 2
     max: 30
     step: 1
     default: 4
   - name: k
     type: slider
-    label: 'Bisection Depth $k$'
+    label: 'Bisection depth $k$'
     min: 0
     max: 4
     step: 1
@@ -136,61 +262,71 @@ controls:
     play: true
     playIntervalMs: 1000
 readouts:
-  - label: 'Escaped witness in $(0, 1)$'
+  - label: 'Escaped point in $(0, 1)$'
     vars: ["N"]
     formula: 'P = \frac{1}{{2*N:d}} \approx {1/(2*N):.3f} \notin (\frac{1}{{N:d}}, 1)'
     accent: '#dc2626'
-  - label: 'Nested interval length'
+  - label: 'Nested interval length $|I_k|$'
     vars: ["k"]
     formula: '2^{-{k:d}} = \frac{1}{{2^k:d}} \approx {2^(-k):.4f}'
     accent: '#2563eb'
+  - label: 'Trapped in $G_{\alpha_0}$?'
+    vars: ["k"]
+    cases:
+      - { when: 'k < 4', text: 'Still wider than the open ball around $p$' }
+      - { when: 'k >= 4', text: '$I_k \subset G_{\alpha_0}$ — contradiction! ✓' }
 presets:
   - id: small-cover
     label: 'Subcover $N=3$'
     set: { N: 3, k: 2 }
-    note: 'The red gap $(0, 1/3]$ remains uncovered around $P = 1/6$.'
+    note: 'The red gap $(0, 1/3]$ stays uncovered, missing $P=1/6$.'
   - id: large-cover
-    label: 'Increase to $N=25$'
+    label: 'Grow to $N=25$'
     set: { N: 25, k: 2 }
-    note: 'Even $25$ open sets miss $P = 1/50$.'
+    note: 'Even with $25$ sets, $P=1/50$ still escapes!'
   - id: deep-bisection
-    label: 'Bisect $k=4$'
+    label: 'Bisection $k=4$ (Trapped)'
     set: { N: 10, k: 4 }
-    note: 'Nested box length shrinks to $2^{-4} = 1/16$, fitting inside one open set.'
+    note: '$I_4 = [0.3125, 0.375]$ falls completely inside the violet neighborhood $G_{\alpha_0}$.'
 poe:
-  prompt: 'As $N$ grows from $3$ to $25$ for $\{(1/n, 1)\}$, does the uncovered gap disappear?'
+  prompt: 'As $N$ grows from $3$ to $25$ in the cover $\{(1/n, 1)\}$, does the escaped point $P=1/(2N)$ vanish?'
   type: choice
   expected: 'no'
   options:
-    - { value: 'yes', label: 'Yes, $(0,1)$ is eventually covered' }
-    - { value: 'no', label: 'No, $P = 1/(2N)$ always escapes' }
-  revealNote: 'For every finite $N$, $(0, 1/N]$ remains outside the finite union.'
+    - { value: 'yes', label: 'Yes, eventually all of $(0,1)$ is covered' }
+    - { value: 'no', label: 'No, $0 < 1/(2N) < 1/N$ always escapes' }
+  revealNote: 'For every finite $N$, the interval $(0, 1/N]$ remains uncovered.'
 missions:
   - id: escape-n20
-    title: 'Verify persistent gap'
-    prompt: 'Increase $N$ to at least $20$ and verify $P$ stays uncovered.'
+    title: 'Test the Unclosable Gap'
+    prompt: 'Increase $N$ to at least $20$ and confirm the red gap shrinks without disappearing.'
     check: "N >= 20"
-    success: 'Confirmed! That non-vanishing gap witnesses non-compactness of $(0, 1)$.'
+    success: 'Exact! The persistent gap proves $(0, 1)$ is not compact.'
   - id: shrink-box
-    title: 'Shrink nested box'
-    prompt: 'Set bisection depth $k$ to $4$ so box length hits $2^{-4} = 0.0625$.'
+    title: 'Trap $I_4$ Inside $G_{\alpha_0}$'
+    prompt: 'Advance bisection depth to $k = 4$ until the blue interval fits inside the violet band.'
     check: "k == 4"
-    success: 'Great! Shrinking diameter is the engine of the Heine-Borel proof.'
+    success: 'Great! Shrinking diameter forces a single open set to swallow $I_k$.'
 # --- LAB-ENHANCED-END ---
-caption: 'Top: finite union $(1/N, 1)$ always leaves red gap $(0, 1/N]$ uncovered in $(0, 1)$. Bottom: nested bisection interval $[a, b]$ shrinks inside a single open set.'
+caption: 'Top: finite union $(1/N, 1)$ always leaves the red gap $(0, 1/N]$ and $P=1/(2N)$ uncovered. Bottom: nested bisection traps $I_k$ inside $G_{\alpha_0} \ni p$.'
 explain:
-  - text: 'Green segment (top): union $G_2 \cup \dots \cup G_N$ covers $(1/N, 1)$, leaving gap $(0, 1/N]$ uncovered.'
+  - text: 'Emerald bar (top): finite union $(1/N, 1)$, leaving red $(0, 1/N]$ uncovered.'
     color: '#059669'
     style: line
-    tag: 'Top'
-  - text: 'Red point $P = 1/(2N)$ always lies in $(0, 1)$ outside every finite subcollection.'
+    tag: 'Cover'
+  - text: 'Red point $P = 1/(2N)$ stays inside $(0, 1)$ and outside the finite subcover.'
     color: '#dc2626'
     style: dot
-    tag: 'Witness'
-  - text: 'Blue interval (bottom): nested interval of length $2^{-k}$ eventually fits inside one open set as $k$ grows.'
+    tag: 'Escaped'
+  - text: 'Nested blue intervals $I_0 \supset I_1 \supset \dots \supset I_k$ of length $2^{-k}$ on $[0, 1]$.'
     color: '#2563eb'
     style: line
-    tag: 'Bottom'
+    tag: 'Bisection'
+  - text: 'Violet band $G_{\alpha_0}$ contains the common limit point $p = 1/3$ and swallows $I_4$.'
+    color: '#7c3aed'
+    style: square
+    tag: 'Trap'
+    set: { N: 10, k: 4 }
 ```
 :::
 ::::

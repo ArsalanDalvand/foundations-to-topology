@@ -78,114 +78,195 @@ appName: geometry
 width: 800
 height: 480
 language: en
+equalAxes: true
 showToolBar: false
 showAlgebraInput: false
-showResetIcon: true
+showResetIcon: false
 showZoomButtons: true
 preventFocus: true
+posterState: { m: 2, showEquiv: 1 }
 
 commands:
   - "m = Slider(1, 3, 1)"
   - "SetValue(m, 2)"
+  - "SetVisibleInView(m, 1, false)"
+  - "showEquiv = Slider(0, 1, 1)"
+  - "SetValue(showEquiv, 0)"
+  - "SetVisibleInView(showEquiv, 1, false)"
   - "ShowAxes(true)"
   - "ShowGrid(true)"
   - "ref1 = Polygon((1, 0), (0, 1), (-1, 0), (0, -1))"
   - "SetColor(ref1, \"#94a3b8\")"
   - "SetFilling(ref1, 0)"
   - "SetLineThickness(ref1, 2)"
+  - "ShowLabel(ref1, false)"
   - "ref2 = Circle((0, 0), 1)"
   - "SetColor(ref2, \"#94a3b8\")"
   - "SetFilling(ref2, 0)"
   - "SetLineThickness(ref2, 2)"
+  - "ShowLabel(ref2, false)"
   - "refMax = Polygon((1, 1), (-1, 1), (-1, -1), (1, -1))"
   - "SetColor(refMax, \"#94a3b8\")"
   - "SetFilling(refMax, 0)"
   - "SetLineThickness(refMax, 2)"
+  - "ShowLabel(refMax, false)"
   - "ball1 = Polygon((1, 0), (0, 1), (-1, 0), (0, -1))"
   - "SetColor(ball1, \"#d97706\")"
-  - "SetFilling(ball1, 0.35)"
+  - "SetFilling(ball1, 0.34)"
   - "SetLineThickness(ball1, 5)"
+  - "ShowLabel(ball1, false)"
   - "SetConditionToShowObject(ball1, m == 1)"
   - "ball2 = Circle((0, 0), 1)"
   - "SetColor(ball2, \"#2563eb\")"
-  - "SetFilling(ball2, 0.30)"
+  - "SetFilling(ball2, 0.28)"
   - "SetLineThickness(ball2, 5)"
+  - "ShowLabel(ball2, false)"
   - "SetConditionToShowObject(ball2, m == 2)"
   - "ballMax = Polygon((1, 1), (-1, 1), (-1, -1), (1, -1))"
   - "SetColor(ballMax, \"#059669\")"
-  - "SetFilling(ballMax, 0.25)"
+  - "SetFilling(ballMax, 0.24)"
   - "SetLineThickness(ballMax, 5)"
+  - "ShowLabel(ballMax, false)"
   - "SetConditionToShowObject(ballMax, m == 3)"
+  - "eq1 = Circle((0, 0), 1/sqrt(2))"
+  - "SetColor(eq1, \"#0f766e\")"
+  - "SetLineStyle(eq1, 1)"
+  - "SetLineThickness(eq1, 4)"
+  - "SetFilling(eq1, 0.08)"
+  - "ShowLabel(eq1, false)"
+  - "SetConditionToShowObject(eq1, showEquiv == 1 && m == 1)"
+  - "eq2 = Polygon((1/sqrt(2), 1/sqrt(2)), (-1/sqrt(2), 1/sqrt(2)), (-1/sqrt(2), -1/sqrt(2)), (1/sqrt(2), -1/sqrt(2)))"
+  - "SetColor(eq2, \"#0f766e\")"
+  - "SetLineStyle(eq2, 1)"
+  - "SetLineThickness(eq2, 4)"
+  - "SetFilling(eq2, 0.08)"
+  - "ShowLabel(eq2, false)"
+  - "SetConditionToShowObject(eq2, showEquiv == 1 && m == 2)"
+  - "eq3 = Polygon((1, 0), (0, 1), (-1, 0), (0, -1))"
+  - "SetColor(eq3, \"#0f766e\")"
+  - "SetLineStyle(eq3, 1)"
+  - "SetLineThickness(eq3, 4)"
+  - "SetFilling(eq3, 0.08)"
+  - "ShowLabel(eq3, false)"
+  - "SetConditionToShowObject(eq3, showEquiv == 1 && m == 3)"
   - "P = (0.7, 0.7)"
   - "SetColor(P, \"#dc2626\")"
+  - "SetPointSize(P, 7)"
+  - "ShowLabel(P, false)"
+  - "SetFixed(P, true, false)"
   - "Q = (0.8, 0.8)"
   - "SetColor(Q, \"#7c3aed\")"
-  - "ZoomIn(-1.6, -1.6, 1.6, 1.6)"
+  - "SetPointSize(Q, 7)"
+  - "ShowLabel(Q, false)"
+  - "SetFixed(Q, true, false)"
+  - "lblB1 = Text(\"B_1\", (-0.54, 0.56), false, true)"
+  - "lblB2 = Text(\"B_2\", (-0.86, 0.82), false, true)"
+  - "lblBi = Text(\"B_\\infty\", (-1.24, 1.08), false, true)"
+  - "SetColor(lblB1, \"#b45309\")"
+  - "SetColor(lblB2, \"#1d4ed8\")"
+  - "SetColor(lblBi, \"#047857\")"
+  - "lblP = Text(\"P(0.7, 0.7)\", (0.14, 0.56), false, true)"
+  - "lblQ = Text(\"Q(0.8, 0.8)\", (0.87, 0.84), false, true)"
+  - "SetColor(lblP, \"#b91c1c\")"
+  - "SetColor(lblQ, \"#6d28d9\")"
 
 # --- LAB-ENHANCED-START ---
-bounds: [-1.45, 1.45, -1.45, 1.45]
-summary: 'Nested l^1 diamond, Euclidean l^2 disk, and l^infty square unit balls in R^2'
-watch: ["m"]
+bounds: [-1.42, 1.42, -1.38, 1.38]
+summary: 'True-aspect geometric comparison of l1, l2, and l-infinity unit balls in R^2 with inscribed equivalence ball'
+watch: ["m", "showEquiv"]
 controls:
   - name: m
     type: segmented
-    label: 'Norm on $\mathbb{R}^2$'
+    label: 'Planar Norm'
     default: 2
     options:
-      - { value: 1, label: '$\ell^1$ (diamond)' }
-      - { value: 2, label: '$\ell^2$ (disk)' }
-      - { value: 3, label: '$\ell^\infty$ (square)' }
+      - { value: 1, label: '$\ell^1$ (Diamond)' }
+      - { value: 2, label: '$\ell^2$ (Disk)' }
+      - { value: 3, label: '$\ell^\infty$ (Square)' }
+  - name: showEquiv
+    type: toggle
+    label: 'Show inscribed equivalence ball'
+    default: 0
 readouts:
-  - label: 'Active unit ball'
+  - label: 'Active Norm & Unit Ball'
     vars: ["m"]
     cases:
       - { value: 1, text: 'Taxicab $\ell^1$: $|x|+|y|<1$ (diamond)' }
       - { value: 2, text: 'Euclidean $\ell^2$: $\sqrt{x^2+y^2}<1$ (disk)' }
       - { value: 3, text: 'Supremum $\ell^\infty$: $\max(|x|,|y|)<1$ (square)' }
-  - label: 'Test points $P, Q$'
+  - label: 'Probe Points Status'
     vars: ["m"]
     cases:
       - { value: 1, text: '$P=(0.7,0.7) \notin B_1$ and $Q=(0.8,0.8) \notin B_1$' }
-      - { value: 2, text: '$P \in B_2$ ($\sqrt{0.98}<1$), but $Q \notin B_2$' }
+      - { value: 2, text: '$P \in B_2$ ($\sqrt{0.98}<1$), while $Q \notin B_2$' }
       - { value: 3, text: 'Both $P$ and $Q$ lie inside $B_\infty$' }
+  - label: 'Inscribed Inclusion'
+    vars: ["m", "showEquiv"]
+    visibleWhen: "showEquiv == 1"
+    cases:
+      - { value: 1, text: '$B_2(0, 1/\sqrt{2}) \subset B_1(0, 1)$' }
+      - { value: 2, text: '$B_\infty(0, 1/\sqrt{2}) \subset B_2(0, 1)$' }
+      - { value: 3, text: '$B_1(0, 1) \subset B_\infty(0, 1)$' }
 presets:
   - id: l1
-    label: 'Unit ball $\ell^1$'
+    label: '$\ell^1$ Unit Ball'
     set: { m: 1 }
-    note: 'The diamond $|x|+|y|<1$ excludes both $P$ and $Q$.'
+    note: 'The diamond $|x|+|y|<1$ is smallest and excludes both $P$ and $Q$.'
   - id: l2
-    label: 'Unit ball $\ell^2$'
+    label: '$\ell^2$ Unit Ball'
     set: { m: 2 }
-    note: 'The Euclidean disk contains $P=(0.7,0.7)$ while missing $Q=(0.8,0.8)$.'
+    note: 'The Euclidean disk contains $P=(0.7,0.7)$ while excluding $Q=(0.8,0.8)$.'
   - id: linf
-    label: 'Unit ball $\ell^\infty$'
+    label: '$\ell^\infty$ Unit Ball'
     set: { m: 3 }
-    note: 'The square encloses both $B_1$ and $B_2$.'
+    note: 'The supremum square encloses both of the other unit balls.'
+poe:
+  prompt: 'Which unit ball contains $P = (0.7, 0.7)$ while excluding $Q = (0.8, 0.8)$?'
+  type: choice
+  expected: 'l2'
+  options:
+    - { value: 'l1', label: 'Only the $\ell^1$ diamond' }
+    - { value: 'l2', label: 'The Euclidean $\ell^2$ disk' }
+    - { value: 'linf', label: 'The $\ell^\infty$ square' }
+  revealNote: '$d_2(P, 0) = \sqrt{0.98} \approx 0.99 < 1$ while $d_2(Q, 0) = \sqrt{1.28} \approx 1.13 > 1$.'
+missions:
+  - id: sep-l2
+    title: 'Separate $P$ from $Q$'
+    prompt: 'Select $\ell^2$ so the boundary circle passes cleanly between $P$ and $Q$.'
+    check: "m == 2"
+    success: 'Exact! Only the Euclidean disk includes $P$ and excludes $Q$.'
+  - id: equiv-check
+    title: 'Topological Equivalence'
+    prompt: 'Turn on "Show inscribed equivalence ball".'
+    check: "showEquiv == 1"
+    success: 'Great! Every unit ball contains a scaled ball of another norm, proving identical topology.'
 # --- LAB-ENHANCED-END ---
-caption: 'Nested unit balls in $\mathbb{R}^2$ for the $d_1$ diamond, $d_2$ Euclidean disk, and $d_\infty$ square'
+caption: 'Nested true-aspect unit balls in $\mathbb{R}^2$ for taxicab $d_1$, Euclidean $d_2$, and supremum $d_\infty$'
 explain:
-  - text: 'Taxicab unit ball $B_1(\mathbf{0}, 1)$ (amber diamond): $|x| + |y| < 1$.'
+  - text: '$\ell^1$ diamond (amber): $|x| + |y| < 1$, excluding both $P$ and $Q$.'
     color: '#d97706'
     style: line
     tag: '$\ell^1$'
     when: 'm == 1'
     set: { m: 1 }
-  - text: 'Euclidean unit disk $B_2(\mathbf{0}, 1)$ (blue): satisfies $B_1(\mathbf{0}, 1) \subset B_2(\mathbf{0}, 1) \subset B_\infty(\mathbf{0}, 1)$.'
+  - text: 'Euclidean $\ell^2$ disk (blue): $B_1 \subset B_2 \subset B_\infty$, separating $P$ from $Q$.'
     color: '#2563eb'
     style: line
     tag: '$\ell^2$'
     when: 'm == 2'
     set: { m: 2 }
-  - text: 'Supremum unit square $B_\infty(\mathbf{0}, 1)$ (emerald): $\max(|x|, |y|) < 1$, enclosing both $P$ and $Q$.'
+  - text: 'Supremum $\ell^\infty$ square (emerald): $\max(|x|, |y|) < 1$, enclosing both points.'
     color: '#059669'
     style: line
     tag: '$\ell^\infty$'
     when: 'm == 3'
     set: { m: 3 }
-  - text: 'Test point $P = (0.7, 0.7)$ (red) lies in $B_2$ and $B_\infty$ outside $B_1$; $Q = (0.8, 0.8)$ (purple) lies only in $B_\infty$.'
-    color: '#dc2626'
-    style: dot
-    tag: '$P, Q$'
+  - text: 'Dashed teal inscribed ball illustrates topological equivalence of the three norms.'
+    color: '#0f766e'
+    style: dashed
+    tag: 'Equiv'
+    when: 'showEquiv == 1'
+    set: { m: 2, showEquiv: 1 }
 ```
 :::
 ::::

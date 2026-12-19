@@ -87,44 +87,105 @@ id: "countability-zigzag-lab"
 appName: geometry
 width: 800
 height: 480
-language: fa
+language: en
+equalAxes: true
 showToolBar: false
 showAlgebraInput: false
-showResetIcon: true
+showResetIcon: false
 showZoomButtons: true
 preventFocus: true
+posterState: { step: 12, showRays: 1 }
 
 commands:
   - "step = Slider(1, 36, 1)"
   - "SetValue(step, 10)"
-  - "ShowAxes(true)"
-  - "ShowGrid(true)"
+  - "SetVisibleInView(step, 1, false)"
+  - "showRays = Slider(0, 1, 1)"
+  - "SetValue(showRays, 1)"
+  - "SetVisibleInView(showRays, 1, false)"
+  - "ShowAxes(false)"
+  - "ShowGrid(false)"
   - "px = {1, 1, 2, 3, 2, 1, 1, 2, 3, 4, 5, 4, 3, 2, 1, 1, 2, 3, 4, 5, 6, 6, 5, 4, 3, 2, 3, 4, 5, 6, 6, 5, 4, 5, 6, 6}"
   - "qy = {1, 2, 1, 1, 2, 3, 4, 3, 2, 1, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1, 2, 3, 4, 5, 6, 6, 5, 4, 3, 4, 5, 6, 6, 5, 6}"
+  - "isRedList = {1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0}"
+  - "uniqList = {1, 2, 3, 4, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 11, 12, 13, 14, 15, 16, 17, 17, 18, 18, 19, 19, 19, 20, 21, 21, 21, 21, 21, 22, 23, 23}"
+  - "curP = Element(px, step)"
+  - "curQ = Element(qy, step)"
+  - "curRed = Element(isRedList, step)"
+  - "uniqCnt = Element(uniqList, step)"
+  - "vLat = Sequence(Segment((k, 1), (k, 6)), k, 1, 6)"
+  - "hLat = Sequence(Segment((1, k), (6, k)), k, 1, 6)"
+  - "SetColor(vLat, \"#e2e8f0\")"
+  - "SetColor(hLat, \"#e2e8f0\")"
+  - "SetLineThickness(vLat, 2)"
+  - "SetLineThickness(hLat, 2)"
+  - "ShowLabel(vLat, false)"
+  - "ShowLabel(hLat, false)"
+  - "ray1 = Segment((0.6, 0.6), (6.3, 6.3))"
+  - "ray2 = Segment((0.6, 1.2), (3.15, 6.3))"
+  - "ray3 = Segment((1.2, 0.6), (6.3, 3.15))"
+  - "ray4 = Segment((0.6, 1.8), (2.1, 6.3))"
+  - "ray5 = Segment((1.8, 0.6), (6.3, 2.1))"
+  - "SetColor(ray1, \"#f59e0b\")"
+  - "SetColor(ray2, \"#fbbf24\")"
+  - "SetColor(ray3, \"#fbbf24\")"
+  - "SetColor(ray4, \"#fcd34d\")"
+  - "SetColor(ray5, \"#fcd34d\")"
+  - "SetLineStyle(ray1, 1)"
+  - "SetLineStyle(ray2, 1)"
+  - "SetLineStyle(ray3, 1)"
+  - "SetLineStyle(ray4, 1)"
+  - "SetLineStyle(ray5, 1)"
+  - "SetLineThickness(ray1, 2)"
+  - "SetLineThickness(ray2, 2)"
+  - "SetLineThickness(ray3, 2)"
+  - "SetLineThickness(ray4, 2)"
+  - "SetLineThickness(ray5, 2)"
+  - "ShowLabel(ray1, false)"
+  - "ShowLabel(ray2, false)"
+  - "ShowLabel(ray3, false)"
+  - "ShowLabel(ray4, false)"
+  - "ShowLabel(ray5, false)"
+  - "SetConditionToShowObject(ray1, showRays == 1)"
+  - "SetConditionToShowObject(ray2, showRays == 1)"
+  - "SetConditionToShowObject(ray3, showRays == 1)"
+  - "SetConditionToShowObject(ray4, showRays == 1)"
+  - "SetConditionToShowObject(ray5, showRays == 1)"
   - "diagLines = Sequence(Segment((Max(1, s - 6), s - Max(1, s - 6)), (s - Max(1, s - 6), Max(1, s - 6))), s, 3, 11)"
   - "SetColor(diagLines, \"#cbd5e1\")"
   - "SetLineStyle(diagLines, 1)"
-  - "redPts = {(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (2, 1), (2, 3), (2, 5), (3, 1), (3, 2), (3, 4), (3, 5), (4, 1), (4, 3), (4, 5), (5, 1), (5, 2), (5, 3), (5, 4), (5, 6), (6, 1), (6, 5)}"
-  - "SetColor(redPts, \"#2563eb\")"
-  - "SetPointSize(redPts, 5)"
-  - "dupPts = {(2, 2), (2, 4), (2, 6), (3, 3), (3, 6), (4, 2), (4, 4), (4, 6), (5, 5), (6, 2), (6, 3), (6, 4), (6, 6)}"
-  - "SetColor(dupPts, \"#d97706\")"
-  - "SetPointSize(dupPts, 4)"
+  - "SetLineThickness(diagLines, 2)"
+  - "ShowLabel(diagLines, false)"
   - "pathSegs = If(step >= 2, Sequence(Segment((Element(px, k), Element(qy, k)), (Element(px, k + 1), Element(qy, k + 1))), k, 1, step - 1))"
   - "SetColor(pathSegs, \"#059669\")"
   - "SetLineThickness(pathSegs, 5)"
-  - "visitedPts = Sequence((Element(px, k), Element(qy, k)), k, 1, step)"
-  - "SetColor(visitedPts, \"#059669\")"
-  - "SetPointSize(visitedPts, 6)"
-  - "headPt = (Element(px, step), Element(qy, step))"
-  - "SetColor(headPt, \"#dc2626\")"
-  - "SetPointSize(headPt, 8)"
-  - "ZoomIn(0.3, 0.3, 6.7, 6.7)"
+  - "ShowLabel(pathSegs, false)"
+  - "redPts = {(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (2, 1), (2, 3), (2, 5), (3, 1), (3, 2), (3, 4), (3, 5), (4, 1), (4, 3), (4, 5), (5, 1), (5, 2), (5, 3), (5, 4), (5, 6), (6, 1), (6, 5)}"
+  - "SetColor(redPts, \"#2563eb\")"
+  - "SetPointSize(redPts, 6)"
+  - "ShowLabel(redPts, false)"
+  - "dupPts = {(2, 2), (2, 4), (2, 6), (3, 3), (3, 6), (4, 2), (4, 4), (4, 6), (5, 5), (6, 2), (6, 3), (6, 4), (6, 6)}"
+  - "SetColor(dupPts, \"#d97706\")"
+  - "SetPointStyle(dupPts, 2)"
+  - "SetPointSize(dupPts, 6)"
+  - "ShowLabel(dupPts, false)"
+  - "HeadPt = (curP, curQ)"
+  - "SetColor(HeadPt, \"#dc2626\")"
+  - "SetPointSize(HeadPt, 9)"
+  - "ShowLabel(HeadPt, false)"
+  - "xNums = Sequence(Text(\"\" + k, (k - 0.08, 0.56), false, false), k, 1, 6)"
+  - "yNums = Sequence(Text(\"\" + k, (0.58, k - 0.08), false, false), k, 1, 6)"
+  - "SetColor(xNums, \"#475569\")"
+  - "SetColor(yNums, \"#475569\")"
+  - "lblP = Text(\"p\", (6.52, 0.54), false, true)"
+  - "lblQ = Text(\"q\", (0.56, 6.52), false, true)"
+  - "SetColor(lblP, \"#1e293b\")"
+  - "SetColor(lblQ, \"#1e293b\")"
 
 # --- LAB-ENHANCED-START ---
-bounds: [0.3, 6.7, 0.3, 6.7]
-summary: 'پویش زیگزاگ پادقطری کانتور روی N در N و جداسازی کسرهای تحویل‌ناپذیر از تکراری‌ها'
-watch: ["step"]
+bounds: [0.22, 6.82, 0.22, 6.82]
+summary: 'پویش زیگزاگ پادقطری کانتور روی N در N همراه با شعاع‌های هم‌نسبت و جداسازی کسرهای تحویل‌ناپذیر'
+watch: ["step", "showRays", "curP", "curQ", "curRed", "uniqCnt"]
 controls:
   - name: step
     type: slider
@@ -135,21 +196,34 @@ controls:
     default: 10
     play: true
     playIntervalMs: 550
+  - name: showRays
+    type: toggle
+    label: 'نمایش شعاع‌های هم‌نسبت ($p/q$ برابر)'
+    default: 1
 readouts:
-  - label: 'پیشرفت پویش'
-    vars: ["step"]
-    formula: '{step:d} / 36'
-    unit: 'گام'
+  - label: 'زوج و کسر کنونی'
+    vars: ["curP", "curQ"]
+    formula: '({curP:d}, {curQ:d}) \mapsto \frac{{curP:d}}{{curQ:d}}'
     accent: '#dc2626'
+  - label: 'وضعیت کسر'
+    vars: ["curRed"]
+    cases:
+      - { value: 1, text: 'تحویل‌ناپذیر ($\gcd = 1$) ✓' }
+      - { value: 0, text: 'تکراری ($\gcd > 1$ — حذف) ✗' }
+  - label: 'گویاهای یکتا تا این گام'
+    vars: ["uniqCnt", "step"]
+    formula: '{uniqCnt:d} / {step:d}'
+    unit: 'یکتا'
+    accent: '#2563eb'
 presets:
   - id: diag3
     label: 'گام $3$ ($1/1,\, 1/2,\, 2/1$)'
     set: { step: 3 }
     note: 'دو پادقطر نخست ($s = 2, 3$) فقط شامل کسرهای تحویل‌ناپذیر آبی هستند.'
-  - id: dup6
-    label: 'گام $6$ (نخستین تکراری $2/2$)'
-    set: { step: 6 }
-    note: 'نقطهٔ کهربایی $(2, 2)$ همان کسر تکراری $2/2 = 1/1$ است که در $\mathbb{Q}^+$ حذف می‌شود.'
+  - id: dup5
+    label: 'گام $5$ (نخستین تکراری $2/2$)'
+    set: { step: 5 }
+    note: 'دایرهٔ توخالی کهربایی $(2, 2)$ همان کسر تکراری $2/2 = 1/1$ روی شعاع $q = p$ است!'
   - id: diag15
     label: 'گام $15$ (پایان قطر $s = 6$)'
     set: { step: 15 }
@@ -157,26 +231,44 @@ presets:
   - id: deep28
     label: 'گام $28$ (اعماق جدول $6\times 6$)'
     set: { step: 28 }
-    note: 'هر نقطهٔ $(p, q)$ در پادقطر $p + q$ اندیس متناهی دقیقی دریافت می‌کند.'
+    note: 'هر زوج $(p, q)$ روی پادقطر $p + q$ اندیس متناهی دقیقی دریافت می‌کند.'
+poe:
+  prompt: 'زیگزاگ کانتور نخستین بار روی کدام پادقطر $s = p + q$ به یک کسر تکراری برخورد می‌کند؟'
+  type: number
+  expected: 4
+  tolerance: 0
+  revealNote: 'روی $s = 4$ زوج $(2, 2)$ برابر $2/2 = 1/1$ نخستین کسر تکراری است (گام ۵).'
+missions:
+  - id: first-dup
+    title: 'شکار نخستین کسر تکراری'
+    prompt: 'شاخص `step` را روی $5$ قرار دهید تا نقطهٔ قرمز دقیقاً روی $(2, 2)$ بایستد.'
+    check: "step == 5"
+    success: 'درست! کسر $2/2$ روی همان شعاع $1/1$ قرار دارد و در نگاشت یک‌به‌یک حذف می‌شود.'
+  - id: deep-scan
+    title: 'رسیدن به اعماق شبکه'
+    prompt: 'پویش را تا دست‌کم گام $28$ پیش ببرید.'
+    check: "step >= 28"
+    success: 'عالی! هیچ کسر مثبتی پشت خط نمی‌ماند.'
 # --- LAB-ENHANCED-END ---
-caption: 'زیگزاگ پادقطری کانتور روی $\mathbb{N} \times \mathbb{N}$ با جداسازی کسرهای تحویل‌ناپذیر (آبی) از تکراری‌ها (کهربایی)'
+caption: 'زیگزاگ پادقطری کانتور روی $\mathbb{N} \times \mathbb{N}$ با جداسازی کسرهای تحویل‌ناپذیر (آبی توپر) از تکراری‌ها (کهربایی توخالی)'
 explain:
-  - text: 'خط‌چین‌ها پادقطرهای متناهی $p + q = s$ را نشان می‌دهند؛ هر نقطهٔ شبکهٔ $(p, q)$ روی یک قطر متناهی می‌نشیند.'
-    color: '#94a3b8'
-    style: dashed
-    tag: 'پادقطر'
-  - text: 'نقطه‌های آبی دارای $\gcd(p, q) = 1$ (گویاهای مثبت تازه) و نقطه‌های کهربایی دارای $\gcd(p, q) > 1$ (تکرار مقدارهای پیشین) هستند.'
+  - text: 'نقطه‌های آبی توپر دارای $\gcd(p, q) = 1$ (اعداد گویای تازه) هستند.'
     color: '#2563eb'
     style: dot
-    tag: 'تحویل‌ناپذیر'
-  - text: 'کسرهای معادل روی یک شعاع تکراری با نقطهٔ کهربایی مشخص شده‌اند.'
+    tag: 'یکتا'
+  - text: 'دایره‌های کهربایی توخالی دارای $\gcd(p, q) > 1$ و روی شعاع‌های هم‌نسبت مبدأ می‌افتند.'
     color: '#d97706'
     style: dot
     tag: 'تکراری'
-  - text: 'مسیر سبز زیگزاگ در گام متناهی به اندیس `step` می‌رسد و نقطهٔ قرمز مکان فعلی $(p, q)$ را نشان می‌دهد.'
+  - text: 'مسیر سبز زیگزاگ پادقطرهای متناهی $p + q = s$ را می‌پیماید.'
     color: '#059669'
     style: line
-    tag: 'مسیر پویش'
+    tag: 'زیگزاگ'
+  - text: 'نقطهٔ قرمز بزرگ موقعیت کنونی $(p, q)$ را در گام `step` نشان می‌دهد.'
+    color: '#dc2626'
+    style: dot
+    tag: 'گام فعال'
+    set: { step: 5 }
 ```
 :::
 ::::

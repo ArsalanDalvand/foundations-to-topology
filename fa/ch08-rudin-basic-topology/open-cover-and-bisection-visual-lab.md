@@ -85,43 +85,169 @@ tags:
 id: "open-cover-lab"
 appName: geometry
 width: 800
-height: 440
+height: 480
 language: en
 showToolBar: false
 showAlgebraInput: false
-showResetIcon: true
+showResetIcon: false
 showZoomButtons: true
 preventFocus: true
+posterState: { N: 4, k: 4 }
 
 commands:
-  - "N = Slider(2, 25, 1)"
+  - "N = Slider(2, 30, 1)"
   - "SetValue(N, 3)"
+  - "SetVisibleInView(N, 1, false)"
   - "k = Slider(0, 4, 1)"
   - "SetValue(k, 2)"
-  - "Target = Segment((0, 2.5), (1, 2.5))"
-  - "Covered = Segment((1/N, 2.0), (1, 2.0))"
-  - "Escaped = Segment((0, 1.6), (1/N, 1.6))"
-  - "P = (1/(2*N), 2.5)"
-  - "Box0 = Segment((0, 0.8), (1, 0.8))"
+  - "SetVisibleInView(k, 1, false)"
+  - "ShowAxes(false)"
+  - "ShowGrid(false)"
+  - "divLine = Segment((-0.12, 1.30), (1.10, 1.30))"
+  - "SetColor(divLine, \"#cbd5e1\")"
+  - "SetLineStyle(divLine, 1)"
+  - "SetLineThickness(divLine, 2)"
+  - "ShowLabel(divLine, false)"
+  - "lblTop = Text(\"(0, 1): \\; \\mathcal{U} = \\{(1/n, 1) : n \\ge 2\\}\", (-0.11, 2.94), false, true)"
+  - "SetColor(lblTop, \"#1e293b\")"
+  - "escZone = Polygon((0, 1.54), (1/N, 1.54), (1/N, 2.58), (0, 2.58))"
+  - "SetColor(escZone, \"#ef4444\")"
+  - "SetFilling(escZone, 0.13)"
+  - "SetLineThickness(escZone, 1)"
+  - "ShowLabel(escZone, false)"
+  - "covZone = Polygon((1/N, 1.92), (1, 1.92), (1, 2.18), (1/N, 2.18))"
+  - "SetColor(covZone, \"#059669\")"
+  - "SetFilling(covZone, 0.14)"
+  - "SetLineThickness(covZone, 1)"
+  - "ShowLabel(covZone, false)"
+  - "Target = Segment((0, 2.48), (1, 2.48))"
+  - "SetColor(Target, \"#475569\")"
+  - "SetLineThickness(Target, 5)"
+  - "ShowLabel(Target, false)"
+  - "OpenL = (0, 2.48)"
+  - "OpenR = (1, 2.48)"
+  - "SetColor(OpenL, \"#475569\")"
+  - "SetColor(OpenR, \"#475569\")"
+  - "SetPointStyle(OpenL, 2)"
+  - "SetPointStyle(OpenR, 2)"
+  - "SetPointSize(OpenL, 6)"
+  - "SetPointSize(OpenR, 6)"
+  - "ShowLabel(OpenL, false)"
+  - "ShowLabel(OpenR, false)"
+  - "Covered = Segment((1/N, 2.05), (1, 2.05))"
+  - "SetColor(Covered, \"#059669\")"
+  - "SetLineThickness(Covered, 8)"
+  - "ShowLabel(Covered, false)"
+  - "CovL = (1/N, 2.05)"
+  - "CovR = (1, 2.05)"
+  - "SetColor(CovL, \"#059669\")"
+  - "SetColor(CovR, \"#059669\")"
+  - "SetPointStyle(CovL, 2)"
+  - "SetPointStyle(CovR, 2)"
+  - "SetPointSize(CovL, 6)"
+  - "SetPointSize(CovR, 6)"
+  - "ShowLabel(CovL, false)"
+  - "ShowLabel(CovR, false)"
+  - "Escaped = Segment((0, 1.66), (1/N, 1.66))"
+  - "SetColor(Escaped, \"#dc2626\")"
+  - "SetLineThickness(Escaped, 7)"
+  - "ShowLabel(Escaped, false)"
+  - "P = (1/(2*N), 2.48)"
+  - "SetColor(P, \"#dc2626\")"
+  - "SetPointSize(P, 7)"
+  - "ShowLabel(P, false)"
+  - "pDrop = Segment(P, (1/(2*N), 1.66))"
+  - "SetColor(pDrop, \"#dc2626\")"
+  - "SetLineStyle(pDrop, 1)"
+  - "SetLineThickness(pDrop, 2)"
+  - "ShowLabel(pDrop, false)"
+  - "lblP = Text(\"P = 1/(2N)\", (1/(2*N) + 0.03, 2.74), false, true)"
+  - "lblCov = Text(\"\\bigcup_{n=2}^{N} (1/n, 1) = (1/N, 1)\", (0.45, 2.28), false, true)"
+  - "lblEsc = Text(\"\\text{gap } (0, 1/N]\", (Min(0.45, 1/N + 0.04), 1.56), false, true)"
+  - "SetColor(lblP, \"#b91c1c\")"
+  - "SetColor(lblCov, \"#047857\")"
+  - "SetColor(lblEsc, \"#b91c1c\")"
+  - "lblBot = Text(\"[0, 1]: \\; I_0 \\supset I_1 \\supset \\dots \\supset I_k\", (-0.11, 1.07), false, true)"
+  - "SetColor(lblBot, \"#1e293b\")"
+  - "trapBand = Polygon((0.2533, -0.04), (0.4133, -0.04), (0.4133, 0.86), (0.2533, 0.86))"
+  - "SetColor(trapBand, \"#7c3aed\")"
+  - "SetFilling(trapBand, 0.14)"
+  - "SetLineThickness(trapBand, 1)"
+  - "ShowLabel(trapBand, false)"
+  - "lblTrap = Text(\"G_{\\alpha_0} \\ni p\", (0.435, 0.90), false, true)"
+  - "SetColor(lblTrap, \"#6d28d9\")"
+  - "Box0 = Segment((0, 0.72), (1, 0.72))"
+  - "SetColor(Box0, \"#1e293b\")"
+  - "SetLineThickness(Box0, 6)"
+  - "ShowLabel(Box0, false)"
+  - "CloseL = (0, 0.72)"
+  - "CloseR = (1, 0.72)"
+  - "SetColor(CloseL, \"#1e293b\")"
+  - "SetColor(CloseR, \"#1e293b\")"
+  - "SetPointSize(CloseL, 6)"
+  - "SetPointSize(CloseR, 6)"
+  - "ShowLabel(CloseL, false)"
+  - "ShowLabel(CloseR, false)"
+  - "LimitP = (1/3, 0.72)"
+  - "SetColor(LimitP, \"#7c3aed\")"
+  - "SetPointSize(LimitP, 6)"
+  - "ShowLabel(LimitP, false)"
+  - "I1 = Segment((0, 0.54), (0.5, 0.54))"
+  - "I2 = Segment((0.25, 0.37), (0.5, 0.37))"
+  - "I3 = Segment((0.25, 0.20), (0.375, 0.20))"
+  - "I4 = Segment((0.3125, 0.03), (0.375, 0.03))"
+  - "SetColor(I1, \"#93c5fd\")"
+  - "SetColor(I2, \"#93c5fd\")"
+  - "SetColor(I3, \"#93c5fd\")"
+  - "SetColor(I4, \"#93c5fd\")"
+  - "SetLineThickness(I1, 5)"
+  - "SetLineThickness(I2, 5)"
+  - "SetLineThickness(I3, 5)"
+  - "SetLineThickness(I4, 5)"
+  - "ShowLabel(I1, false)"
+  - "ShowLabel(I2, false)"
+  - "ShowLabel(I3, false)"
+  - "ShowLabel(I4, false)"
+  - "SetConditionToShowObject(I1, k >= 1)"
+  - "SetConditionToShowObject(I2, k >= 2)"
+  - "SetConditionToShowObject(I3, k >= 3)"
+  - "SetConditionToShowObject(I4, k >= 4)"
   - "a = If(k == 0, 0, If(k == 1, 0, If(k == 2, 0.25, If(k == 3, 0.25, 0.3125))))"
   - "b = a + 2^(-k)"
-  - "NestedBox = Segment((a, 0.3), (b, 0.3))"
-  - "SetColor(Target, \"#475569\")"
-  - "SetColor(Covered, \"#059669\")"
-  - "SetColor(Escaped, \"#dc2626\")"
-  - "SetColor(P, \"#dc2626\")"
-  - "SetColor(Box0, \"#1e293b\")"
+  - "yAct = If(k == 0, 0.72, If(k == 1, 0.54, If(k == 2, 0.37, If(k == 3, 0.20, 0.03))))"
+  - "NestedBox = Segment((a, yAct), (b, yAct))"
   - "SetColor(NestedBox, \"#2563eb\")"
-  - "SetLineThickness(Target, 6)"
-  - "SetLineThickness(Covered, 8)"
-  - "SetLineThickness(Escaped, 6)"
-  - "SetLineThickness(Box0, 6)"
   - "SetLineThickness(NestedBox, 9)"
-  - "ZoomIn(-0.08, -0.2, 1.08, 3.0)"
+  - "ShowLabel(NestedBox, false)"
+  - "lblI0 = Text(\"I_0\", (-0.085, 0.69), false, true)"
+  - "lblI1 = Text(\"I_1\", (-0.085, 0.51), false, true)"
+  - "lblI2 = Text(\"I_2\", (-0.085, 0.34), false, true)"
+  - "lblI3 = Text(\"I_3\", (-0.085, 0.17), false, true)"
+  - "lblI4 = Text(\"I_4\", (-0.085, 0.00), false, true)"
+  - "SetColor(lblI1, \"#1d4ed8\")"
+  - "SetColor(lblI2, \"#1d4ed8\")"
+  - "SetColor(lblI3, \"#1d4ed8\")"
+  - "SetColor(lblI4, \"#1d4ed8\")"
+  - "SetConditionToShowObject(lblI1, k >= 1)"
+  - "SetConditionToShowObject(lblI2, k >= 2)"
+  - "SetConditionToShowObject(lblI3, k >= 3)"
+  - "SetConditionToShowObject(lblI4, k >= 4)"
+  - "ruler = Segment((0, -0.18), (1, -0.18))"
+  - "SetColor(ruler, \"#475569\")"
+  - "SetLineThickness(ruler, 2)"
+  - "ShowLabel(ruler, false)"
+  - "rTicks = Sequence(Segment((j/4, -0.24), (j/4, -0.12)), j, 0, 4)"
+  - "SetColor(rTicks, \"#475569\")"
+  - "ShowLabel(rTicks, false)"
+  - "rt0 = Text(\"0\", (-0.015, -0.46), false, true)"
+  - "rt1 = Text(\"1/4\", (0.222, -0.46), false, true)"
+  - "rt2 = Text(\"1/2\", (0.472, -0.46), false, true)"
+  - "rt3 = Text(\"3/4\", (0.722, -0.46), false, true)"
+  - "rt4 = Text(\"1\", (0.985, -0.46), false, true)"
 
 # --- LAB-ENHANCED-START ---
-bounds: [-0.15, 1.15, -0.5, 1.4]
-summary: 'مقایسهٔ پوشش باز بدون زیرپوشش متناهی روی (0, 1) با تودرتوسازی دوتکه روی [0, 1]'
+bounds: [-0.16, 1.14, -0.72, 3.26]
+summary: 'مقایسهٔ دوپنلی پوشش باز بدون زیرپوشش متناهی روی (0, 1) با دوتکه‌سازی تودرتوی فشرده روی [0, 1]'
 watch: ["N", "k"]
 controls:
   - name: N
@@ -150,6 +276,11 @@ readouts:
     vars: ["k"]
     formula: '2^{-{k:d}} = \frac{1}{{2^k:d}} \approx {2^(-k):.4f}'
     accent: '#2563eb'
+  - label: 'دام افتادن در $G_{\alpha_0}$'
+    vars: ["k"]
+    cases:
+      - { when: 'k < 4', text: 'هنوز بزرگ‌تر از شعاع همسایگی $p$' }
+      - { when: 'k >= 4', text: '$I_k \subset G_{\alpha_0}$ — تناقض حاصل شد! ✓' }
 presets:
   - id: small-cover
     label: 'زیرپوشش $N=3$'
@@ -160,9 +291,9 @@ presets:
     set: { N: 25, k: 2 }
     note: 'حتی با $25$ مجموعه هم $P=1/50$ جا می‌ماند!'
   - id: deep-bisection
-    label: 'دوتکهٔ $k=4$'
+    label: 'دوتکهٔ $k=4$ (به دام افتادن)'
     set: { N: 10, k: 4 }
-    note: 'قطر بازه به $2^{-4}=1/16$ کاهش یافته و در یک مجموعهٔ باز جای می‌گیرد.'
+    note: 'بازهٔ $I_4 = [0.3125, 0.375]$ به‌طور کامل درون نوار بنفش $G_{\alpha_0}$ می‌افتد!'
 poe:
   prompt: 'با افزایش $N$ از $3$ به $25$ در پوشش $\{(1/n, 1)\}$، آیا نقطهٔ جاماندهٔ $P=1/(2N)$ از بین می‌رود؟'
   type: choice
@@ -178,25 +309,30 @@ missions:
     check: "N >= 20"
     success: 'درست! ناپدید نشدن این شکاف دلیل نافشرده‌بودن $(0, 1)$ است.'
   - id: shrink-box
-    title: 'کوچک‌سازی بازهٔ تودرتو'
-    prompt: 'عمق دوتکه‌کردن $k$ را به $4$ برسانید تا طول بازه به $2^{-4} = 0.0625$ برسد.'
+    title: 'به دام انداختن $I_4$ درون $G_{\alpha_0}$'
+    prompt: 'عمق دوتکه‌کردن $k$ را به $4$ برسانید تا بازهٔ آبی کاملاً درون نوار بنفش قرار گیرد.'
     check: "k == 4"
     success: 'عالی! در هاینه–بورل دقیقاً همین کوچک‌شدن طول، وجود زیرپوشش تک‌عضوی را می‌سازد.'
 # --- LAB-ENHANCED-END ---
-caption: 'بالا: اجتماع متناهی $(1/N, 1)$ همیشه شکاف قرمز $(0, 1/N]$ را رها می‌کند. پایین: بازهٔ دو نیم‌شدهٔ $[a, b]$ سرانجام درون یک مجموعهٔ باز جای می‌گیرد.'
+caption: 'بالا: اجتماع متناهی $(1/N, 1)$ همیشه شکاف قرمز $(0, 1/N]$ و نقطهٔ $P=1/(2N)$ را رها می‌کند. پایین: بازهٔ تودرتوی $I_k$ درون همسایگی بنفش $G_{\alpha_0} \ni p$ به دام می‌افتد.'
 explain:
-  - text: 'پاره‌خط سبز (بالا): اجتماع $G_2 \cup \dots \cup G_N$ که بازهٔ $(1/N, 1)$ را می‌پوشاند، اما بخش $(0, 1/N]$ بی‌سرپوش می‌ماند.'
+  - text: 'پاره‌خط سبز (بالا): اجتماع متناهی $(1/N, 1)$ که بخش قرمز $(0, 1/N]$ را بی‌سرپوش می‌گذارد.'
     color: '#059669'
     style: line
-    tag: 'بالا'
-  - text: 'نقطهٔ قرمز $P = 1/(2N)$ همواره درون $(0, 1)$ و بیرون از هر زیرپوشش متناهی می‌ماند.'
+    tag: 'پوشش متناهی'
+  - text: 'نقطهٔ قرمز $P = 1/(2N)$ همواره درون $(0, 1)$ و بیرون از هر زیرپوشش متناهی است.'
     color: '#dc2626'
     style: dot
-    tag: 'شاهد'
-  - text: 'پاره‌خط آبی (پایین): بازهٔ تودرتو با طول $2^{-k}$ با بزرگ شدن $k$ ناگزیر درون یک مجموعهٔ باز دربرگیرندهٔ نقطهٔ اشتراک قرار می‌گیرد.'
+    tag: 'شاهد فرار'
+  - text: 'بازه‌های آبی تودرتوی $I_0 \supset I_1 \supset \dots \supset I_k$ با طول $2^{-k}$ روی $[0, 1]$.'
     color: '#2563eb'
     style: line
-    tag: 'پایین'
+    tag: 'دوتکه‌سازی'
+  - text: 'نوار بنفش $G_{\alpha_0}$ همسایگی بازی است که نقطهٔ مشترک $p = 1/3$ و سرانجام کل $I_4$ را در بر می‌گیرد.'
+    color: '#7c3aed'
+    style: square
+    tag: 'دام فشردگی'
+    set: { N: 10, k: 4 }
 ```
 :::
 ::::

@@ -75,47 +75,96 @@ tags:
 :::pane
 ```geogebra
 id: "quantifier-lab"
-appName: graphing
+appName: geometry
 width: 800
 height: 480
 language: en
+equalAxes: true
 showToolBar: false
 showAlgebraInput: false
-showResetIcon: true
+showResetIcon: false
 showZoomButtons: true
 preventFocus: true
+posterState: { mode: 1, x0: 2, y0: 4 }
 
 commands:
   - "mode = Slider(1, 2, 1)"
   - "SetValue(mode, 1)"
-  - "x0 = Slider(-4, 8, 1)"
+  - "SetVisibleInView(mode, 1, false)"
+  - "x0 = Slider(-1, 10, 1)"
   - "SetValue(x0, 2)"
+  - "SetVisibleInView(x0, 1, false)"
   - "y0 = Slider(-2, 10, 1)"
   - "SetValue(y0, 4)"
+  - "SetVisibleInView(y0, 1, false)"
+  - "ShowAxes(true)"
+  - "ShowGrid(true)"
   - "rel: x + y = 5"
   - "SetColor(rel, \"#2563eb\")"
-  - "SetLineThickness(rel, 4)"
+  - "SetLineThickness(rel, 5)"
+  - "ShowLabel(rel, false)"
+  - "SetFixed(rel, true, false)"
+  - "lblRel = Text(\"x + y = 5\", (5.8, -0.85), false, true)"
+  - "SetColor(lblRel, \"#1d4ed8\")"
   - "vLine: x = x0"
   - "SetColor(vLine, \"#0d9488\")"
   - "SetLineStyle(vLine, 1)"
+  - "SetLineThickness(vLine, 3)"
+  - "ShowLabel(vLine, false)"
   - "P = (x0, 5 - x0)"
   - "SetColor(P, \"#059669\")"
-  - "SetPointSize(P, 6)"
+  - "SetPointSize(P, 7)"
+  - "SetCaption(P, \"P\")"
+  - "SetLabelMode(P, 3)"
+  - "XAxis = (x0, 0)"
+  - "SetColor(XAxis, \"#0d9488\")"
+  - "SetPointSize(XAxis, 5)"
+  - "ShowLabel(XAxis, false)"
+  - "projY = Segment((0, 5 - x0), (x0, 5 - x0))"
+  - "SetColor(projY, \"#059669\")"
+  - "SetLineStyle(projY, 1)"
+  - "SetLineThickness(projY, 2)"
+  - "ShowLabel(projY, false)"
+  - "lblM1 = Text(\"\\forall x\\,\\exists y:\\; y = 5 - x_0\", (3.4, 8.6), false, true)"
+  - "SetColor(lblM1, \"#0f766e\")"
   - "SetConditionToShowObject(vLine, mode == 1)"
   - "SetConditionToShowObject(P, mode == 1)"
+  - "SetConditionToShowObject(XAxis, mode == 1)"
+  - "SetConditionToShowObject(projY, mode == 1)"
+  - "SetConditionToShowObject(lblM1, mode == 1)"
   - "hLine: y = y0"
   - "SetColor(hLine, \"#dc2626\")"
   - "SetLineStyle(hLine, 1)"
+  - "SetLineThickness(hLine, 3)"
+  - "ShowLabel(hLine, false)"
   - "Q = (5 - y0, y0)"
   - "SetColor(Q, \"#d97706\")"
-  - "SetPointSize(Q, 6)"
+  - "SetPointSize(Q, 7)"
+  - "SetCaption(Q, \"Q\")"
+  - "SetLabelMode(Q, 3)"
+  - "failX = If(5 - y0 <= 4, 5 - y0 + 3, 5 - y0 - 3)"
+  - "FailPt = (failX, y0)"
+  - "SetColor(FailPt, \"#dc2626\")"
+  - "SetPointStyle(FailPt, 2)"
+  - "SetPointSize(FailPt, 7)"
+  - "SetCaption(FailPt, \"x'\")"
+  - "SetLabelMode(FailPt, 3)"
+  - "failGap = Segment((failX, y0), (failX, 5 - failX))"
+  - "SetColor(failGap, \"#dc2626\")"
+  - "SetLineStyle(failGap, 1)"
+  - "SetLineThickness(failGap, 3)"
+  - "ShowLabel(failGap, false)"
+  - "lblM2 = Text(\"\\exists y\\,\\forall x:\\; x' + y_0 \\neq 5\", (3.4, 8.6), false, true)"
+  - "SetColor(lblM2, \"#b91c1c\")"
   - "SetConditionToShowObject(hLine, mode == 2)"
   - "SetConditionToShowObject(Q, mode == 2)"
-  - "ZoomIn(-6, -4, 10, 11)"
+  - "SetConditionToShowObject(FailPt, mode == 2)"
+  - "SetConditionToShowObject(failGap, mode == 2)"
+  - "SetConditionToShowObject(lblM2, mode == 2)"
 
 # --- LAB-ENHANCED-START ---
-bounds: [-3, 12, -5, 11]
-summary: 'آزمون هندسی ترتیب سورها روی رابطهٔ x + y = 5 در صفحهٔ دکارتی'
+bounds: [-3.5, 10.5, -4.2, 10.2]
+summary: 'آزمون هندسی ترتیب سورها روی خط x + y = 5 با شاهد قائم و مثال نقض افقی'
 watch: ["mode", "x0", "y0"]
 controls:
   - name: mode
@@ -145,18 +194,18 @@ readouts:
   - label: 'حالت منطقی'
     vars: ["mode"]
     cases:
-      - { value: 1, text: '$\forall x\,\exists y\;(x+y=5)$ — درست' }
-      - { value: 2, text: '$\exists y\,\forall x\;(x+y=5)$ — نادرست' }
+      - { value: 1, text: '$\forall x\,\exists y\;(x+y=5)$ — درست ✓' }
+      - { value: 2, text: '$\exists y\,\forall x\;(x+y=5)$ — نادرست ✗' }
   - label: 'شاهد روی خط $x+y=5$'
     vars: ["x0"]
     visibleWhen: "mode == 1"
     formula: 'x_0 = {x0:d} \implies y = 5 - x_0 = {5-x0:d}'
     accent: '#059669'
-  - label: 'تک‌نقطهٔ تلاقی روی $x+y=5$'
+  - label: 'تک‌نقطهٔ تلاقی و مثال نقض'
     vars: ["y0"]
     visibleWhen: "mode == 2"
-    formula: 'y_0 = {y0:d} \implies x = 5 - y_0 = {5-y0:d}'
-    accent: '#d97706'
+    formula: 'y_0 = {y0:d} \implies x = {5-y0:d} \;(\text{only!})'
+    accent: '#dc2626'
 presets:
   - id: ax-1
     label: '$x_0 = 2$'
@@ -169,26 +218,52 @@ presets:
   - id: ex-1
     label: '$y_0 = 4$'
     set: { mode: 2, y0: 4 }
-    note: 'خط افقی $y=4$ تنها یک $x$ ($x=1$) را می‌برد نه همهٔ $x$‌ها را!'
+    note: 'خط افقی $y=4$ تنها در $x=1$ خط آبی را قطع می‌کند و در $x''=4$ مثال نقض می‌دهد.'
   - id: ex-2
     label: '$y_0 = 9$'
     set: { mode: 2, y0: 9 }
     note: 'هیچ $y_0$ ثابتی برای همهٔ $x \in \mathbb{R}$ پاسخ‌گو نیست.'
+poe:
+  prompt: 'کدام‌یک از دو گزارهٔ روی $\mathbb{R}$ درست است؟'
+  type: choice
+  expected: 'ae'
+  options:
+    - { value: 'ae', label: 'فقط $\forall x\,\exists y\,(x+y=5)$' }
+    - { value: 'ea', label: 'فقط $\exists y\,\forall x\,(x+y=5)$' }
+    - { value: 'both', label: 'هر دو درست‌اند' }
+  revealNote: 'وقتی $y$ پس از $x$ می‌آید می‌تواند $y=5-x$ انتخاب شود؛ اما هیچ $y_0$ ثابتی با همهٔ $x$ جمع‌پنج نمی‌دهد.'
+missions:
+  - id: neg-witness
+    title: 'شاهد منفی برای $x_0 \ge 7$'
+    prompt: 'در حالت ۱ مقدار $x_0$ را به دست‌کم $7$ برسانید تا شاهد $y = 5 - x_0$ منفی شود.'
+    check: "mode == 1 && x0 >= 7"
+    success: 'درست! حتی برای $x_0 \ge 7$ نیز شاهد $y \le -2$ وجود دارد.'
+  - id: fail-horiz
+    title: 'آزمون خط افقی بالا ($y_0 \ge 8$)'
+    prompt: 'به حالت ۲ بروید و $y_0 \ge 8$ را بیازمایید تا ببینید شکاف مثال نقض همچنان برقرار است.'
+    check: "mode == 2 && y0 >= 8"
+    success: 'عالی! هر خط افقی تنها یک نقطهٔ مشترک با $x+y=5$ دارد.'
 # --- LAB-ENHANCED-END ---
 caption: 'آزمون هندسی ترتیب سورها روی رابطهٔ $x + y = 5$ در صفحهٔ $\mathbb{R}^2$'
 explain:
-  - text: 'گزارهٔ $\forall x\,\exists y$ را می‌سنجد: هر خط قائم $x = x_0$ خط $x + y = 5$ را در نقطهٔ $P = (x_0,\, 5 - x_0)$ قطع می‌کند.'
-    color: '#0d9488'
+  - text: 'در حالت $\forall x\,\exists y$، هر خط قائم $x=x_0$ یک شاهد سبز $P=(x_0, 5-x_0)$ روی خط آبی می‌یابد.'
+    color: '#059669'
     style: line
     tag: 'حالت ۱'
     when: 'mode == 1'
     set: { mode: 1, x0: 2 }
-  - text: 'گزارهٔ $\exists y\,\forall x$ را می‌سنجد: هر خط افقی $y = y_0$ خط $x + y = 5$ را تنها در یک نقطهٔ $Q = (5 - y_0,\, y_0)$ قطع می‌کند، پس برای کل $\mathbb{R}$ برقرار نیست.'
-    color: '#dc2626'
-    style: line
-    tag: 'حالت ۲'
+  - text: 'در حالت $\exists y\,\forall x$، خط افقی $y=y_0$ تنها در $Q$ خط آبی را قطع می‌کند.'
+    color: '#d97706'
+    style: dot
+    tag: 'تک‌نقطه'
     when: 'mode == 2'
     set: { mode: 2, y0: 4 }
+  - text: 'دایرهٔ توخالی قرمز $x''$ و خط‌چین قائم نشان می‌دهند $x'' + y_0 \neq 5$ (مثال نقض).'
+    color: '#dc2626'
+    style: dashed
+    tag: 'مثال نقض'
+    when: 'mode == 2'
+    set: { mode: 2, y0: 9 }
 ```
 :::
 ::::

@@ -85,82 +85,145 @@ height: 480
 language: en
 showToolBar: false
 showAlgebraInput: false
-showResetIcon: true
+showResetIcon: false
 showZoomButtons: true
 preventFocus: true
+posterState: { mode: 2, y0: 1.0, eps: 0.4 }
 
 commands:
   - "mode = Slider(1, 2, 1)"
   - "SetValue(mode, 1)"
+  - "SetVisibleInView(mode, 1, false)"
   - "eps = Slider(0.05, 0.8, 0.05)"
   - "SetValue(eps, 0.4)"
+  - "SetVisibleInView(eps, 1, false)"
   - "y0 = Slider(0.5, 1.4, 0.05)"
   - "SetValue(y0, 1.0)"
+  - "SetVisibleInView(y0, 1, false)"
   - "ShowAxes(true)"
   - "ShowGrid(true)"
-  - "ptsE = Sequence((2 - 1/k, 0), k, 1, 20)"
-  - "SetColor(ptsE, \"#475569\")"
+  - "epsBand: (x >= 2 - eps) && (x <= 2) && (y >= -0.15) && (y <= 1.95)"
+  - "SetColor(epsBand, \"#f59e0b\")"
+  - "SetFilling(epsBand, 0.13)"
+  - "SetLineThickness(epsBand, 1)"
+  - "ShowLabel(epsBand, false)"
+  - "supWall = Segment((2, -0.15), (2, 1.95))"
+  - "SetColor(supWall, \"#2563eb\")"
+  - "SetLineThickness(supWall, 3)"
+  - "ShowLabel(supWall, false)"
+  - "baseLine = Segment((0, 0), (2.22, 0))"
+  - "SetColor(baseLine, \"#475569\")"
+  - "SetLineThickness(baseLine, 3)"
+  - "ShowLabel(baseLine, false)"
+  - "ptsE = Sequence((2 - 1/k, 0), k, 1, 24)"
+  - "SetColor(ptsE, \"#334155\")"
   - "SetPointSize(ptsE, 4)"
-  - "SetConditionToShowObject(ptsE, mode == 1)"
-  - "supPt = (2, 0)"
-  - "SetColor(supPt, \"#2563eb\")"
-  - "SetPointSize(supPt, 6)"
-  - "SetConditionToShowObject(supPt, mode == 1)"
-  - "winE = Segment((2 - eps, 0.15), (2, 0.15))"
+  - "ShowLabel(ptsE, false)"
+  - "SupPt = (2, 0)"
+  - "SetColor(SupPt, \"#2563eb\")"
+  - "SetPointSize(SupPt, 7)"
+  - "SetCaption(SupPt, \"sup E = 2\")"
+  - "SetLabelMode(SupPt, 3)"
+  - "winE = Segment((2 - eps, 0.85), (2, 0.85))"
   - "SetColor(winE, \"#d97706\")"
-  - "SetLineThickness(winE, 7)"
-  - "SetConditionToShowObject(winE, mode == 1)"
-  - "thrLine = Segment((2 - eps, -0.15), (2 - eps, 1.2))"
+  - "SetLineThickness(winE, 6)"
+  - "ShowLabel(winE, false)"
+  - "thrLine = Segment((2 - eps, -0.15), (2 - eps, 1.95))"
   - "SetColor(thrLine, \"#d97706\")"
   - "SetLineStyle(thrLine, 1)"
-  - "SetConditionToShowObject(thrLine, mode == 1)"
+  - "SetLineThickness(thrLine, 3)"
+  - "ShowLabel(thrLine, false)"
   - "W = (2 - 1 / (floor(1 / eps) + 1), 0)"
   - "SetColor(W, \"#059669\")"
-  - "SetPointSize(W, 6)"
+  - "SetPointSize(W, 8)"
+  - "SetCaption(W, \"w\")"
+  - "SetLabelMode(W, 3)"
+  - "wStem = Segment(W, (x(W), 0.85))"
+  - "SetColor(wStem, \"#059669\")"
+  - "SetLineStyle(wStem, 1)"
+  - "SetLineThickness(wStem, 3)"
+  - "ShowLabel(wStem, false)"
+  - "lblE = Text(\"E = \\{2 - 1/m : m \\in \\mathbb{N}\\}\", (0.08, 2.08), false, true)"
+  - "lblThr = Text(\"2 - \\varepsilon\", (2 - eps - 0.12, 1.55), false, true)"
+  - "SetColor(lblE, \"#1e293b\")"
+  - "SetColor(lblThr, \"#b45309\")"
+  - "SetConditionToShowObject(epsBand, mode == 1)"
+  - "SetConditionToShowObject(supWall, mode == 1)"
+  - "SetConditionToShowObject(baseLine, mode == 1)"
+  - "SetConditionToShowObject(ptsE, mode == 1)"
+  - "SetConditionToShowObject(SupPt, mode == 1)"
+  - "SetConditionToShowObject(winE, mode == 1)"
+  - "SetConditionToShowObject(thrLine, mode == 1)"
   - "SetConditionToShowObject(W, mode == 1)"
-  - "curveF = Curve(t, t^2, t, 0, 1.65)"
+  - "SetConditionToShowObject(wStem, mode == 1)"
+  - "SetConditionToShowObject(lblE, mode == 1)"
+  - "SetConditionToShowObject(lblThr, mode == 1)"
+  - "curveF = Curve(t, t^2, t, 0, 1.62)"
   - "SetColor(curveF, \"#2563eb\")"
   - "SetLineThickness(curveF, 5)"
-  - "SetConditionToShowObject(curveF, mode == 2)"
-  - "targetLine = Segment((0, 2), (2.1, 2))"
+  - "ShowLabel(curveF, false)"
+  - "targetLine = Segment((0, 2), (2.2, 2))"
   - "SetColor(targetLine, \"#dc2626\")"
   - "SetLineThickness(targetLine, 3)"
   - "SetLineStyle(targetLine, 1)"
-  - "SetConditionToShowObject(targetLine, mode == 2)"
+  - "ShowLabel(targetLine, false)"
   - "h = (2 - y0^2) / (2 * (y0 + 1))"
   - "Py = (y0, y0^2)"
   - "SetColor(Py, \"#d97706\")"
-  - "SetPointSize(Py, 6)"
-  - "SetConditionToShowObject(Py, mode == 2)"
+  - "SetPointSize(Py, 7)"
+  - "SetCaption(Py, \"(y, y²)\")"
+  - "SetLabelMode(Py, 3)"
   - "Pstep = (y0 + h, (y0 + h)^2)"
   - "SetColor(Pstep, \"#059669\")"
-  - "SetPointSize(Pstep, 6)"
-  - "SetConditionToShowObject(Pstep, mode == 2)"
+  - "SetPointSize(Pstep, 7)"
+  - "SetCaption(Pstep, \"(y+h, (y+h)²)\")"
+  - "SetLabelMode(Pstep, 3)"
   - "Proot = (sqrt(2), 2)"
   - "SetColor(Proot, \"#7c3aed\")"
-  - "SetPointSize(Proot, 5)"
-  - "SetConditionToShowObject(Proot, mode == 2)"
+  - "SetPointSize(Proot, 6)"
+  - "SetCaption(Proot, \"(√2, 2)\")"
+  - "SetLabelMode(Proot, 3)"
+  - "boundSeg = Segment(Py, (y0 + h, 2))"
+  - "SetColor(boundSeg, \"#d97706\")"
+  - "SetLineStyle(boundSeg, 1)"
+  - "SetLineThickness(boundSeg, 3)"
+  - "ShowLabel(boundSeg, false)"
   - "gapY = Segment((0, y0^2), (0, 2))"
   - "SetColor(gapY, \"#dc2626\")"
-  - "SetLineThickness(gapY, 8)"
-  - "SetConditionToShowObject(gapY, mode == 2)"
+  - "SetLineThickness(gapY, 7)"
+  - "ShowLabel(gapY, false)"
   - "stepX = Segment((y0, 0), (y0 + h, 0))"
   - "SetColor(stepX, \"#059669\")"
-  - "SetLineThickness(stepX, 8)"
-  - "SetConditionToShowObject(stepX, mode == 2)"
+  - "SetLineThickness(stepX, 7)"
+  - "ShowLabel(stepX, false)"
   - "drop1 = Segment((y0, 0), Py)"
   - "SetColor(drop1, \"#94a3b8\")"
   - "SetLineStyle(drop1, 1)"
-  - "SetConditionToShowObject(drop1, mode == 2)"
+  - "ShowLabel(drop1, false)"
   - "drop2 = Segment((y0 + h, 0), Pstep)"
   - "SetColor(drop2, \"#059669\")"
   - "SetLineStyle(drop2, 1)"
+  - "ShowLabel(drop2, false)"
+  - "lblM2 = Text(\"h = \\frac{2 - y^2}{2(y + 1)} \\implies (y + h)^2 < 2\", (0.08, 2.46), false, true)"
+  - "lblF = Text(\"f(t) = t^2\", (1.66, 2.42), false, true)"
+  - "SetColor(lblM2, \"#1e293b\")"
+  - "SetColor(lblF, \"#1d4ed8\")"
+  - "SetConditionToShowObject(curveF, mode == 2)"
+  - "SetConditionToShowObject(targetLine, mode == 2)"
+  - "SetConditionToShowObject(Py, mode == 2)"
+  - "SetConditionToShowObject(Pstep, mode == 2)"
+  - "SetConditionToShowObject(Proot, mode == 2)"
+  - "SetConditionToShowObject(boundSeg, mode == 2)"
+  - "SetConditionToShowObject(gapY, mode == 2)"
+  - "SetConditionToShowObject(stepX, mode == 2)"
+  - "SetConditionToShowObject(drop1, mode == 2)"
   - "SetConditionToShowObject(drop2, mode == 2)"
-  - "ZoomIn(-0.25, -0.35, 2.35, 2.45)"
+  - "SetConditionToShowObject(lblM2, mode == 2)"
+  - "SetConditionToShowObject(lblF, mode == 2)"
 
 # --- LAB-ENHANCED-START ---
-bounds: [-0.25, 2.35, -0.35, 2.45]
-summary: 'Interactive visualization of the epsilon-characterization of sup E and Rudin binomial step y + h'
+bounds: [-0.22, 2.32, -0.32, 2.90]
+summary: 'Interactive epsilon-characterization of sup E and Rudin Theorem 1.21 binomial margin y + h'
 watch: ["mode", "eps", "y0"]
 controls:
   - name: mode
@@ -169,7 +232,7 @@ controls:
     default: 1
     options:
       - { value: 1, label: '1: $\sup E$' }
-      - { value: 2, label: '2: Rudin $y + h$ nudge' }
+      - { value: 2, label: '2: Rudin nudge $y + h$' }
   - name: eps
     type: slider
     label: 'Tolerance $\varepsilon$'
@@ -180,7 +243,7 @@ controls:
     visibleWhen: "mode == 1"
   - name: y0
     type: slider
-    label: 'Chosen $y < \sqrt{2}$'
+    label: 'Value $y < \sqrt{2}$'
     min: 0.5
     max: 1.4
     step: 0.05
@@ -192,7 +255,7 @@ readouts:
     visibleWhen: "mode == 1"
     formula: '\varepsilon = {eps:.2f}'
     accent: '#d97706'
-  - label: 'Witness index $m_0$'
+  - label: 'Witness $m_0$'
     vars: ["eps"]
     visibleWhen: "mode == 1"
     formula: 'm_0 = {floor(1/eps)+1:d} \implies 2 - \frac{1}{m_0} = {2 - 1/(floor(1/eps)+1):.3f}'
@@ -202,63 +265,63 @@ readouts:
     visibleWhen: "mode == 2"
     formula: 'y = {y0:.2f},\; y^2 = {y0*y0:.3f}'
     accent: '#d97706'
-  - label: 'Binomial margin $h$'
+  - label: 'Binomial Nudge $h$'
     vars: ["y0"]
     visibleWhen: "mode == 2"
     formula: 'h = {(2-y0*y0)/(2*(y0+1)):.3f},\; (y+h)^2 = {(y0+(2-y0*y0)/(2*(y0+1)))^2:.3f} < 2'
     accent: '#059669'
 presets:
   - id: wide-eps
-    label: 'Wide window ($\varepsilon=0.40$)'
+    label: 'Wide ($\varepsilon=0.40$)'
     set: { mode: 1, eps: 0.4 }
-    note: 'The amber window $(1.60, 2)$ captures witness $2 - 1/m_0$ strictly above $2 - \varepsilon$.'
+    note: 'The amber band $(1.60, 2)$ captures an emerald witness in $E$.'
   - id: tight-eps
-    label: 'Tight window ($\varepsilon=0.15$)'
+    label: 'Tight ($\varepsilon=0.15$)'
     set: { mode: 1, eps: 0.15 }
-    note: 'Shrinking $\varepsilon$ forces the witness closer to $2$.'
+    note: 'Shrinking $\varepsilon$ pushes the witness $2 - 1/m_0$ closer to $2$.'
   - id: nudge-start
     label: 'Nudge from $y=1.00$'
     set: { mode: 2, y0: 1.0 }
-    note: 'Even from $y = 1.0$, $(y + h)^2$ stays strictly below $2$.'
+    note: 'The linear upper-bound chord of slope $2(y+1)$ keeps $(y+h)^2 < 2$.'
   - id: nudge-near
     label: 'Near $\sqrt{2}$ ($y=1.35$)'
     set: { mode: 2, y0: 1.35 }
-    note: 'Step $h$ shrinks with $2 - y^2$, yet $(y + h)^2 < 2$ still holds.'
+    note: 'Step $h$ shrinks with $2-y^2$, yet $(y+h)^2 < 2$ still holds strictly.'
 poe:
   prompt: 'For $\varepsilon = 0.15$, what is the smallest $m_0 \in \mathbb{N}$ such that $2 - 1/m_0 > 2 - \varepsilon$?'
   type: number
   expected: 7
   tolerance: 0
-  revealNote: 'Since $1/0.15 \approx 6.67$, the first integer witness is $m_0 = 7$.'
+  revealNote: 'Since $1/0.15 \approx 6.67$, the first integer is $m_0 = 7$ ($2 - 1/7 \approx 1.857 > 1.85$).'
 missions:
   - id: eps-witness-m10
-    title: 'Trap a witness for $\varepsilon \le 0.10$'
-    prompt: 'In Mode 1, lower $\varepsilon$ to $\le 0.10$ so $m_0 \ge 11$.'
+    title: 'Capture Witness for $\varepsilon \le 0.10$'
+    prompt: 'In mode 1, reduce $\varepsilon \le 0.10$ so the witness jumps to $m_0 \ge 11$.'
     check: "mode == 1 && eps <= 0.1001"
-    success: 'Confirmed! No $\gamma < 2$ can stay an upper bound of $E$.'
+    success: 'Exact! No $\gamma < 2$ can remain an upper bound of $E$.'
   - id: binomial-tight
-    title: 'Margin near $\sqrt{2}$'
-    prompt: 'Switch to Mode 2 and pick $y$ so the gap $2 - y^2 < 0.20$.'
+    title: 'Margin Near $\sqrt{2}$'
+    prompt: 'Switch to mode 2 and set $y$ so the vertical gap $2 - y^2 < 0.20$.'
     check: "mode == 2 && (2 - y0*y0) < 0.20"
-    success: 'Great! $(y+h)^2 < 2$ persists arbitrarily close to $\sqrt{2}$.'
+    success: 'Nice! Even right below $\sqrt{2}$, $(y+h)^2 < 2$ still holds.'
 # --- LAB-ENHANCED-END ---
-caption: 'Mode 1: epsilon-witness inside $E = \{2 - 1/m\}$. Mode 2: Rudin Theorem 1.21 binomial margin $(y + h)^2 < 2$.'
+caption: 'Mode 1: epsilon band and witness in $E = \{2 - 1/m\}$. Mode 2: binomial margin $(y+h)^2 < 2$ and upper-bound chord in Rudin Theorem 1.21.'
 explain:
-  - text: 'Choosing $m_0 = \lfloor 1/\varepsilon \rfloor + 1$ guarantees $2 - 1/m_0 > 2 - \varepsilon$, proving $2 = \sup E$.'
+  - text: 'The amber band $(2-\varepsilon, 2)$ always traps an emerald witness $w = 2 - 1/m_0 \in E$.'
     color: '#059669'
     style: dot
     tag: 'Mode 1'
     when: 'mode == 1'
     set: { mode: 1, eps: 0.15 }
-  - text: 'The red vertical gap $(y^2, 2)$ sets the horizontal nudge $h = \frac{2 - y^2}{2(y + 1)} < 1$.'
+  - text: 'Vertical red gap $(y^2, 2)$ drives the horizontal step $h = \frac{2 - y^2}{2(y + 1)} < 1$.'
     color: '#dc2626'
     style: line
-    tag: 'Mode 2'
+    tag: 'Gap'
     when: 'mode == 2'
     set: { mode: 2, y0: 1.0 }
-  - text: 'Because $(y + h)^2 - y^2 < 2h(y + 1) = 2 - y^2$, the green point $(y + h,\, (y + h)^2)$ stays strictly below $2$.'
-    color: '#059669'
-    style: dot
+  - text: 'Dashed amber chord of slope $2(y+1)$ shows why $(y+h)^2$ lands strictly below $2$.'
+    color: '#d97706'
+    style: dashed
     tag: 'Bound'
     when: 'mode == 2'
     set: { mode: 2, y0: 1.35 }
