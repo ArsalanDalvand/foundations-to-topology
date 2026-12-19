@@ -16,6 +16,7 @@ chapters:
   - theory-foundations-to-topology
 - id: ch01-sentential-logic
   title_fa: فصل ۱ منطق گزاره‌ای
+  title_en: "Chapter 1: Sentential Logic"
   handout: ch01-sentential-logic-handout
   atoms:
   - deductive-validity-and-logical-form
@@ -38,6 +39,7 @@ chapters:
   - pitfall-affirming-the-consequent
 - id: ch02-quantificational-logic
   title_fa: فصل ۲ منطق سوری
+  title_en: "Chapter 2: Quantificational Logic"
   handout: ch02-quantificational-logic-handout
   atoms:
   - universal-quantifier
@@ -54,6 +56,7 @@ chapters:
   - pitfall-element-vs-subset-in-power-sets
 - id: ch03-proof-strategies
   title_fa: فصل ۳ استراتژی‌های برهان
+  title_en: "Chapter 3: Proof Strategies"
   handout: ch03-proof-strategies-handout
   atoms:
   - givens-goal-proof-framework
@@ -74,6 +77,7 @@ chapters:
   - pitfall-variable-reuse-and-proof-scope
 - id: ch04-induction-and-recursion
   title_fa: فصل ۴ استقرای ریاضی و بازگشت
+  title_en: "Chapter 4: Mathematical Induction and Recursion"
   handout: ch04-induction-and-recursion-handout
   atoms:
   - principle-of-mathematical-induction
@@ -90,6 +94,7 @@ chapters:
   - pitfall-induction-base-and-step-errors
 - id: ch05-sets-relations-and-functions
   title_fa: فصل ۵ مجموعه‌ها، روابط و توابع
+  title_en: "Chapter 5: Sets, Relations, and Functions"
   handout: ch05-sets-relations-and-functions-handout
   atoms:
   - axiom-of-extension
@@ -110,6 +115,7 @@ chapters:
   - inverse-functions-and-invertibility-criterion
 - id: ch06-order-choice-and-countability
   title_fa: فصل ۶ ترتیب، اصل انتخاب و شمارایی
+  title_en: "Chapter 6: Order, Axiom of Choice, and Countability"
   handout: ch06-order-choice-and-countability-handout
   atoms:
   - recursion-theorem
