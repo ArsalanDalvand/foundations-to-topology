@@ -92,7 +92,7 @@ equalAxes: true
 showToolBar: false
 showAlgebraInput: false
 showResetIcon: false
-showZoomButtons: true
+showZoomButtons: false
 preventFocus: true
 posterState: { mode: 4, k: 2.0 }
 
@@ -111,10 +111,12 @@ commands:
   - "SetColor(B, \"#2563eb\")"
   - "SetPointSize(A, 6)"
   - "SetPointSize(B, 6)"
-  - "SetCaption(A, \"A = -2\")"
-  - "SetCaption(B, \"B = 2\")"
-  - "SetLabelMode(A, 3)"
-  - "SetLabelMode(B, 3)"
+  - "ShowLabel(A, false)"
+  - "ShowLabel(B, false)"
+  - "lblA = Text(\"A = -2\", (-2.65, -0.32), false, true)"
+  - "lblB = Text(\"B = 2\", (1.42, -0.32), false, true)"
+  - "SetColor(lblA, \"#dc2626\")"
+  - "SetColor(lblB, \"#2563eb\")"
   - "SetFixed(A, true, false)"
   - "SetFixed(B, true, false)"
   - "c1 = Circle(A, k)"
@@ -143,9 +145,11 @@ commands:
   - "C4 = If(abs(k - 1) > 0.01, ((-2 - 2 * k^2) / (1 - k^2), 0))"
   - "SetColor(C4, \"#d97706\")"
   - "SetPointSize(C4, 5)"
-  - "SetCaption(C4, \"C\")"
-  - "SetLabelMode(C4, 3)"
+  - "ShowLabel(C4, false)"
   - "SetConditionToShowObject(C4, mode == 4 && abs(k - 1) > 0.01)"
+  - "lblC4 = Text(\"C\", (If(abs(k - 1) > 0.01, (-2 - 2 * k^2) / (1 - k^2) - 0.16, 0), -0.32), false, true)"
+  - "SetColor(lblC4, \"#b45309\")"
+  - "SetConditionToShowObject(lblC4, mode == 4 && abs(k - 1) > 0.01)"
   - "Z = (2, 2.66)"
   - "SetColor(Z, \"#7c3aed\")"
   - "SetPointSize(Z, 7)"
@@ -163,14 +167,14 @@ commands:
   - "ShowLabel(segZB, false)"
   - "dA = Distance(Z, A)"
   - "dB = Distance(Z, B)"
-  - "lblRe = Text(\"\\operatorname{Re}(z)\", (6.7, -0.58), false, true)"
-  - "lblIm = Text(\"\\operatorname{Im}(z)\", (0.35, 4.35), false, true)"
+  - "lblRe = Text(\"\\operatorname{Re}(z)\", (6.7, -0.32), false, true)"
+  - "lblIm = Text(\"\\operatorname{Im}(z)\", (0.38, 4.25), false, true)"
   - "SetColor(lblRe, \"#334155\")"
   - "SetColor(lblIm, \"#334155\")"
-  - "lblEq1 = Text(\"|z - A| = k\", (-6.0, 4.1), false, true)"
-  - "lblEq2 = Text(\"|z - A| = |z - B|\", (-6.0, 4.1), false, true)"
-  - "lblEq3 = Text(\"|z - A| + |z - B| = 6\", (-6.0, 4.1), false, true)"
-  - "lblEq4 = Text(\"|z - A| = k\\,|z - B|\", (-6.0, 4.1), false, true)"
+  - "lblEq1 = Text(\"|z - A| = k\", (-6.2, 4.15), false, true)"
+  - "lblEq2 = Text(\"|z - A| = |z - B|\", (-6.2, 4.15), false, true)"
+  - "lblEq3 = Text(\"|z - A| + |z - B| = 6\", (-6.2, 4.15), false, true)"
+  - "lblEq4 = Text(\"|z - A| = k\\,|z - B|\", (-6.2, 4.15), false, true)"
   - "SetColor(lblEq1, \"#1d4ed8\")"
   - "SetColor(lblEq2, \"#047857\")"
   - "SetColor(lblEq3, \"#6d28d9\")"
@@ -181,7 +185,7 @@ commands:
   - "SetConditionToShowObject(lblEq4, mode == 4)"
 
 # --- LAB-ENHANCED-START ---
-bounds: [-6.5, 8.5, -5.0, 5.0]
+bounds: [-6.6, 8.4, -4.5, 4.5]
 summary: 'مقایسهٔ چهار مکان هندسی پایه در صفحهٔ مختلط C همراه با نقطهٔ کاوشگر قابل‌جابه‌جایی z'
 watch: ["mode", "k", "dA", "dB"]
 controls:

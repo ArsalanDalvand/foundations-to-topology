@@ -67,7 +67,7 @@ $$
 
 ## 2. Boundary Analysis: Order, Non-Commutativity, and Identity
 
-* **Domain-range compatibility (`#H1`):** To form $g \circ f$, we need $\operatorname{ran} f \subseteq \operatorname{dom} g$. This condition can hold for $g \circ f$ without holding for $f \circ g$ (for example, when $X \neq Z$).
+* **Domain-range compatibility ($H_1$):** To form $g \circ f$, we need $\operatorname{ran} f \subseteq \operatorname{dom} g$. This condition can hold for $g \circ f$ without holding for $f \circ g$ (for example, when $X \neq Z$).
 * **Non-commutativity:** Even when both $f \circ g$ and $g \circ f$ are defined (for instance, $f: X \to Y$ and $g: Y \to X$, or $f, g: X \to X$), the two composites need not be equal. For example, on $X = \{0, 1\}$, taking $f(x) = 0$ and $g(x) = 1$ gives $(f \circ g)(x) = 0$ whereas $(g \circ f)(x) = 1$.
 * **Identity unit:** The identity map $I_X: X \to X$ acts as a multiplicative unit: for any $f: X \to Y$, $I_Y \circ f = f = f \circ I_X$.
 

@@ -62,8 +62,8 @@ Because $x$ is completely unspecified, this pointwise implication is the exact e
 ## 2. Converse and Boundary Analysis
 
 * **Converse status:** The converse implication $x \in B \to x \in A \setminus C$ is **false** in general.
-* **Counterexample to the converse:** Let $A = \{1\}$, $B = \{1, 2\}$, and $C = \{1\}$. Then $A \setminus B = \emptyset \subseteq C$, so `#H1` and `#H2` both hold. For $x = 2$, we have $x \in B$, yet $x \notin A \setminus C$ because $A \setminus C = \emptyset$.
-* **Necessity of hypothesis `#H2`:** If $A \setminus B \subseteq C$ is dropped, the theorem fails. Take $A = \{1\}$, $B = \emptyset$, $C = \emptyset$, and $x = 1$: then $x \in A \setminus C = \{1\}$, while $x \notin B$.
+* **Counterexample to the converse:** Let $A = \{1\}$, $B = \{1, 2\}$, and $C = \{1\}$. Then $A \setminus B = \emptyset \subseteq C$, so $H_1$ and $H_2$ both hold. For $x = 2$, we have $x \in B$, yet $x \notin A \setminus C$ because $A \setminus C = \emptyset$.
+* **Necessity of hypothesis $H_2$:** If $A \setminus B \subseteq C$ is dropped, the theorem fails. Take $A = \{1\}$, $B = \emptyset$, $C = \emptyset$, and $x = 1$: then $x \in A \setminus C = \{1\}$, while $x \notin B$.
 
 ---
 

@@ -74,7 +74,7 @@ equalAxes: true
 showToolBar: false
 showAlgebraInput: false
 showResetIcon: false
-showZoomButtons: true
+showZoomButtons: false
 preventFocus: true
 posterState: { mode: 4 }
 
@@ -90,8 +90,8 @@ commands:
   - "SetLineThickness(U, 3)"
   - "ShowLabel(U, false)"
   - "SetFixed(U, true, false)"
-  - "cA = Circle((-1.1, 0.1), 2.05)"
-  - "cB = Circle((1.1, 0.1), 2.05)"
+  - "cA = Circle((-1.1, 0.22), 1.95)"
+  - "cB = Circle((1.1, 0.22), 1.95)"
   - "SetColor(cA, \"#2563eb\")"
   - "SetColor(cB, \"#dc2626\")"
   - "SetLineThickness(cA, 4)"
@@ -100,10 +100,10 @@ commands:
   - "ShowLabel(cB, false)"
   - "SetFixed(cA, true, false)"
   - "SetFixed(cB, true, false)"
-  - "rInter: (x + 1.1)^2 + (y - 0.1)^2 <= 4.2025 && (x - 1.1)^2 + (y - 0.1)^2 <= 4.2025"
-  - "rUnion: (x + 1.1)^2 + (y - 0.1)^2 <= 4.2025 || (x - 1.1)^2 + (y - 0.1)^2 <= 4.2025"
-  - "rDiff: (x + 1.1)^2 + (y - 0.1)^2 <= 4.2025 && (x - 1.1)^2 + (y - 0.1)^2 >= 4.2025"
-  - "rSym: ((x + 1.1)^2 + (y - 0.1)^2 <= 4.2025 && (x - 1.1)^2 + (y - 0.1)^2 >= 4.2025) || ((x - 1.1)^2 + (y - 0.1)^2 <= 4.2025 && (x + 1.1)^2 + (y - 0.1)^2 >= 4.2025)"
+  - "rInter: (x + 1.1)^2 + (y - 0.22)^2 <= 3.8025 && (x - 1.1)^2 + (y - 0.22)^2 <= 3.8025"
+  - "rUnion: (x + 1.1)^2 + (y - 0.22)^2 <= 3.8025 || (x - 1.1)^2 + (y - 0.22)^2 <= 3.8025"
+  - "rDiff: (x + 1.1)^2 + (y - 0.22)^2 <= 3.8025 && (x - 1.1)^2 + (y - 0.22)^2 >= 3.8025"
+  - "rSym: ((x + 1.1)^2 + (y - 0.22)^2 <= 3.8025 && (x - 1.1)^2 + (y - 0.22)^2 >= 3.8025) || ((x - 1.1)^2 + (y - 0.22)^2 <= 3.8025 && (x + 1.1)^2 + (y - 0.22)^2 >= 3.8025)"
   - "SetColor(rInter, \"#2563eb\")"
   - "SetColor(rUnion, \"#0d9488\")"
   - "SetColor(rDiff, \"#d97706\")"
@@ -120,9 +120,9 @@ commands:
   - "SetConditionToShowObject(rUnion, mode == 2)"
   - "SetConditionToShowObject(rDiff, mode == 3)"
   - "SetConditionToShowObject(rSym, mode == 4)"
-  - "X = (0, 0.1)"
-  - "inA = If((x(X) + 1.1)^2 + (y(X) - 0.1)^2 <= 4.2025, 1, 0)"
-  - "inB = If((x(X) - 1.1)^2 + (y(X) - 0.1)^2 <= 4.2025, 1, 0)"
+  - "X = (0, 0.22)"
+  - "inA = If((x(X) + 1.1)^2 + (y(X) - 0.22)^2 <= 3.8025, 1, 0)"
+  - "inB = If((x(X) - 1.1)^2 + (y(X) - 0.22)^2 <= 3.8025, 1, 0)"
   - "inRes = If(mode == 1, If(inA == 1 && inB == 1, 1, 0), If(mode == 2, If(inA == 1 || inB == 1, 1, 0), If(mode == 3, If(inA == 1 && inB == 0, 1, 0), If(inA + inB == 1, 1, 0))))"
   - "XHalo = Circle(X, 0.25)"
   - "SetDynamicColor(XHalo, If(inRes == 1, 0.02, 0.86), If(inRes == 1, 0.59, 0.15), If(inRes == 1, 0.41, 0.15))"
@@ -136,10 +136,10 @@ commands:
   - "lblU = Text(\"U\", (-4.22, 2.38), false, true)"
   - "lblA = Text(\"A\", (-2.75, 1.98), false, true)"
   - "lblB = Text(\"B\", (2.42, 1.98), false, true)"
-  - "lblM1 = Text(\"A \\cap B\", (-0.55, -2.42), false, true)"
-  - "lblM2 = Text(\"A \\cup B\", (-0.55, -2.42), false, true)"
-  - "lblM3 = Text(\"A \\setminus B\", (-0.72, -2.42), false, true)"
-  - "lblM4 = Text(\"A \\triangle B\", (-0.65, -2.42), false, true)"
+  - "lblM1 = Text(\"A \\cap B\", (-0.55, -2.08), false, true)"
+  - "lblM2 = Text(\"A \\cup B\", (-0.55, -2.08), false, true)"
+  - "lblM3 = Text(\"A \\setminus B\", (-0.72, -2.08), false, true)"
+  - "lblM4 = Text(\"A \\triangle B\", (-0.65, -2.08), false, true)"
   - "SetColor(lblU, \"#475569\")"
   - "SetColor(lblA, \"#1d4ed8\")"
   - "SetColor(lblB, \"#b91c1c\")"

@@ -82,7 +82,7 @@ equalAxes: true
 showToolBar: false
 showAlgebraInput: false
 showResetIcon: false
-showZoomButtons: true
+showZoomButtons: false
 preventFocus: true
 posterState: { m: 2, showEquiv: 1 }
 
@@ -159,19 +159,29 @@ commands:
   - "SetPointSize(Q, 7)"
   - "ShowLabel(Q, false)"
   - "SetFixed(Q, true, false)"
-  - "lblB1 = Text(\"B_1\", (-0.54, 0.56), false, true)"
-  - "lblB2 = Text(\"B_2\", (-0.86, 0.82), false, true)"
-  - "lblBi = Text(\"B_\\infty\", (-1.24, 1.08), false, true)"
+  - "lblB1 = Text(\"B_1\", (-0.46, 0.62), false, true)"
+  - "lblB2 = Text(\"B_2\", (-0.94, 0.86), false, true)"
+  - "lblBi = Text(\"B_\\infty\", (-1.32, 1.12), false, true)"
   - "SetColor(lblB1, \"#b45309\")"
   - "SetColor(lblB2, \"#1d4ed8\")"
   - "SetColor(lblBi, \"#047857\")"
-  - "lblP = Text(\"P(0.7, 0.7)\", (0.14, 0.56), false, true)"
-  - "lblQ = Text(\"Q(0.8, 0.8)\", (0.87, 0.84), false, true)"
+  - "pLead = Segment(P, (1.06, 0.56))"
+  - "SetColor(pLead, \"#dc2626\")"
+  - "SetLineStyle(pLead, 1)"
+  - "SetLineThickness(pLead, 2)"
+  - "ShowLabel(pLead, false)"
+  - "qLead = Segment(Q, (1.06, 0.88))"
+  - "SetColor(qLead, \"#7c3aed\")"
+  - "SetLineStyle(qLead, 1)"
+  - "SetLineThickness(qLead, 2)"
+  - "ShowLabel(qLead, false)"
+  - "lblP = Text(\"P(0.7, 0.7)\", (1.10, 0.64), false, true)"
+  - "lblQ = Text(\"Q(0.8, 0.8)\", (1.10, 0.96), false, true)"
   - "SetColor(lblP, \"#b91c1c\")"
   - "SetColor(lblQ, \"#6d28d9\")"
 
 # --- LAB-ENHANCED-START ---
-bounds: [-1.42, 1.42, -1.38, 1.38]
+bounds: [-1.85, 2.35, -1.26, 1.26]
 summary: 'True-aspect geometric comparison of l1, l2, and l-infinity unit balls in R^2 with inscribed equivalence ball'
 watch: ["m", "showEquiv"]
 controls:

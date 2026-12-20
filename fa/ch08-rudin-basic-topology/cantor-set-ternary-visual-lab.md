@@ -89,7 +89,7 @@ language: en
 showToolBar: false
 showAlgebraInput: false
 showResetIcon: false
-showZoomButtons: true
+showZoomButtons: false
 preventFocus: true
 posterState: { n: 4 }
 
@@ -150,17 +150,17 @@ commands:
   - "SetConditionToShowObject(E2, n >= 2)"
   - "SetConditionToShowObject(E3, n >= 3)"
   - "SetConditionToShowObject(E4, n >= 4)"
-  - "tE0 = Text(\"E_0\", (-0.11, 3.92), false, true)"
-  - "tE1 = Text(\"E_1\", (-0.11, 2.92), false, true)"
-  - "tE2 = Text(\"E_2\", (-0.11, 1.92), false, true)"
-  - "tE3 = Text(\"E_3\", (-0.11, 0.92), false, true)"
-  - "tE4 = Text(\"E_4\", (-0.11, -0.08), false, true)"
-  - "tL0 = Text(\"1\", (1.04, 3.92), false, true)"
-  - "tL1 = Text(\"\\frac{2}{3}\", (1.04, 2.92), false, true)"
-  - "tL2 = Text(\"\\frac{4}{9}\", (1.04, 1.92), false, true)"
-  - "tL3 = Text(\"\\frac{8}{27}\", (1.04, 0.92), false, true)"
-  - "tL4 = Text(\"\\frac{16}{81}\", (1.04, -0.08), false, true)"
-  - "tRem = Text(\"\\text{removed } (1/3,\\, 2/3)\", (0.375, 3.30), false, true)"
+  - "tE0 = Text(\"E_0\", (-0.11, 4.10), false, true)"
+  - "tE1 = Text(\"E_1\", (-0.11, 3.10), false, true)"
+  - "tE2 = Text(\"E_2\", (-0.11, 2.10), false, true)"
+  - "tE3 = Text(\"E_3\", (-0.11, 1.10), false, true)"
+  - "tE4 = Text(\"E_4\", (-0.11, 0.10), false, true)"
+  - "tL0 = Text(\"1\", (1.04, 4.10), false, true)"
+  - "tL1 = Text(\"\\frac{2}{3}\", (1.04, 3.22), false, true)"
+  - "tL2 = Text(\"\\frac{4}{9}\", (1.04, 2.22), false, true)"
+  - "tL3 = Text(\"\\frac{8}{27}\", (1.04, 1.22), false, true)"
+  - "tL4 = Text(\"\\frac{16}{81}\", (1.04, 0.22), false, true)"
+  - "tRem = Text(\"\\small (1/3,\\, 2/3)\", (0.405, 3.45), false, true)"
   - "SetColor(tRem, \"#b91c1c\")"
   - "SetConditionToShowObject(tE1, n >= 1)"
   - "SetConditionToShowObject(tE2, n >= 2)"
@@ -178,14 +178,14 @@ commands:
   - "rTicks = Sequence(Segment((k/9, -0.53), (k/9, -0.39)), k, 0, 9)"
   - "SetColor(rTicks, \"#475569\")"
   - "ShowLabel(rTicks, false)"
-  - "rl0 = Text(\"0\", (-0.015, -0.82), false, true)"
-  - "rl1 = Text(\"1/9\", (0.078, -0.82), false, true)"
-  - "rl2 = Text(\"2/9\", (0.188, -0.82), false, true)"
-  - "rl3 = Text(\"1/3\", (0.302, -0.82), false, true)"
-  - "rl6 = Text(\"2/3\", (0.635, -0.82), false, true)"
-  - "rl7 = Text(\"7/9\", (0.745, -0.82), false, true)"
-  - "rl8 = Text(\"8/9\", (0.855, -0.82), false, true)"
-  - "rl9 = Text(\"1\", (0.985, -0.82), false, true)"
+  - "rl0 = Text(\"\\small 0\", (-0.015, -0.62), false, true)"
+  - "rl1 = Text(\"\\small 1/9\", (0.078, -0.62), false, true)"
+  - "rl2 = Text(\"\\small 2/9\", (0.188, -0.62), false, true)"
+  - "rl3 = Text(\"\\small 1/3\", (0.302, -0.62), false, true)"
+  - "rl6 = Text(\"\\small 2/3\", (0.635, -0.62), false, true)"
+  - "rl7 = Text(\"\\small 7/9\", (0.745, -0.62), false, true)"
+  - "rl8 = Text(\"\\small 8/9\", (0.855, -0.62), false, true)"
+  - "rl9 = Text(\"\\small 1\", (0.985, -0.62), false, true)"
 
 # --- LAB-ENHANCED-START ---
 bounds: [-0.16, 1.15, -1.05, 4.55]

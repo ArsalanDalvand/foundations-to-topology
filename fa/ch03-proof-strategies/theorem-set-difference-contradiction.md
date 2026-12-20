@@ -70,8 +70,8 @@ $$
 ## ۲. وضعیت عکس قضیه و تحلیل مرزی
 
 * **وضعیت عکس قضیه:** استلزام عکسِ $x \in B \to x \in A \setminus C$ در حالت کلی **نادرست** است.
-* **مثال نقض برای عکس قضیه:** قرار دهید $A = \{1\}$، $B = \{1, 2\}$ و $C = \{1\}$. آنگاه $A \setminus B = \emptyset \subseteq C$ است؛ بنابراین هر دو فرض `#H1` و `#H2` برقرارند. به ازای $x = 2$ داریم $x \in B$، اما $x \notin A \setminus C$ زیرا $A \setminus C = \emptyset$.
-* **ضرورت فرض `#H2`:** اگر شرط $A \setminus B \subseteq C$ حذف شود، قضیه شکست می‌خورد. قرار دهید $A = \{1\}$، $B = \emptyset$، $C = \emptyset$ و $x = 1$: در این صورت $x \in A \setminus C = \{1\}$، در حالی که $x \notin B$.
+* **مثال نقض برای عکس قضیه:** قرار دهید $A = \{1\}$، $B = \{1, 2\}$ و $C = \{1\}$. آنگاه $A \setminus B = \emptyset \subseteq C$ است؛ بنابراین هر دو فرض $H_1$ و $H_2$ برقرارند. به ازای $x = 2$ داریم $x \in B$، اما $x \notin A \setminus C$ زیرا $A \setminus C = \emptyset$.
+* **ضرورت فرض $H_2$:** اگر شرط $A \setminus B \subseteq C$ حذف شود، قضیه شکست می‌خورد. قرار دهید $A = \{1\}$، $B = \emptyset$، $C = \emptyset$ و $x = 1$: در این صورت $x \in A \setminus C = \{1\}$، در حالی که $x \notin B$.
 
 ---
 

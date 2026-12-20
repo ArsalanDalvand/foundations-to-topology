@@ -62,8 +62,8 @@ Because $\mathbb{N} = \{1, 2, 3, \dots\} \subseteq \mathbb{N}_0$, the exact same
 ## 2. Boundary Analysis and Necessity of Hypotheses
 
 * **Converse status:** If a set $S \subseteq \mathbb{N}_0$ has a smallest element $m \in S$, then trivially $S \neq \emptyset$. Thus, for subsets of $\mathbb{N}_0$ (or $\mathbb{N}$), having a smallest element is equivalent to being nonempty.
-* **Necessity of `#H2` ($S \neq \emptyset$):** The empty set $\emptyset \subseteq \mathbb{N}_0$ has no elements and therefore no smallest element.
-* **Necessity of `#H1` ($S \subseteq \mathbb{N}_0$):** The principle fails on $\mathbb{Z}$ (the set $\mathbb{Z}$ itself has no smallest element) and on the positive rationals $\mathbb{Q}^+ = \{q \in \mathbb{Q} \mid q > 0\}$ (for any $q \in \mathbb{Q}^+$, $q/2 \in \mathbb{Q}^+$ is strictly smaller).
+* **Necessity of $H_2$ ($S \neq \emptyset$):** The empty set $\emptyset \subseteq \mathbb{N}_0$ has no elements and therefore no smallest element.
+* **Necessity of $H_1$ ($S \subseteq \mathbb{N}_0$):** The principle fails on $\mathbb{Z}$ (the set $\mathbb{Z}$ itself has no smallest element) and on the positive rationals $\mathbb{Q}^+ = \{q \in \mathbb{Q} \mid q > 0\}$ (for any $q \in \mathbb{Q}^+$, $q/2 \in \mathbb{Q}^+$ is strictly smaller).
 
 ---
 

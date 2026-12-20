@@ -125,7 +125,7 @@ Every item below refutes a recurring Chapter 1 midterm trap. Memorize both the *
 
 ---
 
-## 4. Definition Literacy Check (`:cloze` Active Recall)
+## 4. Definition Literacy Check (Active-Recall Cloze)
 
 Silvia stresses that quantifiers in supremum, ordered-field, and density arguments flip order under negation. Let $S$ be an ordered set, $E \subseteq S$ nonempty, $F$ a field with strict order $<$, and $D \subseteq \mathbb{R}$. Fill in each symbolic definition and its exact negation below:
 

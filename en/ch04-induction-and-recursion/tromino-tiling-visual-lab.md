@@ -78,7 +78,7 @@ equalAxes: true
 showToolBar: false
 showAlgebraInput: false
 showResetIcon: false
-showZoomButtons: true
+showZoomButtons: false
 preventFocus: true
 posterState: { n: 3, depth: 3 }
 

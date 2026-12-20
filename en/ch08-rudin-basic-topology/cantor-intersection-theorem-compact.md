@@ -77,7 +77,7 @@ Let :hyp[$\{K_\alpha\}$ be a collection of compact subsets of a metric space $X$
 
 **Converse check:** Having $\bigcap_\alpha K_\alpha \neq \emptyset$ does **not** imply the sets $K_\alpha$ are compact—for example, $\bigcap_{n=1}^\infty [0, \infty) = [0, \infty) \neq \emptyset$ uses non-compact sets, and $\bigcap_{n=1}^\infty (-1/n, 1/n) = \{0\} \neq \emptyset$ uses open sets. However, FIP over *all* closed families characterizes compactness: a metric space $K$ is compact iff every family of closed subsets of $K$ with FIP has nonempty intersection.:sidenote[This dual form of compactness is often the fastest tool in functional analysis and topology for proving existence of common points.]
 
-:::remark[Bergman Q&A: Why Do All K_alpha Have to Be Compact?]{#bergman-qa-cantor-fip foldable}
+:::remark[Bergman Q&A: Why Do All $K_\alpha$ Have to Be Compact?]{#bergman-qa-cantor-fip foldable}
 **Student question (Bergman M104 Q&A, `bqa-42`):** *In Theorem 2.36, why does Rudin require every $K_\alpha$ to be compact?*
 
 **Resolution:** Actually, **only ONE set $K_1$ needs to be compact**; the remaining sets $K_\alpha$ only need to be **closed** in $X$! Check the proof below: closedness of every $K_\alpha$ guarantees each complement $G_\alpha = K_\alpha^c$ is open, and compactness of $K_1$ extracts a finite subcover of $K_1$ from $\{G_\alpha\}$. Rudin assumes all $K_\alpha$ are compact only to state the theorem symmetrically.:sidenote[In fact, if $K_1$ is compact and every $K_\alpha$ is closed, then $K_1 \cap K_\alpha$ is already compact by [[closed-subsets-of-compact-sets]].]

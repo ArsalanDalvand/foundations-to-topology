@@ -92,7 +92,7 @@ equalAxes: true
 showToolBar: false
 showAlgebraInput: false
 showResetIcon: false
-showZoomButtons: true
+showZoomButtons: false
 preventFocus: true
 posterState: { step: 12, showRays: 1 }
 

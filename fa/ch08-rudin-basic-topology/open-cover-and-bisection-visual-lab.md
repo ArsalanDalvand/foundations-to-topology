@@ -61,7 +61,7 @@ tags:
 
 ---
 
-## ۱. پیش‌بینی (Predict)
+## ۱. پیش‌بینی
 
 :::question[پیش از تغییر دادن لغزنده‌ها پاسخ دهید]
 پوشش باز $G_n = (1/n, 1)$ ($n = 2, 3, \dots$) را روی $(0, 1)$ در نظر بگیرید. اگر تنها $N$ بازهٔ نخست $G_2, \dots, G_N$ را نگه داریم، کدام بخش از $(0, 1)$ بدون پوشش می‌ماند؟ چرا چنین فراری به سوی $0$ روی $[0, 1]$ ناممکن است؟
@@ -69,7 +69,7 @@ tags:
 
 ---
 
-## ۲. مشاهده (Observe)
+## ۲. مشاهده
 
 ::::split{ratio="45:55" sticky="left"}
 :::pane
@@ -90,7 +90,7 @@ language: en
 showToolBar: false
 showAlgebraInput: false
 showResetIcon: false
-showZoomButtons: true
+showZoomButtons: false
 preventFocus: true
 posterState: { N: 4, k: 4 }
 
@@ -103,29 +103,29 @@ commands:
   - "SetVisibleInView(k, 1, false)"
   - "ShowAxes(false)"
   - "ShowGrid(false)"
-  - "divLine = Segment((-0.12, 1.30), (1.10, 1.30))"
+  - "divLine = Segment((-0.12, 1.32), (1.10, 1.32))"
   - "SetColor(divLine, \"#cbd5e1\")"
   - "SetLineStyle(divLine, 1)"
   - "SetLineThickness(divLine, 2)"
   - "ShowLabel(divLine, false)"
-  - "lblTop = Text(\"(0, 1): \\; \\mathcal{U} = \\{(1/n, 1) : n \\ge 2\\}\", (-0.11, 2.94), false, true)"
+  - "lblTop = Text(\"(0, 1): \\; \\mathcal{U} = \\{(1/n, 1) : n \\ge 2\\}\", (-0.11, 3.38), false, true)"
   - "SetColor(lblTop, \"#1e293b\")"
-  - "escZone = Polygon((0, 1.54), (1/N, 1.54), (1/N, 2.58), (0, 2.58))"
+  - "escZone = Polygon((0, 1.56), (1/N, 1.56), (1/N, 2.62), (0, 2.62))"
   - "SetColor(escZone, \"#ef4444\")"
   - "SetFilling(escZone, 0.13)"
   - "SetLineThickness(escZone, 1)"
   - "ShowLabel(escZone, false)"
-  - "covZone = Polygon((1/N, 1.92), (1, 1.92), (1, 2.18), (1/N, 2.18))"
+  - "covZone = Polygon((1/N, 1.88), (1, 1.88), (1, 2.08), (1/N, 2.08))"
   - "SetColor(covZone, \"#059669\")"
   - "SetFilling(covZone, 0.14)"
   - "SetLineThickness(covZone, 1)"
   - "ShowLabel(covZone, false)"
-  - "Target = Segment((0, 2.48), (1, 2.48))"
+  - "Target = Segment((0, 2.52), (1, 2.52))"
   - "SetColor(Target, \"#475569\")"
   - "SetLineThickness(Target, 5)"
   - "ShowLabel(Target, false)"
-  - "OpenL = (0, 2.48)"
-  - "OpenR = (1, 2.48)"
+  - "OpenL = (0, 2.52)"
+  - "OpenR = (1, 2.52)"
   - "SetColor(OpenL, \"#475569\")"
   - "SetColor(OpenR, \"#475569\")"
   - "SetPointStyle(OpenL, 2)"
@@ -134,12 +134,12 @@ commands:
   - "SetPointSize(OpenR, 6)"
   - "ShowLabel(OpenL, false)"
   - "ShowLabel(OpenR, false)"
-  - "Covered = Segment((1/N, 2.05), (1, 2.05))"
+  - "Covered = Segment((1/N, 1.98), (1, 1.98))"
   - "SetColor(Covered, \"#059669\")"
   - "SetLineThickness(Covered, 8)"
   - "ShowLabel(Covered, false)"
-  - "CovL = (1/N, 2.05)"
-  - "CovR = (1, 2.05)"
+  - "CovL = (1/N, 1.98)"
+  - "CovR = (1, 1.98)"
   - "SetColor(CovL, \"#059669\")"
   - "SetColor(CovR, \"#059669\")"
   - "SetPointStyle(CovL, 2)"
@@ -152,7 +152,7 @@ commands:
   - "SetColor(Escaped, \"#dc2626\")"
   - "SetLineThickness(Escaped, 7)"
   - "ShowLabel(Escaped, false)"
-  - "P = (1/(2*N), 2.48)"
+  - "P = (1/(2*N), 2.52)"
   - "SetColor(P, \"#dc2626\")"
   - "SetPointSize(P, 7)"
   - "ShowLabel(P, false)"
@@ -161,40 +161,40 @@ commands:
   - "SetLineStyle(pDrop, 1)"
   - "SetLineThickness(pDrop, 2)"
   - "ShowLabel(pDrop, false)"
-  - "lblP = Text(\"P = 1/(2N)\", (1/(2*N) + 0.03, 2.74), false, true)"
-  - "lblCov = Text(\"\\bigcup_{n=2}^{N} (1/n, 1) = (1/N, 1)\", (0.45, 2.28), false, true)"
-  - "lblEsc = Text(\"\\text{gap } (0, 1/N]\", (Min(0.45, 1/N + 0.04), 1.56), false, true)"
+  - "lblP = Text(\"P = 1/(2N)\", (Max(0.02, 1/(2*N) + 0.02), 2.94), false, true)"
+  - "lblCov = Text(\"\\textstyle\\bigcup_{n=2}^{N} (1/n, 1) = (1/N, 1)\", (Max(0.34, 1/N + 0.04), 2.38), false, true)"
+  - "lblEsc = Text(\"\\text{gap } (0, 1/N]\", (Min(0.44, 1/N + 0.04), 1.74), false, true)"
   - "SetColor(lblP, \"#b91c1c\")"
   - "SetColor(lblCov, \"#047857\")"
   - "SetColor(lblEsc, \"#b91c1c\")"
-  - "lblBot = Text(\"[0, 1]: \\; I_0 \\supset I_1 \\supset \\dots \\supset I_k\", (-0.11, 1.07), false, true)"
+  - "lblBot = Text(\"[0, 1]: \\; I_0 \\supset I_1 \\supset \\dots \\supset I_k\", (-0.11, 1.18), false, true)"
   - "SetColor(lblBot, \"#1e293b\")"
-  - "trapBand = Polygon((0.2533, -0.04), (0.4133, -0.04), (0.4133, 0.86), (0.2533, 0.86))"
+  - "trapBand = Polygon((0.2533, -0.04), (0.4133, -0.04), (0.4133, 0.78), (0.2533, 0.78))"
   - "SetColor(trapBand, \"#7c3aed\")"
   - "SetFilling(trapBand, 0.14)"
   - "SetLineThickness(trapBand, 1)"
   - "ShowLabel(trapBand, false)"
-  - "lblTrap = Text(\"G_{\\alpha_0} \\ni p\", (0.435, 0.90), false, true)"
+  - "lblTrap = Text(\"G_{\\alpha_0} \\ni p\", (0.44, 0.98), false, true)"
   - "SetColor(lblTrap, \"#6d28d9\")"
-  - "Box0 = Segment((0, 0.72), (1, 0.72))"
+  - "Box0 = Segment((0, 0.68), (1, 0.68))"
   - "SetColor(Box0, \"#1e293b\")"
   - "SetLineThickness(Box0, 6)"
   - "ShowLabel(Box0, false)"
-  - "CloseL = (0, 0.72)"
-  - "CloseR = (1, 0.72)"
+  - "CloseL = (0, 0.68)"
+  - "CloseR = (1, 0.68)"
   - "SetColor(CloseL, \"#1e293b\")"
   - "SetColor(CloseR, \"#1e293b\")"
   - "SetPointSize(CloseL, 6)"
   - "SetPointSize(CloseR, 6)"
   - "ShowLabel(CloseL, false)"
   - "ShowLabel(CloseR, false)"
-  - "LimitP = (1/3, 0.72)"
+  - "LimitP = (1/3, 0.68)"
   - "SetColor(LimitP, \"#7c3aed\")"
   - "SetPointSize(LimitP, 6)"
   - "ShowLabel(LimitP, false)"
-  - "I1 = Segment((0, 0.54), (0.5, 0.54))"
-  - "I2 = Segment((0.25, 0.37), (0.5, 0.37))"
-  - "I3 = Segment((0.25, 0.20), (0.375, 0.20))"
+  - "I1 = Segment((0, 0.51), (0.5, 0.51))"
+  - "I2 = Segment((0.25, 0.35), (0.5, 0.35))"
+  - "I3 = Segment((0.25, 0.19), (0.375, 0.19))"
   - "I4 = Segment((0.3125, 0.03), (0.375, 0.03))"
   - "SetColor(I1, \"#93c5fd\")"
   - "SetColor(I2, \"#93c5fd\")"
@@ -214,16 +214,16 @@ commands:
   - "SetConditionToShowObject(I4, k >= 4)"
   - "a = If(k == 0, 0, If(k == 1, 0, If(k == 2, 0.25, If(k == 3, 0.25, 0.3125))))"
   - "b = a + 2^(-k)"
-  - "yAct = If(k == 0, 0.72, If(k == 1, 0.54, If(k == 2, 0.37, If(k == 3, 0.20, 0.03))))"
+  - "yAct = If(k == 0, 0.68, If(k == 1, 0.51, If(k == 2, 0.35, If(k == 3, 0.19, 0.03))))"
   - "NestedBox = Segment((a, yAct), (b, yAct))"
   - "SetColor(NestedBox, \"#2563eb\")"
   - "SetLineThickness(NestedBox, 9)"
   - "ShowLabel(NestedBox, false)"
-  - "lblI0 = Text(\"I_0\", (-0.085, 0.69), false, true)"
-  - "lblI1 = Text(\"I_1\", (-0.085, 0.51), false, true)"
-  - "lblI2 = Text(\"I_2\", (-0.085, 0.34), false, true)"
-  - "lblI3 = Text(\"I_3\", (-0.085, 0.17), false, true)"
-  - "lblI4 = Text(\"I_4\", (-0.085, 0.00), false, true)"
+  - "lblI0 = Text(\"I_0\", (-0.085, 0.77), false, true)"
+  - "lblI1 = Text(\"I_1\", (-0.085, 0.60), false, true)"
+  - "lblI2 = Text(\"I_2\", (-0.085, 0.44), false, true)"
+  - "lblI3 = Text(\"I_3\", (-0.085, 0.28), false, true)"
+  - "lblI4 = Text(\"I_4\", (-0.085, 0.12), false, true)"
   - "SetColor(lblI1, \"#1d4ed8\")"
   - "SetColor(lblI2, \"#1d4ed8\")"
   - "SetColor(lblI3, \"#1d4ed8\")"
@@ -232,21 +232,21 @@ commands:
   - "SetConditionToShowObject(lblI2, k >= 2)"
   - "SetConditionToShowObject(lblI3, k >= 3)"
   - "SetConditionToShowObject(lblI4, k >= 4)"
-  - "ruler = Segment((0, -0.18), (1, -0.18))"
+  - "ruler = Segment((0, -0.20), (1, -0.20))"
   - "SetColor(ruler, \"#475569\")"
   - "SetLineThickness(ruler, 2)"
   - "ShowLabel(ruler, false)"
-  - "rTicks = Sequence(Segment((j/4, -0.24), (j/4, -0.12)), j, 0, 4)"
+  - "rTicks = Sequence(Segment((j/4, -0.26), (j/4, -0.14)), j, 0, 4)"
   - "SetColor(rTicks, \"#475569\")"
   - "ShowLabel(rTicks, false)"
-  - "rt0 = Text(\"0\", (-0.015, -0.46), false, true)"
-  - "rt1 = Text(\"1/4\", (0.222, -0.46), false, true)"
-  - "rt2 = Text(\"1/2\", (0.472, -0.46), false, true)"
-  - "rt3 = Text(\"3/4\", (0.722, -0.46), false, true)"
-  - "rt4 = Text(\"1\", (0.985, -0.46), false, true)"
+  - "rt0 = Text(\"0\", (-0.015, -0.34), false, true)"
+  - "rt1 = Text(\"1/4\", (0.222, -0.34), false, true)"
+  - "rt2 = Text(\"1/2\", (0.472, -0.34), false, true)"
+  - "rt3 = Text(\"3/4\", (0.722, -0.34), false, true)"
+  - "rt4 = Text(\"1\", (0.985, -0.34), false, true)"
 
 # --- LAB-ENHANCED-START ---
-bounds: [-0.16, 1.14, -0.72, 3.26]
+bounds: [-0.16, 1.14, -0.68, 3.52]
 summary: 'مقایسهٔ دوپنلی پوشش باز بدون زیرپوشش متناهی روی (0, 1) با دوتکه‌سازی تودرتوی فشرده روی [0, 1]'
 watch: ["N", "k"]
 controls:
@@ -280,7 +280,7 @@ readouts:
     vars: ["k"]
     cases:
       - { when: 'k < 4', text: 'هنوز بزرگ‌تر از شعاع همسایگی $p$' }
-      - { when: 'k >= 4', text: '$I_k \subset G_{\alpha_0}$ — تناقض حاصل شد! ✓' }
+      - { when: 'k >= 4', text: '$I_k \subset G_{\alpha_0}$ — تناقض ✓' }
 presets:
   - id: small-cover
     label: 'زیرپوشش $N=3$'
@@ -339,7 +339,7 @@ explain:
 
 ---
 
-## ۳. توضیح ریاضی (Explain)
+## ۳. تبیین
 
 :::success[تحلیل ریاضی آزمایشگاه]{foldable}
 در مجموعهٔ باز $(0, 1)$ نقطهٔ مرزی $0$ حضور ندارد؛ به همین دلیل اشتراک بازه‌های باقی‌مانده برابر $\bigcap_{N=2}^\infty (0, 1/N] = \emptyset$ است و هیچ نقطهٔ دامی درون $(0, 1)$ ساخته نمی‌شود.

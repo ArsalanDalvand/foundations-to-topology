@@ -58,8 +58,8 @@ Unpacking the conditional goal $x \in A \setminus C \to x \in B$ adds $x \in A \
 
 ::::split
 :::pane[Givens]
-* $A, B$, and $C$ are sets (`#H1`)
-* $A \setminus B \subseteq C$ (`#H2`)
+* $A, B$, and $C$ are sets ($H_1$)
+* $A \setminus B \subseteq C$ ($H_2$)
 * $x \in A$ (from $x \in A \setminus C$)
 * $x \notin C$ (from $x \in A \setminus C$)
 * $x \notin B$ (assumption for contradiction)
@@ -89,7 +89,7 @@ x \in A \quad \text{and} \quad x \notin C.
 $$
 
 :::warrant[Why can we assume the antecedent and split it?]
-To prove a conditional goal $P \to Q$, we assume $P$ and deduce $Q$ ([[givens-goal-proof-framework]]). Because $A$ and $C$ are sets (`#H1`), membership in $A \setminus C$ is defined as $x \in A \land x \notin C$.
+To prove a conditional goal $P \to Q$, we assume $P$ and deduce $Q$ ([[givens-goal-proof-framework]]). Because $A$ and $C$ are sets ($H_1$), membership in $A \setminus C$ is defined as $x \in A \land x \notin C$.
 :::
 ::::
 
@@ -106,7 +106,7 @@ By [[set-intersection-union-and-difference]], an object $x$ belongs to $A \setmi
 ::::
 
 ::::step[Step 3: Apply the subset inclusion to deduce membership in C]{uses="H2" cites="subset-and-set-equality"}
-Since $x \in A \setminus B$ and $A \setminus B \subseteq C$ (`#H2`), it follows by the definition of subset ([[subset-and-set-equality]]) that
+Since $x \in A \setminus B$ and $A \setminus B \subseteq C$ ($H_2$), it follows by the definition of subset ([[subset-and-set-equality]]) that
 
 $$
 x \in C.
@@ -121,7 +121,7 @@ By [[subset-and-set-equality]], $A \setminus B \subseteq C$ means $\forall y\,(y
 The conclusion $x \in C$ contradicts the fact $x \notin C$ established in Step 1. Therefore our contradiction assumption $x \notin B$ must be false, so $x \in B$. Thus, if $x \in A \setminus C$ then $x \in B$. $\blacksquare$
 
 :::warrant[Why does the contradiction refute the inner assumption rather than the earlier givens?]
-The assumption $x \notin B$ is nested inside the scope of `#H1`, `#H2`, and $x \in A \setminus C$. Under those standing assumptions, deriving a contradiction proves that $x \notin B$ cannot hold, which establishes $x \in B$ (Velleman §3.2, pp. 104, 107).
+The assumption $x \notin B$ is nested inside the scope of $H_1$, $H_2$, and $x \in A \setminus C$. Under those standing assumptions, deriving a contradiction proves that $x \notin B$ cannot hold, which establishes $x \in B$ (Velleman §3.2, pp. 104, 107).
 :::
 ::::
 
@@ -133,4 +133,4 @@ Since $x \in A$ and $x \notin C$, it immediately follows that $x \in B$.
 
 ---
 
-* **Nature of Proof:** Non-constructive (`is_constructive: false`); membership $x \in B$ is established indirectly by deriving a contradiction from $x \notin B$.
+* **Nature of Proof:** Non-constructive; membership $x \in B$ is established indirectly by deriving a contradiction from $x \notin B$.

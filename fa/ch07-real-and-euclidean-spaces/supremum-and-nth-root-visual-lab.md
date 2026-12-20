@@ -92,7 +92,7 @@ language: en
 showToolBar: false
 showAlgebraInput: false
 showResetIcon: false
-showZoomButtons: true
+showZoomButtons: false
 preventFocus: true
 posterState: { mode: 2, y0: 1.0, eps: 0.4 }
 
@@ -128,8 +128,9 @@ commands:
   - "SupPt = (2, 0)"
   - "SetColor(SupPt, \"#2563eb\")"
   - "SetPointSize(SupPt, 7)"
-  - "SetCaption(SupPt, \"sup E = 2\")"
-  - "SetLabelMode(SupPt, 3)"
+  - "ShowLabel(SupPt, false)"
+  - "lblSup = Text(\"\\sup E = 2\", (1.76, 2.22), false, true)"
+  - "SetColor(lblSup, \"#1d4ed8\")"
   - "winE = Segment((2 - eps, 0.85), (2, 0.85))"
   - "SetColor(winE, \"#d97706\")"
   - "SetLineThickness(winE, 6)"
@@ -150,7 +151,7 @@ commands:
   - "SetLineThickness(wStem, 3)"
   - "ShowLabel(wStem, false)"
   - "lblE = Text(\"E = \\{2 - 1/m : m \\in \\mathbb{N}\\}\", (0.08, 2.08), false, true)"
-  - "lblThr = Text(\"2 - \\varepsilon\", (2 - eps - 0.12, 1.55), false, true)"
+  - "lblThr = Text(\"2 - \\varepsilon\", (2 - eps - 0.34, 1.62), false, true)"
   - "SetColor(lblE, \"#1e293b\")"
   - "SetColor(lblThr, \"#b45309\")"
   - "SetConditionToShowObject(epsBand, mode == 1)"
@@ -164,6 +165,7 @@ commands:
   - "SetConditionToShowObject(wStem, mode == 1)"
   - "SetConditionToShowObject(lblE, mode == 1)"
   - "SetConditionToShowObject(lblThr, mode == 1)"
+  - "SetConditionToShowObject(lblSup, mode == 1)"
   - "curveF = Curve(t, t^2, t, 0, 1.62)"
   - "SetColor(curveF, \"#2563eb\")"
   - "SetLineThickness(curveF, 5)"
@@ -177,18 +179,21 @@ commands:
   - "Py = (y0, y0^2)"
   - "SetColor(Py, \"#d97706\")"
   - "SetPointSize(Py, 7)"
-  - "SetCaption(Py, \"(y, y²)\")"
-  - "SetLabelMode(Py, 3)"
+  - "ShowLabel(Py, false)"
+  - "lblPy = Text(\"(y, y^2)\", (y0 + 0.06, y0^2 - 0.04), false, true)"
+  - "SetColor(lblPy, \"#b45309\")"
   - "Pstep = (y0 + h, (y0 + h)^2)"
   - "SetColor(Pstep, \"#059669\")"
   - "SetPointSize(Pstep, 7)"
-  - "SetCaption(Pstep, \"(y+h, (y+h)²)\")"
-  - "SetLabelMode(Pstep, 3)"
+  - "ShowLabel(Pstep, false)"
+  - "lblPstep = Text(\"(y+h, (y+h)^2)\", (y0 + h + 0.06, (y0 + h)^2 - 0.04), false, true)"
+  - "SetColor(lblPstep, \"#047857\")"
   - "Proot = (sqrt(2), 2)"
   - "SetColor(Proot, \"#7c3aed\")"
   - "SetPointSize(Proot, 6)"
-  - "SetCaption(Proot, \"(√2, 2)\")"
-  - "SetLabelMode(Proot, 3)"
+  - "ShowLabel(Proot, false)"
+  - "lblProot = Text(\"(\\sqrt{2}, 2)\", (sqrt(2) - 0.38, 2.24), false, true)"
+  - "SetColor(lblProot, \"#6d28d9\")"
   - "boundSeg = Segment(Py, (y0 + h, 2))"
   - "SetColor(boundSeg, \"#d97706\")"
   - "SetLineStyle(boundSeg, 1)"
@@ -226,6 +231,9 @@ commands:
   - "SetConditionToShowObject(drop2, mode == 2)"
   - "SetConditionToShowObject(lblM2, mode == 2)"
   - "SetConditionToShowObject(lblF, mode == 2)"
+  - "SetConditionToShowObject(lblPy, mode == 2)"
+  - "SetConditionToShowObject(lblPstep, mode == 2)"
+  - "SetConditionToShowObject(lblProot, mode == 2)"
 
 # --- LAB-ENHANCED-START ---
 bounds: [-0.22, 2.32, -0.32, 2.90]

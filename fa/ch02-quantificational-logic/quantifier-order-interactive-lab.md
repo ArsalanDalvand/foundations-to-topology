@@ -83,7 +83,7 @@ equalAxes: true
 showToolBar: false
 showAlgebraInput: false
 showResetIcon: false
-showZoomButtons: true
+showZoomButtons: false
 preventFocus: true
 posterState: { mode: 1, x0: 2, y0: 4 }
 
@@ -104,7 +104,7 @@ commands:
   - "SetLineThickness(rel, 5)"
   - "ShowLabel(rel, false)"
   - "SetFixed(rel, true, false)"
-  - "lblRel = Text(\"x + y = 5\", (5.8, -0.85), false, true)"
+  - "lblRel = Text(\"x + y = 5\", (7.4, -0.55), false, true)"
   - "SetColor(lblRel, \"#1d4ed8\")"
   - "vLine: x = x0"
   - "SetColor(vLine, \"#0d9488\")"
@@ -125,7 +125,7 @@ commands:
   - "SetLineStyle(projY, 1)"
   - "SetLineThickness(projY, 2)"
   - "ShowLabel(projY, false)"
-  - "lblM1 = Text(\"\\forall x\\,\\exists y:\\; y = 5 - x_0\", (3.4, 8.6), false, true)"
+  - "lblM1 = Text(\"\\forall x\\,\\exists y:\\; y = 5 - x_0\", (4.5, 8.6), false, true)"
   - "SetColor(lblM1, \"#0f766e\")"
   - "SetConditionToShowObject(vLine, mode == 1)"
   - "SetConditionToShowObject(P, mode == 1)"
@@ -154,7 +154,7 @@ commands:
   - "SetLineStyle(failGap, 1)"
   - "SetLineThickness(failGap, 3)"
   - "ShowLabel(failGap, false)"
-  - "lblM2 = Text(\"\\exists y\\,\\forall x:\\; x' + y_0 \\neq 5\", (3.4, 8.6), false, true)"
+  - "lblM2 = Text(\"\\exists y\\,\\forall x:\\; x' + y_0 \\neq 5\", (4.5, 8.6), false, true)"
   - "SetColor(lblM2, \"#b91c1c\")"
   - "SetConditionToShowObject(hLine, mode == 2)"
   - "SetConditionToShowObject(Q, mode == 2)"
@@ -163,7 +163,7 @@ commands:
   - "SetConditionToShowObject(lblM2, mode == 2)"
 
 # --- LAB-ENHANCED-START ---
-bounds: [-3.5, 10.5, -4.2, 10.2]
+bounds: [-6.5, 14.5, -2.8, 9.8]
 summary: 'آزمون هندسی ترتیب سورها روی خط x + y = 5 با شاهد قائم و مثال نقض افقی'
 watch: ["mode", "x0", "y0"]
 controls:
@@ -194,8 +194,8 @@ readouts:
   - label: 'حالت منطقی'
     vars: ["mode"]
     cases:
-      - { value: 1, text: '$\forall x\,\exists y\;(x+y=5)$ — درست ✓' }
-      - { value: 2, text: '$\exists y\,\forall x\;(x+y=5)$ — نادرست ✗' }
+      - { value: 1, text: 'درست ✓ — $\forall x\,\exists y$' }
+      - { value: 2, text: 'نادرست ✗ — $\exists y\,\forall x$' }
   - label: 'شاهد روی خط $x+y=5$'
     vars: ["x0"]
     visibleWhen: "mode == 1"

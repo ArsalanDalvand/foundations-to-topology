@@ -84,7 +84,7 @@ Three small habits in Rudin 2.1–2.14 (and Silvia Ch. 2) cause frequent errors 
 
 1. **(a) "Uncountable" vs. "not countable" (Rudin 2.4, bqa-27):** Rudin defines *countable* to mean bijective with $J = \{1, 2, 3, \dots\}$ (countably infinite), and defines *uncountable* separately as *neither finite nor countable*. Thus a finite set is **neither** countable nor uncountable; Rudin writes *at most countable* when finite sets are included.:sidenote[Bergman Q&A (bqa-27): unlike authors such as Cummings (Ch. 2) or Tao (§8.1) who allow finite sets inside "countable," Rudin strictly reserves "countable" for countably infinite sets.]
 2. **(b) "Countable union of sets" vs. "sequence of countable sets" (2.8–2.12, bqa-28):** In a phrase of the form "an `adj1` union of `adj2` sets," the first adjective restricts the **index set** and the second restricts **each member set**. Equation (4) on p. 27 uses only a countable index set, whereas Theorem 2.12 restricts both index and members.
-3. **(c) Sequence notation `{x_n}` (Bergman on 2.7):** Rudin writes `{x_n}` for both sets and sequences. Remember that a sequence is an ordered map $n \mapsto x_n$ from $J$, not merely its unordered range.
+3. **(c) Sequence notation $\{x_n\}$ (Bergman on 2.7):** Rudin writes $\{x_n\}$ for both sets and sequences. Remember that a sequence is an ordered map $n \mapsto x_n$ from $J$, not merely its unordered range.
 :::
 
 ---
