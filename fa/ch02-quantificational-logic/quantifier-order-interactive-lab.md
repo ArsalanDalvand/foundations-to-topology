@@ -26,7 +26,7 @@ level: L2_calc_basic
 bloom_cognitive: analyze
 bloom_knowledge: conceptual
 dok: 3
-visual_engine: geogebra
+visual_engine: "mathplot"
 ggb_app: graphing
 ggb_play_button: true
 sources:
@@ -73,197 +73,275 @@ tags:
 :::
 
 :::pane
-```geogebra
-id: "quantifier-lab"
-appName: geometry
+```mathplot
+id: quantifier-lab
 width: 800
 height: 480
-language: en
+bounds:
+- -6.0
+- 14.0
+- -3.0
+- 9.6
 equalAxes: true
-showToolBar: false
-showAlgebraInput: false
-showResetIcon: false
-showZoomButtons: false
-preventFocus: true
-posterState: { mode: 1, x0: 2, y0: 4 }
-
-commands:
-  - "mode = Slider(1, 2, 1)"
-  - "SetValue(mode, 1)"
-  - "SetVisibleInView(mode, 1, false)"
-  - "x0 = Slider(-1, 10, 1)"
-  - "SetValue(x0, 2)"
-  - "SetVisibleInView(x0, 1, false)"
-  - "y0 = Slider(-2, 10, 1)"
-  - "SetValue(y0, 4)"
-  - "SetVisibleInView(y0, 1, false)"
-  - "ShowAxes(true)"
-  - "ShowGrid(true)"
-  - "rel: x + y = 5"
-  - "SetColor(rel, \"#2563eb\")"
-  - "SetLineThickness(rel, 5)"
-  - "ShowLabel(rel, false)"
-  - "SetFixed(rel, true, false)"
-  - "lblRel = Text(\"x + y = 5\", (7.4, -0.55), false, true)"
-  - "SetColor(lblRel, \"#1d4ed8\")"
-  - "vLine: x = x0"
-  - "SetColor(vLine, \"#0d9488\")"
-  - "SetLineStyle(vLine, 1)"
-  - "SetLineThickness(vLine, 3)"
-  - "ShowLabel(vLine, false)"
-  - "P = (x0, 5 - x0)"
-  - "SetColor(P, \"#059669\")"
-  - "SetPointSize(P, 7)"
-  - "SetCaption(P, \"P\")"
-  - "SetLabelMode(P, 3)"
-  - "XAxis = (x0, 0)"
-  - "SetColor(XAxis, \"#0d9488\")"
-  - "SetPointSize(XAxis, 5)"
-  - "ShowLabel(XAxis, false)"
-  - "projY = Segment((0, 5 - x0), (x0, 5 - x0))"
-  - "SetColor(projY, \"#059669\")"
-  - "SetLineStyle(projY, 1)"
-  - "SetLineThickness(projY, 2)"
-  - "ShowLabel(projY, false)"
-  - "lblM1 = Text(\"\\forall x\\,\\exists y:\\; y = 5 - x_0\", (4.5, 8.6), false, true)"
-  - "SetColor(lblM1, \"#0f766e\")"
-  - "SetConditionToShowObject(vLine, mode == 1)"
-  - "SetConditionToShowObject(P, mode == 1)"
-  - "SetConditionToShowObject(XAxis, mode == 1)"
-  - "SetConditionToShowObject(projY, mode == 1)"
-  - "SetConditionToShowObject(lblM1, mode == 1)"
-  - "hLine: y = y0"
-  - "SetColor(hLine, \"#dc2626\")"
-  - "SetLineStyle(hLine, 1)"
-  - "SetLineThickness(hLine, 3)"
-  - "ShowLabel(hLine, false)"
-  - "Q = (5 - y0, y0)"
-  - "SetColor(Q, \"#d97706\")"
-  - "SetPointSize(Q, 7)"
-  - "SetCaption(Q, \"Q\")"
-  - "SetLabelMode(Q, 3)"
-  - "failX = If(5 - y0 <= 4, 5 - y0 + 3, 5 - y0 - 3)"
-  - "FailPt = (failX, y0)"
-  - "SetColor(FailPt, \"#dc2626\")"
-  - "SetPointStyle(FailPt, 2)"
-  - "SetPointSize(FailPt, 7)"
-  - "SetCaption(FailPt, \"x'\")"
-  - "SetLabelMode(FailPt, 3)"
-  - "failGap = Segment((failX, y0), (failX, 5 - failX))"
-  - "SetColor(failGap, \"#dc2626\")"
-  - "SetLineStyle(failGap, 1)"
-  - "SetLineThickness(failGap, 3)"
-  - "ShowLabel(failGap, false)"
-  - "lblM2 = Text(\"\\exists y\\,\\forall x:\\; x' + y_0 \\neq 5\", (4.5, 8.6), false, true)"
-  - "SetColor(lblM2, \"#b91c1c\")"
-  - "SetConditionToShowObject(hLine, mode == 2)"
-  - "SetConditionToShowObject(Q, mode == 2)"
-  - "SetConditionToShowObject(FailPt, mode == 2)"
-  - "SetConditionToShowObject(failGap, mode == 2)"
-  - "SetConditionToShowObject(lblM2, mode == 2)"
-
-# --- LAB-ENHANCED-START ---
-bounds: [-6.5, 14.5, -2.8, 9.8]
-summary: 'آزمون هندسی ترتیب سورها روی خط x + y = 5 با شاهد قائم و مثال نقض افقی'
-watch: ["mode", "x0", "y0"]
+showAxes: true
+showGrid: true
+posterState:
+  mode: 1
+  x0: 2
+  y0: 4
+pdfStates:
+- label: '$\forall x\,\exists y$ (درست)'
+  set:
+    mode: 1
+    x0: 2
+- label: '$\exists y\,\forall x$ (نادرست)'
+  set:
+    mode: 2
+    y0: 4
+plots:
+- expr: 5 - x
+  color: '#2563eb'
+  strokeWidth: 3
+segments:
+- x1: x0
+  y1: -3
+  x2: x0
+  y2: 9.6
+  color: '#0d9488'
+  dashed: true
+  strokeWidth: 2.2
+  visibleWhen: mode == 1
+- x1: 0
+  y1: 5 - x0
+  x2: x0
+  y2: 5 - x0
+  color: '#059669'
+  dashed: true
+  strokeWidth: 2
+  visibleWhen: mode == 1
+- x1: -6
+  y1: y0
+  x2: 14
+  y2: y0
+  color: '#dc2626'
+  dashed: true
+  strokeWidth: 2.2
+  visibleWhen: mode == 2
+- x1: min(5 - y0 + 3, 11)
+  y1: y0
+  x2: min(5 - y0 + 3, 11)
+  y2: 5 - min(5 - y0 + 3, 11)
+  color: '#dc2626'
+  dashed: true
+  strokeWidth: 2.2
+  visibleWhen: mode == 2
+points:
+- x: x0
+  y: 5 - x0
+  color: '#059669'
+  r: 7.5
+  visibleWhen: mode == 1
+- x: x0
+  y: 0
+  color: '#0d9488'
+  r: 6.5
+  draggable:
+    xVar: x0
+    clampX:
+    - -1
+    - 10
+    snap: 1
+  visibleWhen: mode == 1
+- x: 5 - y0
+  y: y0
+  color: '#d97706'
+  r: 7
+  draggable:
+    yVar: y0
+    clampY:
+    - -2
+    - 10
+    snap: 1
+  visibleWhen: mode == 2
+- x: min(5 - y0 + 3, 11)
+  y: y0
+  color: '#dc2626'
+  r: 7
+  hollow: true
+  visibleWhen: mode == 2
+labels:
+- x: 8.0
+  y: -1.35
+  text: '$x + y = 5$'
+  color: '#1d4ed8'
+  bg: true
+  fontSize: 13.5
+- x: 7.2
+  y: 8.2
+  text: '$\forall x\,\exists y:\; y = 5 - x_0$'
+  color: '#0f766e'
+  bg: true
+  fontSize: 14
+  visibleWhen: mode == 1
+- x: x0
+  y: 5 - x0
+  text: '$P({x0:d}, {5-x0:d})$'
+  color: '#047857'
+  align: left
+  dx: 12
+  dy: -12
+  bg: true
+  fontSize: 12.5
+  visibleWhen: mode == 1
+- x: 7.2
+  y: 8.2
+  text: '$\exists y\,\forall x:\; x'' + y_0 \neq 5$'
+  color: '#b91c1c'
+  bg: true
+  fontSize: 14
+  visibleWhen: mode == 2
+- x: 5 - y0
+  y: y0
+  text: '$Q$'
+  color: '#b45309'
+  dy: -16
+  bg: true
+  fontSize: 12.5
+  visibleWhen: mode == 2
+- x: min(5 - y0 + 3, 11)
+  y: y0
+  text: '$x''$'
+  color: '#b91c1c'
+  dy: -16
+  bg: true
+  fontSize: 12.5
+  visibleWhen: mode == 2
+summary: آزمون هندسی ترتیب سورها روی خط x + y = 5 با شاهد قائم و مثال نقض افقی
+watch:
+- mode
+- x0
+- y0
 controls:
-  - name: mode
-    type: segmented
-    label: 'ترتیب سورها'
-    default: 1
-    options:
-      - { value: 1, label: '$\forall x\,\exists y$' }
-      - { value: 2, label: '$\exists y\,\forall x$' }
-  - name: x0
-    type: slider
-    label: 'مقدار $x_0$'
-    min: -1
-    max: 10
-    step: 1
-    default: 2
-    visibleWhen: "mode == 1"
-  - name: y0
-    type: slider
-    label: 'مقدار $y_0$'
-    min: -2
-    max: 10
-    step: 1
-    default: 4
-    visibleWhen: "mode == 2"
+- name: mode
+  type: segmented
+  label: ترتیب سورها
+  default: 1
+  options:
+  - value: 1
+    label: '$\forall x\,\exists y$'
+  - value: 2
+    label: '$\exists y\,\forall x$'
+- name: x0
+  type: slider
+  label: 'مقدار $x_0$'
+  min: -1
+  max: 10
+  step: 1
+  default: 2
+  visibleWhen: mode == 1
+- name: y0
+  type: slider
+  label: 'مقدار $y_0$'
+  min: -2
+  max: 10
+  step: 1
+  default: 4
+  visibleWhen: mode == 2
 readouts:
-  - label: 'حالت منطقی'
-    vars: ["mode"]
-    cases:
-      - { value: 1, text: 'درست ✓ — $\forall x\,\exists y$' }
-      - { value: 2, text: 'نادرست ✗ — $\exists y\,\forall x$' }
-  - label: 'شاهد روی خط $x+y=5$'
-    vars: ["x0"]
-    visibleWhen: "mode == 1"
-    formula: 'x_0 = {x0:d} \implies y = 5 - x_0 = {5-x0:d}'
-    accent: '#059669'
-  - label: 'تک‌نقطهٔ تلاقی و مثال نقض'
-    vars: ["y0"]
-    visibleWhen: "mode == 2"
-    formula: 'y_0 = {y0:d} \implies x = {5-y0:d} \;(\text{only!})'
-    accent: '#dc2626'
+- label: حالت منطقی
+  vars:
+  - mode
+  cases:
+  - value: 1
+    text: 'درست ✓ — $\forall x\,\exists y$'
+  - value: 2
+    text: 'نادرست ✗ — $\exists y\,\forall x$'
+- label: 'شاهد روی خط $x+y=5$'
+  vars:
+  - x0
+  visibleWhen: mode == 1
+  formula: 'x_0 = {x0:d} \implies y = 5 - x_0 = {5-x0:d}'
+  accent: '#059669'
+- label: تک‌نقطهٔ تلاقی و مثال نقض
+  vars:
+  - y0
+  visibleWhen: mode == 2
+  formula: 'y_0 = {y0:d} \implies x = {5-y0:d} \;(\text{only!})'
+  accent: '#dc2626'
 presets:
-  - id: ax-1
-    label: '$x_0 = 2$'
-    set: { mode: 1, x0: 2 }
-    note: 'برای $x_0=2$ شاهد $y=3$ روی خط وجود دارد.'
-  - id: ax-2
-    label: '$x_0 = 7$'
-    set: { mode: 1, x0: 7 }
-    note: 'با تغییر $x_0$ به $7$، شاهد به $y=-2$ تغییر می‌کند.'
-  - id: ex-1
-    label: '$y_0 = 4$'
-    set: { mode: 2, y0: 4 }
-    note: 'خط افقی $y=4$ تنها در $x=1$ خط آبی را قطع می‌کند و در $x''=4$ مثال نقض می‌دهد.'
-  - id: ex-2
-    label: '$y_0 = 9$'
-    set: { mode: 2, y0: 9 }
-    note: 'هیچ $y_0$ ثابتی برای همهٔ $x \in \mathbb{R}$ پاسخ‌گو نیست.'
+- id: ax-1
+  label: '$x_0 = 2$'
+  set:
+    mode: 1
+    x0: 2
+  note: 'برای $x_0=2$ شاهد $y=3$ روی خط وجود دارد.'
+- id: ax-2
+  label: '$x_0 = 7$'
+  set:
+    mode: 1
+    x0: 7
+  note: 'با تغییر $x_0$ به $7$، شاهد به $y=-2$ تغییر می‌کند.'
+- id: ex-1
+  label: '$y_0 = 4$'
+  set:
+    mode: 2
+    y0: 4
+  note: 'خط افقی $y=4$ تنها در $x=1$ خط آبی را قطع می‌کند و در $x''=4$ مثال نقض می‌دهد.'
+- id: ex-2
+  label: '$y_0 = 9$'
+  set:
+    mode: 2
+    y0: 9
+  note: 'هیچ $y_0$ ثابتی برای همهٔ $x \in \mathbb{R}$ پاسخ‌گو نیست.'
 poe:
   prompt: 'کدام‌یک از دو گزارهٔ روی $\mathbb{R}$ درست است؟'
   type: choice
-  expected: 'ae'
+  expected: ae
   options:
-    - { value: 'ae', label: 'فقط $\forall x\,\exists y\,(x+y=5)$' }
-    - { value: 'ea', label: 'فقط $\exists y\,\forall x\,(x+y=5)$' }
-    - { value: 'both', label: 'هر دو درست‌اند' }
+  - value: ae
+    label: 'فقط $\forall x\,\exists y\,(x+y=5)$'
+  - value: ea
+    label: 'فقط $\exists y\,\forall x\,(x+y=5)$'
+  - value: both
+    label: هر دو درست‌اند
   revealNote: 'وقتی $y$ پس از $x$ می‌آید می‌تواند $y=5-x$ انتخاب شود؛ اما هیچ $y_0$ ثابتی با همهٔ $x$ جمع‌پنج نمی‌دهد.'
 missions:
-  - id: neg-witness
-    title: 'شاهد منفی برای $x_0 \ge 7$'
-    prompt: 'در حالت ۱ مقدار $x_0$ را به دست‌کم $7$ برسانید تا شاهد $y = 5 - x_0$ منفی شود.'
-    check: "mode == 1 && x0 >= 7"
-    success: 'درست! حتی برای $x_0 \ge 7$ نیز شاهد $y \le -2$ وجود دارد.'
-  - id: fail-horiz
-    title: 'آزمون خط افقی بالا ($y_0 \ge 8$)'
-    prompt: 'به حالت ۲ بروید و $y_0 \ge 8$ را بیازمایید تا ببینید شکاف مثال نقض همچنان برقرار است.'
-    check: "mode == 2 && y0 >= 8"
-    success: 'عالی! هر خط افقی تنها یک نقطهٔ مشترک با $x+y=5$ دارد.'
-# --- LAB-ENHANCED-END ---
+- id: neg-witness
+  title: 'شاهد منفی برای $x_0 \ge 7$'
+  prompt: 'در حالت ۱ مقدار $x_0$ را به دست‌کم $7$ برسانید تا شاهد $y = 5 - x_0$ منفی شود.'
+  check: mode == 1 && x0 >= 7
+  success: 'درست! حتی برای $x_0 \ge 7$ نیز شاهد $y \le -2$ وجود دارد.'
+- id: fail-horiz
+  title: 'آزمون خط افقی بالا ($y_0 \ge 8$)'
+  prompt: 'به حالت ۲ بروید و $y_0 \ge 8$ را بیازمایید تا ببینید شکاف مثال نقض همچنان برقرار است.'
+  check: mode == 2 && y0 >= 8
+  success: 'عالی! هر خط افقی تنها یک نقطهٔ مشترک با $x+y=5$ دارد.'
 caption: 'آزمون هندسی ترتیب سورها روی رابطهٔ $x + y = 5$ در صفحهٔ $\mathbb{R}^2$'
 explain:
-  - text: 'در حالت $\forall x\,\exists y$، هر خط قائم $x=x_0$ یک شاهد سبز $P=(x_0, 5-x_0)$ روی خط آبی می‌یابد.'
-    color: '#059669'
-    style: line
-    tag: 'حالت ۱'
-    when: 'mode == 1'
-    set: { mode: 1, x0: 2 }
-  - text: 'در حالت $\exists y\,\forall x$، خط افقی $y=y_0$ تنها در $Q$ خط آبی را قطع می‌کند.'
-    color: '#d97706'
-    style: dot
-    tag: 'تک‌نقطه'
-    when: 'mode == 2'
-    set: { mode: 2, y0: 4 }
-  - text: 'دایرهٔ توخالی قرمز $x''$ و خط‌چین قائم نشان می‌دهند $x'' + y_0 \neq 5$ (مثال نقض).'
-    color: '#dc2626'
-    style: dashed
-    tag: 'مثال نقض'
-    when: 'mode == 2'
-    set: { mode: 2, y0: 9 }
+- text: 'در حالت $\forall x\,\exists y$، هر خط قائم $x=x_0$ یک شاهد سبز $P=(x_0, 5-x_0)$ روی خط آبی می‌یابد.'
+  color: '#059669'
+  style: line
+  tag: حالت ۱
+  when: mode == 1
+  set:
+    mode: 1
+    x0: 2
+- text: 'در حالت $\exists y\,\forall x$، خط افقی $y=y_0$ تنها در $Q$ خط آبی را قطع می‌کند.'
+  color: '#d97706'
+  style: dot
+  tag: تک‌نقطه
+  when: mode == 2
+  set:
+    mode: 2
+    y0: 4
+- text: 'دایرهٔ توخالی قرمز $x''$ و خط‌چین قائم نشان می‌دهند $x'' + y_0 \neq 5$ (مثال نقض).'
+  color: '#dc2626'
+  style: dashed
+  tag: مثال نقض
+  when: mode == 2
+  set:
+    mode: 2
+    y0: 9
 ```
 :::
 ::::
